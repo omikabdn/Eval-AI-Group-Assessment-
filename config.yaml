@@ -1,0 +1,48 @@
+# ==========================================================
+# CONFIG FILE - the one place to change settings
+# ==========================================================
+
+model:
+  name: "gemma-4-31b-it"
+  # The model's web address. Change it ONLY here if the provider changes it.
+  base_url: "https://cloud.olakrutrim.com/v1"
+  # Model knowledge-cutoff year. Keep the text until you check the model card,
+  # then type the year as a number (for example 2025).
+  cutoff_year: 2025
+  quantisation: null        # fill in if the provider documents it, e.g. "bf16"
+
+max_tokens: 4000
+papers_n: 16
+pilot_paper_ids: ["P01", "P02"]
+conditions: ["A", "B", "C"]
+input_token_warn: 6000
+input_token_fail: 8000
+sensitivity_leakage_threshold: 3
+annotators: ["Omik", "Omkar"]
+seed: 42
+bootstrap_resamples: 1000
+alpha: 0.05
+primary_outcome: "per_paper_F1"
+request_delay_seconds: 1.0
+
+greedy:               # main run: fully deterministic settings
+  temperature: 0
+  top_p: 1
+  do_sample: false    # written into logs only; OpenAI-style APIs do not accept this field
+  seed: 42
+
+sampled:              # variance run: random sampling, three seeds
+  temperature: 0.7
+  top_p: 0.9
+  do_sample: true     # written into logs only
+  seeds: [101, 102, 103]
+
+paths:
+  input_dir: "data/redacted_methods"       # put your 16 .md files in this folder
+  input_glob: "*.md"
+  papers_csv: "data/papers_selected.csv"   # optional
+  redaction_log: "data/redaction_log.csv"  # optional
+  raw_dir: "outputs/raw"
+  parsed_dir: "outputs/parsed"
+  blinded_dir: "outputs/blinded"
+  private_dir: "outputs/private"

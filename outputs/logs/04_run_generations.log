@@ -1,0 +1,132 @@
+2026-11-30 22:03:22,519 WARNING No C:\Omik\Aberdeen\Eval of AI\study_project\study_project\data\papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-11-30 22:03:22,519 WARNING No redaction log found - leakage hits recorded as 0.
+2026-11-30 22:03:22,519 INFO 12 API calls planned for 2 paper(s).
+2026-11-30 22:40:58,225 WARNING No C:\Omik\Aberdeen\Eval of AI\study_project\study_project\data\papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-11-30 22:40:58,225 WARNING No redaction log found - leakage hits recorded as 0.
+2026-11-30 22:40:58,225 INFO 30 API calls planned for 2 paper(s).
+2026-11-30 22:42:42,672 WARNING No C:\Omik\Aberdeen\Eval of AI\study_project\study_project\data\papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-11-30 22:42:42,672 WARNING No redaction log found - leakage hits recorded as 0.
+2026-11-30 22:42:42,672 INFO 30 API calls planned for 2 paper(s).
+2026-11-30 22:42:42,825 INFO [1/30] P01 A greedy seed=42 run=1
+2026-11-30 22:42:43,064 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 1s, retry 1 of 3.
+2026-11-30 22:42:44,069 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 2s, retry 2 of 3.
+2026-11-30 22:42:46,074 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 4s, retry 3 of 3.
+2026-11-30 22:42:50,088 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 8s, retry 4 of 3.
+2026-11-30 22:42:58,092 ERROR P01 A failed: gave up after 3 retries: APIConnectionError: Connection error.
+2026-11-30 22:42:59,094 INFO [2/30] P01 A greedy seed=42 run=2
+2026-11-30 22:42:59,120 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 1s, retry 1 of 3.
+2026-11-30 22:43:00,126 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 2s, retry 2 of 3.
+2026-11-30 22:43:02,132 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 4s, retry 3 of 3.
+2026-11-30 22:43:06,150 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 8s, retry 4 of 3.
+2026-11-30 22:43:14,152 ERROR P01 A failed: gave up after 3 retries: APIConnectionError: Connection error.
+2026-11-30 22:43:15,154 INFO [3/30] P01 B greedy seed=42 run=1
+2026-11-30 22:43:15,175 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 1s, retry 1 of 3.
+2026-11-30 22:43:16,180 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 2s, retry 2 of 3.
+2026-11-30 22:43:18,185 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 4s, retry 3 of 3.
+2026-11-30 22:43:22,199 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 8s, retry 4 of 3.
+2026-11-30 22:50:37,578 WARNING No C:\Omik\Aberdeen\Eval of AI\study_project\study_project\data\papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-11-30 22:50:37,579 WARNING No redaction log found - leakage hits recorded as 0.
+2026-11-30 22:50:37,579 INFO 30 API calls planned for 2 paper(s).
+2026-11-30 22:50:37,734 INFO [1/30] P01 A greedy seed=42 run=1
+2026-11-30 22:50:38,592 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-11-30 22:50:38,595 ERROR P01 A failed: HTTP 404: Error code: 404
+2026-11-30 22:50:39,597 INFO [2/30] P01 A greedy seed=42 run=2
+2026-11-30 22:50:39,795 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-11-30 22:50:39,797 ERROR P01 A failed: HTTP 404: Error code: 404
+2026-11-30 22:50:40,798 INFO [3/30] P01 B greedy seed=42 run=1
+2026-11-30 22:50:41,028 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-11-30 22:50:41,030 ERROR P01 B failed: HTTP 404: Error code: 404
+2026-11-30 22:50:42,031 INFO [4/30] P01 B greedy seed=42 run=2
+2026-11-30 22:50:42,172 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-11-30 22:50:42,178 ERROR P01 B failed: HTTP 404: Error code: 404
+2026-11-30 22:50:43,179 INFO [5/30] P01 C greedy seed=42 run=1
+2026-11-30 22:50:43,296 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-11-30 22:50:43,300 ERROR P01 C failed: HTTP 404: Error code: 404
+2026-11-30 22:50:44,302 INFO [6/30] P01 C greedy seed=42 run=2
+2026-11-30 22:50:44,479 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-11-30 22:50:44,481 ERROR P01 C failed: HTTP 404: Error code: 404
+2026-11-30 22:50:45,483 INFO [7/30] P01 A sampled seed=101 run=1
+2026-11-30 22:50:45,630 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-11-30 22:50:45,632 ERROR P01 A failed: HTTP 404: Error code: 404
+2026-11-30 22:50:46,633 INFO [8/30] P01 A sampled seed=102 run=1
+2026-11-30 22:50:46,815 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 404 Not Found"
+2026-11-30 22:50:46,819 ERROR P01 A failed: HTTP 404: Error code: 404
+2026-11-30 22:56:03,587 WARNING No C:\Omik\Aberdeen\Eval of AI\study_project\study_project\data\papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-11-30 22:56:03,587 WARNING No redaction log found - leakage hits recorded as 0.
+2026-11-30 22:56:03,587 INFO 30 API calls planned for 2 paper(s).
+2026-11-30 22:56:03,709 INFO [1/30] P01 A greedy seed=42 run=1
+2026-11-30 22:56:03,906 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 1s, retry 1 of 3.
+2026-11-30 22:56:04,910 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 2s, retry 2 of 3.
+2026-11-30 22:56:06,915 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 4s, retry 3 of 3.
+2026-11-30 22:56:10,919 WARNING Temporary problem (APIConnectionError: Connection error.). Waiting 8s, retry 4 of 3.
+2026-11-30 23:02:51,857 WARNING No C:\Omik\Aberdeen\Eval of AI\study_project\study_project\data\papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-11-30 23:02:51,858 WARNING No redaction log found - leakage hits recorded as 0.
+2026-11-30 23:02:51,858 INFO 30 API calls planned for 2 paper(s).
+2026-11-30 23:02:51,937 INFO [1/30] P01 A greedy seed=42 run=1
+2026-11-30 23:03:15,267 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:03:16,273 INFO [2/30] P01 A greedy seed=42 run=2
+2026-11-30 23:03:17,532 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:03:17,534 INFO Determinism check: identical to run 1 = True
+2026-11-30 23:03:18,536 INFO [3/30] P01 B greedy seed=42 run=1
+2026-11-30 23:03:40,212 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:03:41,216 INFO [4/30] P01 B greedy seed=42 run=2
+2026-11-30 23:03:42,884 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:03:42,886 INFO Determinism check: identical to run 1 = True
+2026-11-30 23:03:43,888 INFO [5/30] P01 C greedy seed=42 run=1
+2026-11-30 23:04:16,062 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:04:17,067 INFO [6/30] P01 C greedy seed=42 run=2
+2026-11-30 23:04:18,417 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:04:18,419 INFO Determinism check: identical to run 1 = True
+2026-11-30 23:04:19,420 INFO [7/30] P01 A sampled seed=101 run=1
+2026-11-30 23:04:52,889 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:04:53,893 INFO [8/30] P01 A sampled seed=102 run=1
+2026-11-30 23:05:22,486 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:05:23,491 INFO [9/30] P01 A sampled seed=103 run=1
+2026-11-30 23:05:46,525 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:05:47,529 INFO [10/30] P01 B sampled seed=101 run=1
+2026-11-30 23:06:18,660 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:06:19,663 INFO [11/30] P01 B sampled seed=102 run=1
+2026-11-30 23:06:48,236 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:06:49,241 INFO [12/30] P01 B sampled seed=103 run=1
+2026-11-30 23:07:21,707 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:07:22,710 INFO [13/30] P01 C sampled seed=101 run=1
+2026-11-30 23:07:58,838 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:07:59,843 INFO [14/30] P01 C sampled seed=102 run=1
+2026-11-30 23:08:37,853 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:08:38,855 INFO [15/30] P01 C sampled seed=103 run=1
+2026-11-30 23:09:09,190 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:09:10,193 INFO [16/30] P02 A greedy seed=42 run=1
+2026-11-30 23:09:31,759 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:09:32,765 INFO [17/30] P02 A greedy seed=42 run=2
+2026-11-30 23:09:32,903 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:09:32,906 INFO Determinism check: identical to run 1 = True
+2026-11-30 23:09:33,908 INFO [18/30] P02 B greedy seed=42 run=1
+2026-11-30 23:10:06,478 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:10:07,482 INFO [19/30] P02 B greedy seed=42 run=2
+2026-11-30 23:10:07,654 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:10:07,654 INFO Determinism check: identical to run 1 = True
+2026-11-30 23:10:08,659 INFO [20/30] P02 C greedy seed=42 run=1
+2026-11-30 23:10:31,754 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:10:32,764 INFO [21/30] P02 C greedy seed=42 run=2
+2026-11-30 23:10:33,266 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:10:33,270 INFO Determinism check: identical to run 1 = True
+2026-11-30 23:10:34,273 INFO [22/30] P02 A sampled seed=101 run=1
+2026-11-30 23:11:04,750 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:11:05,755 INFO [23/30] P02 A sampled seed=102 run=1
+2026-11-30 23:11:44,169 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:11:45,173 INFO [24/30] P02 A sampled seed=103 run=1
+2026-11-30 23:12:16,169 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:12:17,174 INFO [25/30] P02 B sampled seed=101 run=1
+2026-11-30 23:12:42,765 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:12:43,770 INFO [26/30] P02 B sampled seed=102 run=1
+2026-11-30 23:13:21,163 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:13:22,168 INFO [27/30] P02 B sampled seed=103 run=1
+2026-11-30 23:13:56,144 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:13:57,146 INFO [28/30] P02 C sampled seed=101 run=1
+2026-11-30 23:14:26,734 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:14:27,737 INFO [29/30] P02 C sampled seed=102 run=1
+2026-11-30 23:15:04,460 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:15:05,462 INFO [30/30] P02 C sampled seed=103 run=1
+2026-11-30 23:15:32,633 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-11-30 23:15:33,646 INFO Blinded 6 answers. The key is in C:\Omik\Aberdeen\Eval of AI\study_project\study_project\outputs\private - annotators must NOT open it.
+2026-11-30 23:15:33,646 INFO Step 4 finished. Next: python src/05_validate_outputs.py

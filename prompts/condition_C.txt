@@ -1,0 +1,1 @@
+Given ONLY the method text below, propose a complete experimental evaluation plan. Propose baselines, datasets, metrics, ablations, human evaluation if needed, and significance tests. Give a detailed, thorough plan. Explain each choice in detail, including the justification for every baseline, dataset, metric and test. Output ONLY valid JSON in the schema provided.

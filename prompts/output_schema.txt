@@ -1,0 +1,10 @@
+{
+  "baselines": [{"name": "...", "justification": "..."}],
+  "datasets": [{"name": "...", "split": "...", "justification": "..."}],
+  "metrics": [{"name": "...", "assumption": "...", "valid_for_task": "yes/no/unclear"}],
+  "ablations": [{"name": "...", "what_it_tests": "..."}],
+  "human_evaluation": {"needed": true/false, "protocol": "...", "num_annotators": 0, "agreement_metric": "..."},
+  "significance_tests": [{"test": "...", "justification": "...", "alpha": 0.05}],
+  "leakage_risks": [{"risk": "...", "mitigation": "..."}],
+  "variance_reporting": {"seeds_reported": true/false, "num_runs": 0, "error_bars": "..."}
+}

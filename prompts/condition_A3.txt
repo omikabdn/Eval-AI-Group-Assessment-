@@ -1,0 +1,1 @@
+Read the method text below and write out the evaluation plan you would propose for it: baselines, datasets, metrics, ablations, human evaluation (if any) and significance tests. Use only this text. Output ONLY valid JSON in the schema provided.

@@ -1,0 +1,1 @@
+You are reviewing this method as a cautious ML researcher. From the method text alone, propose a complete evaluation plan and explain every decision: why each baseline is fair, what each metric assumes and when it is misleading, where data leakage could occur, and why each significance test fits. Output ONLY valid JSON in the schema provided.

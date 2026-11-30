@@ -1,0 +1,1 @@
+Given ONLY the method text below, propose a complete experimental evaluation plan. Propose baselines, datasets, metrics, ablations, human evaluation if needed, and significance tests. Output ONLY valid JSON in the schema provided.

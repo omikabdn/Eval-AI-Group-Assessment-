@@ -1,0 +1,25 @@
+paper  file                    method   A total   B total   C total  status
+--------------------------------------------------------------------------------
+D1-P01-Redacted-MethodD1-P01-Redacted-Metho     2292      2607      2637      2633  OK
+D1-P02-Redacted-MethodD1-P02-Redacted-Metho     2598      2913      2943      2939  OK
+2026-11-30 21:02:45,089 WARNING D1-P02-Redacted-Method: possible leftover ''et al.'' (5 times). Check this file by hand. This script will NOT edit it.
+D1-P03-Redacted-MethodD1-P03-Redacted-Metho     4086      4401      4431      4427  OK
+2026-11-30 21:02:45,097 WARNING D1-P03-Redacted-Method: possible leftover 'author-year citation' (5 times). Check this file by hand. This script will NOT edit it.   
+D1-P04-Redacted-MethodD1-P04-Redacted-Metho     3280      3595      3625      3621  OK
+D1-P05-Redacted-MethodD1-P05-Redacted-Metho     4945      5260      5290      5286  OK
+D2-P06-Redacted-MethodD2-P06-Redacted-Metho      668       983      1013      1009  OK
+D2-P07-Redacted-MethodD2-P07-Redacted-Metho     4676      4991      5021      5017  OK
+D2-P08-Redacted-MethodD2-P08-Redacted-Metho     3009      3324      3354      3350  OK
+D2-P09-Redacted-MethodD2-P09-Redacted-Metho     1571      1886      1916      1912  OK
+D2-P10-Redacted-MethodD2-P10-Redacted-Metho     2737      3052      3082      3078  OK
+D3-P11-Redacted-MethodD3-P11-Redacted-Metho     3070      3385      3415      3411  OK
+2026-11-30 21:02:45,194 WARNING D3-P11-Redacted-Method: possible leftover ''et al.'' (3 times). Check this file by hand. This script will NOT edit it.
+D3-P12-Redacted-MethodD3-P12-Redacted-Metho     4507      4822      4852      4848  OK
+D3-P13-Redacted-MethodD3-P13-Redacted-Metho     4351      4666      4696      4692  OK
+D3-P14-Redacted-MethodD3-P14-Redacted-Metho     1681      1996      2026      2022  OK
+2026-11-30 21:02:45,243 WARNING D3-P14-Redacted-Method: possible leftover ''et al.'' (3 times). Check this file by hand. This script will NOT edit it.
+2026-11-30 21:02:45,243 WARNING D3-P14-Redacted-Method: possible leftover 'author-year citation' (2 times). Check this file by hand. This script will NOT edit it.   
+D3-P15-Redacted-MethodD3-P15-Redacted-Metho     1951      2266      2296      2292  OK
+D3-P16-Redacted-MethodD3-P16-Redacted-Metho     3884      4199      4229      4225  OK
+
+Token counter used: tiktoken (cl100k_base)

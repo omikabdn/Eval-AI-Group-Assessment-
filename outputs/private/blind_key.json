@@ -1,0 +1,50 @@
+{
+  "356787": {
+    "paper_id": "P02",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "581c336c-96dd-4e11-bcb8-5ba82d8214b9"
+  },
+  "334053": {
+    "paper_id": "P01",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "09d222e7-45ba-4a89-85c6-171c7ac337c7"
+  },
+  "246316": {
+    "paper_id": "P01",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "08b2c093-b64f-4312-b7fa-f930c47c6342"
+  },
+  "872246": {
+    "paper_id": "P02",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "de01edb9-7d96-40df-aea5-72358cddd5b8"
+  },
+  "207473": {
+    "paper_id": "P01",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "7b6ee3a7-3364-442d-b7a7-a03e728e722e"
+  },
+  "809570": {
+    "paper_id": "P02",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "bbf0e30a-7005-4dba-aac7-6de15162ea9d"
+  }
+}

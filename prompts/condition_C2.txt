@@ -1,0 +1,1 @@
+Using ONLY the method text below, produce a complete evaluation plan: baselines, datasets, metrics, ablations, human evaluation if needed, and significance tests. Be thorough and explain every choice at length, giving reasons for each baseline, dataset, metric and test. Output ONLY valid JSON in the schema provided.

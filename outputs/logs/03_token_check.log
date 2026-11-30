@@ -1,0 +1,8 @@
+2026-11-30 21:02:40,429 WARNING No C:\Omik\Aberdeen\Eval of AI\study_project\study_project\data\papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-11-30 21:02:40,429 WARNING Model cutoff year not set yet (currently 'VERIFY_FROM_CARD'). Check the model card and update config.yaml.
+2026-11-30 21:02:40,430 INFO Condition C wording check passed (no persona words).
+2026-11-30 21:02:45,089 WARNING D1-P02-Redacted-Method: possible leftover ''et al.'' (5 times). Check this file by hand. This script will NOT edit it.
+2026-11-30 21:02:45,097 WARNING D1-P03-Redacted-Method: possible leftover 'author-year citation' (5 times). Check this file by hand. This script will NOT edit it.
+2026-11-30 21:02:45,194 WARNING D3-P11-Redacted-Method: possible leftover ''et al.'' (3 times). Check this file by hand. This script will NOT edit it.
+2026-11-30 21:02:45,243 WARNING D3-P14-Redacted-Method: possible leftover ''et al.'' (3 times). Check this file by hand. This script will NOT edit it.
+2026-11-30 21:02:45,243 WARNING D3-P14-Redacted-Method: possible leftover 'author-year citation' (2 times). Check this file by hand. This script will NOT edit it.

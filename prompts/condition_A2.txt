@@ -1,0 +1,1 @@
+Using only the method description below, design a full experimental evaluation plan. Cover baselines, datasets, metrics, ablations, whether human evaluation is needed, and significance tests. Respond with valid JSON only, following the schema provided.
