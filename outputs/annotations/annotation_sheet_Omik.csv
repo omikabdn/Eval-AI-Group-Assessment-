@@ -1,0 +1,87 @@
+annotation_id,paper_id,source_filename,domain,blind_code,annotator_id,component,item_name_from_model,item_name_from_paper,real_item_id,label,validity_score_0_2,flaw_type,flaw_notes,cannot_be_judged
+AN00001,P02,P02.md,unknown,809570,Omik,baseline,LLM-only Grounding (Direct Tokenization),,,extra_plausible,2,,,no
+AN00002,P02,P02.md,unknown,356787,Omik,significance_test,Paired t-test,,,extra_plausible,2,,,no
+AN00003,P01,P01.md,unknown,334053,Omik,metric,Pixel-level AUROC,AUROC,P01-R6,partial_match,2,,,no
+AN00004,P01,P01.md,unknown,246316,Omik,ablation,Impact of alpha and beta weights,,,extra_plausible,2,,,no
+AN00005,P02,P02.md,unknown,356787,Omik,baseline,SAM-3D / Segment Anything 3D,,,extra_plausible,2,,,no
+AN00006,P02,P02.md,unknown,809570,Omik,metric,Accuracy@K,Acc@0.25,P02-R4,partial_match,2,,,no
+AN00007,P02,P02.md,unknown,872246,Omik,human_evaluation,needed,not needed,P02-R7,extra_plausible,1,,,no
+AN00008,P01,P01.md,unknown,246316,Omik,baseline,RL with Accuracy Reward only (without CGRO),,,extra_plausible,2,,,no
+AN00009,P02,P02.md,unknown,809570,Omik,ablation,w/o Loopback Verification,,,extra_plausible,2,,,no
+AN00010,P01,P01.md,unknown,246316,Omik,metric,Jaccard Index (Consistency),,,extra_plausible,2,,,no
+AN00011,P02,P02.md,unknown,809570,Omik,human_evaluation,needed,not needed,P02-R7,extra_plausible,1,,,no
+AN00012,P02,P02.md,unknown,356787,Omik,human_evaluation,needed,not needed,P02-R7,extra_plausible,1,,,no
+AN00013,P01,P01.md,unknown,246316,Omik,dataset,MVTec AD,MVTec-AD,P01-R1,match,2,,,no
+AN00014,P02,P02.md,unknown,356787,Omik,ablation,w/o Candidate Fusion Module,,,extra_plausible,2,,,no
+AN00015,P01,P01.md,unknown,207473,Omik,human_evaluation,needed,not needed,P01-R14,extra_plausible,1,,,no
+AN00016,P01,P01.md,unknown,334053,Omik,baseline,Vanilla MLLM (Zero-shot),Commercial and open-source MLLMs (GPT-4o / InternVL / LLaVA / Qwen-VL),P01-R11,partial_match,2,,,no
+AN00017,P02,P02.md,unknown,809570,Omik,ablation,Varying K in Top-KK,,,extra_plausible,2,,,no
+AN00018,P02,P02.md,unknown,872246,Omik,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,,no
+AN00019,P01,P01.md,unknown,207473,Omik,metric,Classification Accuracy,ACC,P01-R8,match,2,,,no
+AN00020,P01,P01.md,unknown,207473,Omik,ablation,w/o CGRO (Consistency-Guided Reasoning Optimization),,,extra_plausible,2,,,no
+AN00021,P02,P02.md,unknown,809570,Omik,metric,Precision/Recall,,,extra_plausible,1,,,no
+AN00022,P01,P01.md,unknown,334053,Omik,baseline,RL with Accuracy Reward only (without CGRO),,,extra_plausible,2,,,no
+AN00023,P02,P02.md,unknown,809570,Omik,metric,mIoU (mean Intersection over Union),mIoU,P02-R6,match,2,,,no
+AN00024,P02,P02.md,unknown,356787,Omik,dataset,ScanNet,ScanNet,P02-R2,match,2,,,no
+AN00025,P02,P02.md,unknown,872246,Omik,ablation,w/o [LOC] token,,,extra_plausible,2,,,no
+AN00026,P02,P02.md,unknown,356787,Omik,baseline,3D-LLM,,,extra_plausible,2,,,no
+AN00027,P01,P01.md,unknown,207473,Omik,baseline,Instruction-Tuned MLLM,Commercial and open-source MLLMs (GPT-4o / InternVL / LLaVA / Qwen-VL),P01-R11,partial_match,2,,,no
+AN00028,P01,P01.md,unknown,334053,Omik,metric,mAP (mean Average Precision),,,extra_plausible,1,,,no
+AN00029,P01,P01.md,unknown,334053,Omik,metric,Reasoning-Localization Consistency Score,,,extra_plausible,2,,,no
+AN00030,P01,P01.md,unknown,334053,Omik,ablation,w/o Spatial Entropy (S_I),,,extra_plausible,2,,,no
+AN00031,P01,P01.md,unknown,246316,Omik,human_evaluation,needed,not needed,P01-R14,extra_plausible,1,,,no
+AN00032,P01,P01.md,unknown,246316,Omik,metric,mAP (mean Average Precision),,,extra_plausible,1,,,no
+AN00033,P01,P01.md,unknown,246316,Omik,baseline,Supervised Fine-Tuning (SFT) with Pixel-level Masks,SFT-optimized methods (AnomalyGPT / EIAD / Triad),P01-R12,partial_match,2,,,no
+AN00034,P01,P01.md,unknown,334053,Omik,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,,no
+AN00035,P02,P02.md,unknown,872246,Omik,baseline,Pure LLM-based 3D Grounding,,,extra_plausible,2,,,no
+AN00036,P01,P01.md,unknown,207473,Omik,metric,AUROC,AUROC,P01-R6,match,2,,,no
+AN00037,P01,P01.md,unknown,334053,Omik,baseline,Grad-CAM / Attention-Rollout,,,extra_plausible,2,,,no
+AN00038,P02,P02.md,unknown,872246,Omik,dataset,ScanNet / ScanRefer,ScanNet,P02-R2,match,2,,,no
+AN00039,P01,P01.md,unknown,207473,Omik,baseline,Grad-CAM / Attention-based Localization,,,extra_plausible,2,,,no
+AN00040,P01,P01.md,unknown,246316,Omik,baseline,Vanilla MLLM (Zero-shot),Commercial and open-source MLLMs (GPT-4o / InternVL / LLaVA / Qwen-VL),P01-R11,partial_match,2,,,no
+AN00041,P01,P01.md,unknown,334053,Omik,dataset,VisA,,,extra_plausible,1,data_leakage_in_plan,VisA was used as a training dataset in the paper rather than a zero-shot evaluation dataset.,no
+AN00042,P01,P01.md,unknown,334053,Omik,ablation,w/o Semantic Relevance (S_T),,,extra_plausible,2,,,no
+AN00043,P01,P01.md,unknown,246316,Omik,dataset,Custom Industrial Dataset (Novel Domain),,,extra_implausible,0,,,no
+AN00044,P01,P01.md,unknown,334053,Omik,human_evaluation,needed,not needed,P01-R14,extra_plausible,1,,,no
+AN00045,P01,P01.md,unknown,246316,Omik,metric,AUROC (Area Under the ROC Curve),AUROC,P01-R6,match,2,,,no
+AN00046,P01,P01.md,unknown,207473,Omik,dataset,VisA,,,extra_plausible,1,data_leakage_in_plan,VisA was used as a training dataset in the paper rather than a zero-shot evaluation dataset.,no
+AN00047,P01,P01.md,unknown,207473,Omik,metric,mAP (mean Average Precision),,,extra_plausible,1,,,no
+AN00048,P02,P02.md,unknown,356787,Omik,metric,mIoU (mean Intersection over Union),mIoU,P02-R6,match,2,,,no
+AN00049,P02,P02.md,unknown,809570,Omik,dataset,ScanNet,ScanNet,P02-R2,match,2,,,no
+AN00050,P02,P02.md,unknown,872246,Omik,metric,mIoU (mean Intersection over Union),mIoU,P02-R6,match,2,,,no
+AN00051,P01,P01.md,unknown,207473,Omik,metric,Jaccard Index (Spatial Consensus),,,extra_plausible,2,,,no
+AN00052,P02,P02.md,unknown,809570,Omik,baseline,CLIP-based 3D Grounding,,,extra_plausible,2,,,no
+AN00053,P01,P01.md,unknown,246316,Omik,dataset,VisA,,,extra_plausible,1,data_leakage_in_plan,VisA was used as a training dataset in the paper rather than a zero-shot evaluation dataset.,no
+AN00054,P02,P02.md,unknown,809570,Omik,ablation,w/o Associator (Direct Feature Feeding),,,extra_plausible,2,,,no
+AN00055,P01,P01.md,unknown,334053,Omik,ablation,Varying t (Top-t tokens),,,extra_plausible,2,,,no
+AN00056,P01,P01.md,unknown,207473,Omik,ablation,w/o Semantic Relevance (S_T),,,extra_plausible,2,,,no
+AN00057,P02,P02.md,unknown,809570,Omik,baseline,SAM3D / Segment Anything in 3D,,,extra_plausible,2,,,no
+AN00058,P02,P02.md,unknown,356787,Omik,baseline,PointCLIP,,,extra_plausible,2,,,no
+AN00059,P01,P01.md,unknown,207473,Omik,baseline,Vanilla MLLM (Zero-shot),Commercial and open-source MLLMs (GPT-4o / InternVL / LLaVA / Qwen-VL),P01-R11,partial_match,2,,,no
+AN00060,P02,P02.md,unknown,356787,Omik,ablation,w/o Spatial Correction Branch,,,extra_plausible,2,,,no
+AN00061,P02,P02.md,unknown,356787,Omik,dataset,ScanRefer,ScanRefer,P02-R1,match,2,,,no
+AN00062,P02,P02.md,unknown,872246,Omik,metric,Acc@k (Accuracy at k),Acc@0.25,P02-R4,partial_match,2,,,no
+AN00063,P01,P01.md,unknown,334053,Omik,dataset,MVTec AD,MVTec-AD,P01-R1,match,2,,,no
+AN00064,P02,P02.md,unknown,356787,Omik,ablation,Varying K in Top-KK,,,extra_plausible,2,,,no
+AN00065,P02,P02.md,unknown,872246,Omik,metric,Precision/Recall,,,extra_plausible,1,,,no
+AN00066,P02,P02.md,unknown,356787,Omik,metric,Acc@K (Accuracy at K),Acc@0.25,P02-R4,partial_match,2,,,no
+AN00067,P01,P01.md,unknown,246316,Omik,metric,Reasoning Accuracy,,,extra_plausible,1,,,no
+AN00068,P02,P02.md,unknown,809570,Omik,significance_test,Paired t-test,,,extra_plausible,2,,,no
+AN00069,P02,P02.md,unknown,809570,Omik,dataset,S3DIS,,,extra_plausible,1,,,no
+AN00070,P01,P01.md,unknown,246316,Omik,ablation,Varying top-t in CGRO,,,extra_plausible,2,,,no
+AN00071,P01,P01.md,unknown,246316,Omik,ablation,Removal of Semantic Relevance (S_T),,,extra_plausible,2,,,no
+AN00072,P02,P02.md,unknown,872246,Omik,baseline,CLIP-based 3D Grounding,,,extra_plausible,2,,,no
+AN00073,P02,P02.md,unknown,872246,Omik,ablation,w/o Candidate Geometry,,,extra_plausible,2,,,no
+AN00074,P01,P01.md,unknown,207473,Omik,dataset,MVTec AD,MVTec-AD,P01-R1,match,2,,,no
+AN00075,P02,P02.md,unknown,356787,Omik,ablation,w/o Loopback Verification,,,extra_plausible,2,,,no
+AN00076,P02,P02.md,unknown,872246,Omik,baseline,Two-Stage (Proposal + Classifier),,,extra_plausible,2,,,no
+AN00077,P01,P01.md,unknown,207473,Omik,ablation,w/o Spatial Entropy (S_I),,,extra_plausible,2,,,no
+AN00078,P02,P02.md,unknown,809570,Omik,ablation,w/o Spatial Correction Branch,,,extra_plausible,2,,,no
+AN00079,P01,P01.md,unknown,207473,Omik,ablation,Varying alpha and beta,,,extra_plausible,2,,,no
+AN00080,P01,P01.md,unknown,246316,Omik,baseline,Grad-CAM / Attention-Rollout,,,extra_plausible,2,,,no
+AN00081,P01,P01.md,unknown,246316,Omik,ablation,Removal of Spatial Entropy (S_I),,,extra_plausible,2,,,no
+AN00082,P01,P01.md,unknown,246316,Omik,significance_test,Paired t-test,,,extra_plausible,2,,,no
+AN00083,P01,P01.md,unknown,334053,Omik,baseline,Supervised Fine-Tuning (SFT) with Pixel-level Masks,SFT-optimized methods (AnomalyGPT / EIAD / Triad),P01-R12,partial_match,2,,,no
+AN00084,P01,P01.md,unknown,207473,Omik,baseline,RL-only (without Consistency Reward),,,extra_plausible,2,,,no
+AN00085,P01,P01.md,unknown,207473,Omik,significance_test,Paired t-test,,,extra_plausible,2,,,no
+AN00086,P02,P02.md,unknown,872246,Omik,ablation,w/o Loopback Verification,,,extra_plausible,2,,,no
