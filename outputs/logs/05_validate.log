@@ -1,0 +1,6 @@
+2026-12-01 21:08:14,880 INFO Checked 40 answers: 29 fully valid, 0 repaired, 11 invalid, 0 cut off.
+2026-12-01 21:08:14,880 INFO Report: C:\Omik\Aberdeen\Eval of AI\study_project\study_project\outputs\parsed\validation_report.csv
+2026-12-01 21:08:14,880 INFO Next: python src/06_build_annotation_sheet.py (after the full run) or review the pilot answers first.
+2026-12-02 12:22:30,520 INFO Checked 124 answers: 109 fully valid, 0 repaired, 15 invalid, 0 cut off.
+2026-12-02 12:22:30,521 INFO Report: C:\Temp\2_dec_single_pipeline_ver\outputs\parsed\validation_report.csv
+2026-12-02 12:22:30,521 INFO Next: python src/06_build_annotation_sheet.py (after the full run) or review the pilot answers first.

@@ -1,0 +1,6 @@
+2026-12-01 21:15:52,305 WARNING No C:\Omik\Aberdeen\Eval of AI\study_project\study_project\data\papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-01 21:15:52,320 INFO Wrote 86 blind rows. Sheets for: Omik, Omkar
+2026-12-01 21:15:52,320 INFO Files are in C:\Omik\Aberdeen\Eval of AI\study_project\study_project\outputs\annotations. Annotators should do the REAL template first (see the guide).
+2026-12-02 12:25:28,957 WARNING No C:\Temp\2_dec_single_pipeline_ver\data\papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-02 12:25:29,162 INFO Wrote 704 blind rows. Sheets for: Omik, Omkar
+2026-12-02 12:25:29,162 INFO Files are in C:\Temp\2_dec_single_pipeline_ver\outputs\annotations. Annotators should do the REAL template first (see the guide).
