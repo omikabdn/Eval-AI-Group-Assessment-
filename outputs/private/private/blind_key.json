@@ -1,0 +1,386 @@
+{
+  "946335": {
+    "paper_id": "P10",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "5d2b09f3-400e-4f96-bd50-4c4cf9363841"
+  },
+  "145561": {
+    "paper_id": "P08",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "cd1876e6-96d1-4976-83d3-96baab1e6335"
+  },
+  "865179": {
+    "paper_id": "P09",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "b83af861-e44b-467b-9b5b-737c6c7de644"
+  },
+  "581741": {
+    "paper_id": "P04",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "0300732b-cf86-42c1-8ad6-ad0b0b439fbb"
+  },
+  "662275": {
+    "paper_id": "P08",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "cfa6e0f9-6ad7-410e-9ad6-52fb7bce32a1"
+  },
+  "230889": {
+    "paper_id": "P04",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "676bc39f-3648-4e46-934d-5437a8221178"
+  },
+  "496922": {
+    "paper_id": "P11",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "2cc505f3-dcd9-4e2e-b10c-989f2e628b2c"
+  },
+  "182627": {
+    "paper_id": "P14",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "0d5c7600-6551-43a7-887d-8fea02244bd8"
+  },
+  "678856": {
+    "paper_id": "P05",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "670323a5-5f41-41f9-b8b9-60f55c8fe6b3"
+  },
+  "407419": {
+    "paper_id": "P02",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "581c336c-96dd-4e11-bcb8-5ba82d8214b9"
+  },
+  "969693": {
+    "paper_id": "P12",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "f1019595-00c4-430b-86af-1dd9f9f9095a"
+  },
+  "759176": {
+    "paper_id": "P02",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "de01edb9-7d96-40df-aea5-72358cddd5b8"
+  },
+  "748564": {
+    "paper_id": "P15",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "a3f2639b-ed07-4b1e-8d78-7eda487f489b"
+  },
+  "479201": {
+    "paper_id": "P09",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "47008ce5-1b35-458f-8e39-a0aeb888677f"
+  },
+  "705397": {
+    "paper_id": "P04",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "ad2b6f4e-f9cc-4878-9573-bcfda06d09f7"
+  },
+  "301629": {
+    "paper_id": "P12",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "d571b8a8-3b36-46fe-ab11-b990cb15aa58"
+  },
+  "838797": {
+    "paper_id": "P10",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "5f70486f-d307-4890-b907-4016ccf91153"
+  },
+  "172933": {
+    "paper_id": "P14",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "0687a22f-75d3-4b85-928d-a303aa95155f"
+  },
+  "148050": {
+    "paper_id": "P07",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "620ff8ec-9d58-4670-9c0e-920dbd633803"
+  },
+  "793384": {
+    "paper_id": "P11",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "2280baaa-14ab-4f01-88ae-c6d2df64b7b7"
+  },
+  "338968": {
+    "paper_id": "P16",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "2ea2b2d8-13c3-4448-91cb-8e4b345219a2"
+  },
+  "910620": {
+    "paper_id": "P11",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "f5e0bf7f-e782-4a51-bdf4-a9b0d211e1a2"
+  },
+  "403445": {
+    "paper_id": "P13",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "282dd8a7-9948-48ae-bd80-896c72e8a537"
+  },
+  "183667": {
+    "paper_id": "P09",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "950d2a8d-66a3-49b0-a5f7-e0613a0cea87"
+  },
+  "996865": {
+    "paper_id": "P07",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "c936467f-79f1-4b16-bb02-cce66358c9f8"
+  },
+  "344098": {
+    "paper_id": "P08",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "f0da5a56-b024-4208-8d59-a4422a0aa3a1"
+  },
+  "205907": {
+    "paper_id": "P16",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "ca7d3fcd-ea3f-470c-a132-bb60cabc4820"
+  },
+  "498591": {
+    "paper_id": "P15",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "bc9ce2d7-a909-4483-b187-8569a6aa6bb2"
+  },
+  "391476": {
+    "paper_id": "P01",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "7b6ee3a7-3364-442d-b7a7-a03e728e722e"
+  },
+  "575435": {
+    "paper_id": "P07",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "99c0f98f-1f2e-4e31-9fe1-8aab60be76d0"
+  },
+  "766563": {
+    "paper_id": "P06",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "2571f113-4c17-41cd-8b35-dd8ae0a27494"
+  },
+  "974628": {
+    "paper_id": "P15",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "1d91c2c0-54b2-40aa-8bd9-0ccac65a1bb8"
+  },
+  "482554": {
+    "paper_id": "P05",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "42decc6f-723e-4fed-8f3e-cd6b778f90cf"
+  },
+  "270555": {
+    "paper_id": "P13",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "e11e4a95-ac27-40dd-9f4a-2632c848f2e7"
+  },
+  "488162": {
+    "paper_id": "P16",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "55753e6b-3306-41fa-995f-3f25a175946f"
+  },
+  "472528": {
+    "paper_id": "P01",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "08b2c093-b64f-4312-b7fa-f930c47c6342"
+  },
+  "319684": {
+    "paper_id": "P10",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "8039d9e7-bcdc-4a7a-bb72-e1532dc7875f"
+  },
+  "802729": {
+    "paper_id": "P13",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "798b46e3-ca80-4011-ad94-73a10b798198"
+  },
+  "379946": {
+    "paper_id": "P02",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "bbf0e30a-7005-4dba-aac7-6de15162ea9d"
+  },
+  "835911": {
+    "paper_id": "P12",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "69989574-70f5-4316-8751-27dbf4a7503c"
+  },
+  "816751": {
+    "paper_id": "P03",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "d65c70e3-8d7c-421d-8c31-65c5bc6783c9"
+  },
+  "779514": {
+    "paper_id": "P03",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "e318661c-a48c-407c-ac80-7408a897bda8"
+  },
+  "174870": {
+    "paper_id": "P05",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "cb321c6e-dec5-4fa1-a1b7-c81f892ed2fa"
+  },
+  "738720": {
+    "paper_id": "P06",
+    "prompt_name": "A",
+    "condition": "A",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "9195b450-b1a8-4c70-a7d2-154b86eeab35"
+  },
+  "765822": {
+    "paper_id": "P06",
+    "prompt_name": "C",
+    "condition": "C",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "36f9fcac-c6b3-497d-9347-3adae39317a2"
+  },
+  "279451": {
+    "paper_id": "P01",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "09d222e7-45ba-4a89-85c6-171c7ac337c7"
+  },
+  "660086": {
+    "paper_id": "P03",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "901f08c2-a8a2-4d8f-8040-22336fbedfa9"
+  },
+  "864544": {
+    "paper_id": "P14",
+    "prompt_name": "B",
+    "condition": "B",
+    "truncated": false,
+    "leakage_hits_for_paper": 0,
+    "run_id": "baa1609a-1ddb-4f2b-b3a2-917de8eaf2ac"
+  }
+}
