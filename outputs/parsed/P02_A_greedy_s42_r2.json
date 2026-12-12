@@ -1,0 +1,97 @@
+{
+  "run_id": "867889e8-1307-4298-b608-45e1e1a1dac8",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "3D-LLM / LLaVA-3D",
+        "justification": "Standard benchmarks for 3D-language grounding that use LLMs to reason over 3D scenes."
+      },
+      {
+        "name": "PointCLIP / CLIP-based Grounding",
+        "justification": "To evaluate the gain of using a structured candidate bank and LLM reasoning over simple contrastive feature matching."
+      },
+      {
+        "name": "SAM-3D / Mask3D",
+        "justification": "To compare the candidate generation and refinement quality against state-of-the-art 3D segmentation models."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "ScanRefer",
+        "split": "train/val/test",
+        "justification": "Standard dataset for 3D language grounding in indoor scenes, providing the necessary point clouds and textual instructions."
+      },
+      {
+        "name": "ReferIt3D",
+        "split": "train/val/test",
+        "justification": "Focuses on disambiguating objects in a scene, which directly tests the 'Semantic-Spatial Selector' and 'Loopback Verification' modules."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "mIoU (mean Intersection over Union)",
+        "assumption": "The target object is a binary mask of points.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Acc@K (Accuracy at K)",
+        "assumption": "The target object is correctly identified if it is among the top K candidates.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Precision/Recall",
+        "assumption": "Point-level classification of the final mask.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Loopback Verification",
+        "what_it_tests": "The contribution of the mask refinement and reranking stage compared to using the top candidate from the selector."
+      },
+      {
+        "name": "w/o Spatial Correction Branch",
+        "what_it_tests": "The importance of the [LOC] token and geometric descriptors in disambiguating semantically similar objects."
+      },
+      {
+        "name": "w/o Candidate Bank (Direct Point-to-LLM)",
+        "what_it_tests": "The efficiency and effectiveness of the candidate-level representation versus raw point-level tokens."
+      },
+      {
+        "name": "Varying K in Top-KK",
+        "what_it_tests": "The sensitivity of the final result to the number of candidates passed to the verification module."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Annotators review the predicted masks and the generated [SEG]/[LOC] reasoning to determine if the model's 'reasoning' aligns with the final 'localization'.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in mIoU over baselines is statistically significant across different scenes.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Pre-trained Candidate Generator may have seen the test set point clouds during its own training.",
+        "mitigation": "Use a candidate generator trained on a disjoint dataset or a generic zero-shot model."
+      },
+      {
+        "risk": "LLM may have seen ScanRefer/ReferIt3D descriptions in its pre-training corpus.",
+        "mitigation": "Use paraphrased instructions or a strictly controlled LLM version."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

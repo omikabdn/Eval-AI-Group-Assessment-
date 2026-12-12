@@ -1,0 +1,92 @@
+{
+  "run_id": "5c704caa-808a-4b97-a250-7a50254f6b80",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Audio-only ASR (Whisper + LLaMA)",
+        "justification": "Establishes the performance floor by removing the visual modality and the OT alignment mechanism."
+      },
+      {
+        "name": "Visual-only ASR (AV-HuBERT + LLaMA)",
+        "justification": "Establishes the performance floor by removing the acoustic modality and the OT alignment mechanism."
+      },
+      {
+        "name": "Naive Multimodal Fusion (Concat without OT)",
+        "justification": "Tests whether the Optimal Transport (OT) alignment and contrastive loss actually improve performance over simple feature concatenation."
+      },
+      {
+        "name": "Standard AV-ASR (e.g., AV-HuBERT end-to-end)",
+        "justification": "Compares the proposed LLM-based decoder approach against state-of-the-art non-LLM audio-visual speech recognition models."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "LRS3-TED",
+        "split": "Train/Val/Test",
+        "justification": "Standard large-scale dataset for audio-visual speech recognition containing diverse speakers and natural speech."
+      },
+      {
+        "name": "VoxCeleb2",
+        "split": "Train/Val/Test",
+        "justification": "Provides high-variance acoustic and visual signals to test the robustness of the OT alignment and virtual buckets."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "Standard metric for ASR tasks measuring the edit distance between predicted and target text.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Character Error Rate (CER)",
+        "assumption": "Measures accuracy at the character level, useful for languages or domains with high OOV rates.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without OT Alignment Loss",
+        "what_it_tests": "The contribution of the cross-entropy loss derived from OT coupling matrices to the final ASR performance."
+      },
+      {
+        "name": "Without Virtual Buckets",
+        "what_it_tests": "The effectiveness of filtering non-informative/noise frames in the alignment process."
+      },
+      {
+        "name": "Fusion Strategy Comparison",
+        "what_it_tests": "Compares C_Concat, Add, Cross_att, and Q-former to validate the empirical choice of channel-wise concatenation."
+      },
+      {
+        "name": "Frozen vs. Unfrozen Encoders",
+        "what_it_tests": "Whether fine-tuning the Whisper or AV-HuBERT encoders provides significant gains over the proposed frozen-encoder + LoRA-LLM setup."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "Not required as the task is ASR with objective ground-truth transcriptions.",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the reduction in WER between the proposed method and the naive fusion baseline is statistically significant across different test segments.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Data overlap between the pre-training sets of Whisper/AV-HuBERT and the evaluation dataset.",
+        "mitigation": "Use a strictly held-out test set and report results on a dataset not used in the pre-training of the frozen encoders."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard deviation of WER across multiple random seeds for LoRA initialization."
+    }
+  }
+}

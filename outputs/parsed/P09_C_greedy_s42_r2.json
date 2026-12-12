@@ -1,0 +1,106 @@
+{
+  "run_id": "3aa3d172-73e4-400a-9a4e-3bc53bd2a332",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard SELD Baseline",
+        "justification": "A model trained only on reverberant data (DRIR) using the same architecture and SELD loss, without PGKD or curriculum learning, to establish a performance floor."
+      },
+      {
+        "name": "Free-Field Only Model",
+        "justification": "A model trained only on free-field data to evaluate the performance gap between ideal conditions and reverberant environments."
+      },
+      {
+        "name": "Standard Knowledge Distillation (KD)",
+        "justification": "A model using a teacher trained on a general dataset (not specifically physics-guided free-field) to determine if the 'physics-guided' aspect of the teacher provides specific value over general KD."
+      },
+      {
+        "name": "Curriculum Learning Baseline",
+        "justification": "A model using the probabilistic shift from free-field to reverberant inputs but without the PGKD feature-alignment loss, to isolate the effect of the training strategy from the distillation loss."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "DCASE Challenge SELD Datasets",
+        "split": "Train/Validation/Test",
+        "justification": "Standard benchmarks for Sound Event Localization and Detection that provide diverse room acoustics and source configurations."
+      },
+      {
+        "name": "Synthetic DRIR (Custom)",
+        "split": "Train/Test",
+        "justification": "Necessary to create the exact pairs of (x_rev, x_ff) required by the PGKD method using the free-field model described in the text."
+      },
+      {
+        "name": "Cross-Room Test Set",
+        "split": "Test",
+        "justification": "To specifically test 'room-robustness', the model should be evaluated on rooms not seen during training to verify the generalization of the room-independent representations."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Error (deg)",
+        "assumption": "Measures the angular difference between predicted and ground truth DOA.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "F1-Score",
+        "assumption": "Measures the accuracy of sound event detection (class and activity).",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SELD Score",
+        "assumption": "A composite metric combining detection and localization accuracy as per DCASE standards.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Removal of Projection Matrix W",
+        "what_it_tests": "Tests whether the alignment of latent coordinate systems is necessary for effective distillation."
+      },
+      {
+        "name": "Fixed Input (No Curriculum)",
+        "what_it_tests": "Tests if training exclusively on x_rev (with PGKD) or exclusively on x_ff is inferior to the probabilistic curriculum strategy."
+      },
+      {
+        "name": "Different Distillation Layers",
+        "what_it_tests": "Tests if aligning features at the backbone output is superior to aligning at earlier or later layers."
+      },
+      {
+        "name": "Varying Lambda (λ)",
+        "what_it_tests": "Tests the sensitivity of the model to the weight of the PGKD loss relative to the SELD loss."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used to compare the SELD scores of the proposed method against baselines across multiple test sets/rooms, as the scores may not be normally distributed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Teacher model training on data that overlaps with the student's test set.",
+        "mitigation": "Ensure the large-scale free-field dataset DG is synthesized independently and that no specific room geometries from the test set are used to generate the teacher's training data."
+      },
+      {
+        "risk": "Information leakage via the free-field pairs during training.",
+        "mitigation": "Strictly separate the test set; the student must never see the x_ff version of a test sample during training."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

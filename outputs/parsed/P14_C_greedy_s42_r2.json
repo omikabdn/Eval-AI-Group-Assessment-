@@ -1,0 +1,120 @@
+{
+  "run_id": "3ddb182d-5631-44a5-82ba-d147ba8651d0",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "SFT (Supervised Fine-Tuning)",
+        "justification": "Establishes a performance floor using standard supervised learning on mathematical datasets to determine the gain provided by preference optimization."
+      },
+      {
+        "name": "Standard DPO (Direct Preference Optimization)",
+        "justification": "The method is a preference optimization approach; comparing against vanilla DPO using correctness-only labels tests the value of the proposed rubric-based and stage-wise strategy."
+      },
+      {
+        "name": "Rejection Sampling / Best-of-N",
+        "justification": "The method claims to solve the 'ability scarcity' problem where on-policy sampling fails; this baseline tests if simply picking the best of many samples is sufficient."
+      },
+      {
+        "name": "Off-policy Preference Training (Teacher-Student)",
+        "justification": "The method argues that using external references directly causes distribution shift; this baseline uses teacher-generated preferred samples to validate the necessity of RGSI."
+      },
+      {
+        "name": "GRPO / PPO (RLHF)",
+        "justification": "The text mentions these as state-of-the-art for inducing reasoning behaviors; comparing against them validates if the 'Internalize-Then-Improve' approach is more efficient for conceptual reasoning."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "GSM8K",
+        "split": "test",
+        "justification": "Standard benchmark for grade-school math to ensure general mathematical reasoning is maintained."
+      },
+      {
+        "name": "MATH",
+        "split": "test",
+        "justification": "Harder competition-level math problems to test the limits of the internalized reasoning strategies."
+      },
+      {
+        "name": "ConceptMath",
+        "split": "test",
+        "justification": "Explicitly mentioned in the text as a benchmark for concept-level reasoning, which is the primary target of the proposed method."
+      },
+      {
+        "name": "CounterMath",
+        "split": "test",
+        "justification": "Explicitly mentioned as a benchmark for counterexample-based reasoning, directly testing the 'example-driven' capability."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Pass@k (Accuracy)",
+        "assumption": "Final answer correctness is the ultimate goal of mathematical reasoning.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Example-Adoption Rate",
+        "assumption": "The model is actually using example-based reasoning rather than just getting the right answer via a different path.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Rubric-based Score",
+        "assumption": "A multi-dimensional rubric can quantify the quality of the reasoning process independently of the final answer.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without RGSI",
+        "what_it_tests": "Tests whether the Reference-Guided Student Internalization is necessary to avoid distribution shift compared to using raw reference data."
+      },
+      {
+        "name": "Single-Stage Training",
+        "what_it_tests": "Tests the 'Progressive nature of capability acquisition' by training on method-oriented and correctness-oriented goals simultaneously."
+      },
+      {
+        "name": "Correctness-only Preference",
+        "what_it_tests": "Tests if the method-oriented rubric (encouraging example-based reasoning) provides a benefit over standard binary correctness signals."
+      },
+      {
+        "name": "No Internalization Stage",
+        "what_it_tests": "Tests if the model can learn the strategy without first 'internalizing' the reference style via RGSI."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where expert mathematicians rate responses based on the proposed rubric: (1) Did the model use an example/counterexample? (2) Was the example logically sound? (3) Did the example lead to the correct conclusion?",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa or Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in accuracy over baselines is statistically significant across different problem sets.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used for human evaluation scores which may not be normally distributed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Contamination of test sets in the pre-training data of the base LLMs used.",
+        "mitigation": "Use a held-out set of newly synthesized mathematical problems or strictly filtered benchmarks."
+      },
+      {
+        "risk": "Overfitting to the specific style of the reference guides used in RGSI.",
+        "mitigation": "Evaluate on out-of-distribution (OOD) benchmarks and use diverse reference sources."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

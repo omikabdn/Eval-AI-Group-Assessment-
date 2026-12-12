@@ -1,0 +1,102 @@
+{
+  "run_id": "a688c89d-aae4-460c-85f4-7a2073e5dcf9",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "SFT (Supervised Fine-Tuning)",
+        "justification": "Establishes the performance floor using the same reference-guided data without preference optimization to isolate the gain from the 'Improve' stage."
+      },
+      {
+        "name": "Standard DPO (Direct Preference Optimization)",
+        "justification": "A fair comparison to determine if the 'stage-wise rubric' approach is superior to standard binary preference optimization on the same dataset."
+      },
+      {
+        "name": "Rejection Sampling (Best-of-N)",
+        "justification": "Tests if the model can achieve similar results simply by sampling and filtering for correctness, rather than internalizing the strategy via training."
+      },
+      {
+        "name": "Stronger Teacher Model (Zero-shot/Few-shot)",
+        "justification": "Determines if the method allows a smaller model to bridge the gap to larger models (as claimed) or if it merely mimics a specific teacher's style."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "GSM8K / MATH",
+        "split": "Train/Test",
+        "justification": "Standard benchmarks for mathematical reasoning to ensure comparability with existing LLM literature."
+      },
+      {
+        "name": "ConceptMath / CounterMath",
+        "split": "Test",
+        "justification": "Specifically mentioned in the text as benchmarks for concept-level reasoning and counterexample construction; critical for validating the 'example-driven' claim."
+      },
+      {
+        "name": "OOD Math Dataset (e.g., AMC or AIME)",
+        "split": "Test",
+        "justification": "Necessary to verify the claim that there is 'no degradation in general mathematical reasoning ability' on out-of-distribution tasks."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Final Answer Accuracy",
+        "assumption": "Assumes that correct answers imply correct reasoning (which the paper explicitly challenges).",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Rubric-based Strategy Adherence Score",
+        "assumption": "Assumes the rubric accurately captures 'example-based reasoning' and that the evaluator (LLM or human) is consistent.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Pass@k",
+        "assumption": "Assumes the model's ability to find a correct path is a proxy for capability, regardless of the strategy used.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "RGSI vs. Direct Reference Use",
+        "what_it_tests": "Whether regenerating responses in the student's own style (RGSI) actually reduces distribution shift compared to using teacher samples directly."
+      },
+      {
+        "name": "Single-stage vs. Stage-wise Training",
+        "what_it_tests": "Whether the decomposition into 'method-oriented' then 'correctness-oriented' stages is necessary for capability acquisition."
+      },
+      {
+        "name": "Rubric-based vs. Binary Reward",
+        "what_it_tests": "Whether multi-dimensional signals provide a better gradient for learning than simple correct/incorrect labels."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where expert mathematicians rate responses based on the 'internalization' of example-based reasoning, regardless of final answer correctness.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon Signed-Rank Test",
+        "justification": "To determine if the improvement over baselines is statistically significant across different problem sets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Contamination of test sets in the reference-guided data construction phase.",
+        "mitigation": "Strictly ensure that no problems from the test sets of GSM8K, MATH, or ConceptMath are used as references for RGSI."
+      },
+      {
+        "risk": "Overfitting to the specific rubric used during the 'Internalize' stage.",
+        "mitigation": "Evaluate on benchmarks with different reasoning requirements to ensure the model hasn't just learned to 'mimic the rubric's keywords'."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

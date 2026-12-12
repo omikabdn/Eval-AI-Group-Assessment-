@@ -1,0 +1,106 @@
+{
+  "run_id": "cc21247f-cec7-410e-8885-be16ca0d7b54",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Audio-only LLM (Whisper + LLaMA)",
+        "justification": "Isolates the contribution of the visual modality and the OT alignment process by removing the visual encoder and visual OT loss."
+      },
+      {
+        "name": "Visual-only LLM (AV-HuBERT + LLaMA)",
+        "justification": "Isolates the contribution of the acoustic modality to determine if the model is over-relying on lip-reading (visual) vs. audio."
+      },
+      {
+        "name": "Direct Concatenation (No OT Alignment)",
+        "justification": "A fair comparison to test if the Optimal Transport (OT) alignment and the associated contrastive loss actually improve feature fusion over simple linear projections."
+      },
+      {
+        "name": "Standard AV-ASR (Non-LLM)",
+        "justification": "Compares the proposed LLM-based decoder against state-of-the-art specialized AV-ASR architectures to justify the use of a large language model."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "LRS3-TED",
+        "split": "Train/Val/Test",
+        "justification": "Standard benchmark for Audio-Visual Speech Recognition (AVSR) providing the necessary aligned audio, video, and text triplets."
+      },
+      {
+        "name": "VoxCeleb2",
+        "split": "Train/Val/Test",
+        "justification": "Tests robustness across different speakers and acoustic environments to ensure the OT alignment generalizes beyond a single dataset."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "Assumes that the target text is a gold-standard transcription and that deletions/insertions/substitutions are equally weighted.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Character Error Rate (CER)",
+        "assumption": "Assumes character-level accuracy is a proxy for phonetic alignment quality.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Perplexity",
+        "assumption": "Assumes that the LLM's confidence in the generated sequence correlates with transcription accuracy.",
+        "valid_for_task": "unclear"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without Virtual Buckets",
+        "what_it_tests": "Tests the hypothesis that filtering non-informative frames (noise/outliers) via virtual buckets improves alignment quality."
+      },
+      {
+        "name": "Without OT Contrastive Loss",
+        "what_it_tests": "Tests whether the soft pseudo-labels from OT actually guide the feature learning or if the AR loss is sufficient."
+      },
+      {
+        "name": "Fusion Strategy Comparison",
+        "what_it_tests": "Compares C_Concat, Add, Cross_att, and Q-former to validate the empirical choice of channel-wise concatenation."
+      },
+      {
+        "name": "Frozen vs. Unfrozen Encoders",
+        "what_it_tests": "Tests if fine-tuning the Whisper/AV-HuBERT encoders provides significant gains over the proposed frozen-encoder + LoRA-LLM setup."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where annotators compare transcriptions from the proposed model vs. the best baseline for semantic correctness and fluency.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the reduction in WER is statistically significant across different test samples compared to the baseline.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used if the distribution of error rates across samples is non-normal, providing a more robust non-parametric alternative to the t-test.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Pre-training overlap: LLaMA or Whisper may have seen the test set (e.g., LRS3) during their massive pre-training phase.",
+        "mitigation": "Evaluate on a completely private, recently recorded dataset or use a 'held-out' subset of data not available in public web-crawls."
+      },
+      {
+        "risk": "Target text leakage: The target text is used during training to compute OT coupling and AR loss; if not strictly separated, the model may memorize mappings.",
+        "mitigation": "Ensure strict separation of training and testing sets and verify that target text is never provided during the inference stage."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

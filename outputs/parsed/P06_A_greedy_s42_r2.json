@@ -1,0 +1,93 @@
+{
+  "run_id": "a721d8c2-bb9b-4e09-98a8-58781455019e",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Real-data only",
+        "justification": "Establishes a performance floor using only the original dataset D_real without any synthetic augmentation."
+      },
+      {
+        "name": "Random text TTS",
+        "justification": "Tests if the LLM-based scenario and dialogue generation (Stage I) provides a benefit over using random or generic text for TTS synthesis."
+      },
+      {
+        "name": "Single-speaker TTS augmentation",
+        "justification": "Evaluates the necessity of the multi-speaker conversational simulation and metadata-conditioning."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Hungarian Speech Corpus",
+        "split": "Train/Val/Test",
+        "justification": "The method is instantiated for Hungarian; a standard Hungarian ASR or speaker-ID dataset is needed to evaluate the impact of D_syn."
+      },
+      {
+        "name": "Common Voice (Hungarian)",
+        "split": "Train/Test",
+        "justification": "Provides a diverse set of real speakers to validate the generalizability of the synthetic augmentation."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "The downstream task is ASR (implied by the audio-transcript pairs notation).",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Speaker Identification Accuracy",
+        "assumption": "The 'speaker-aware' nature of the simulation suggests a goal of maintaining speaker identity.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Perceptual Naturalness (MOS)",
+        "assumption": "Synthetic audio must sound realistic to be an effective augmentation.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without Metadata Conditioning",
+        "what_it_tests": "Whether the age, gender, occupation, and role metadata actually improve the quality or diversity of the synthetic data."
+      },
+      {
+        "name": "Without Scenario Generation",
+        "what_it_tests": "Whether the two-step prompting (scenario then dialogue) is superior to direct dialogue generation."
+      },
+      {
+        "name": "Varying Synthetic/Real Ratio",
+        "what_it_tests": "The optimal balance between D_real and D_syn for training."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Mean Opinion Score (MOS) for naturalness and a Turing test to distinguish between real conversational audio and synthetic conversational audio.",
+      "num_annotators": 10,
+      "agreement_metric": "Krippendorff's Alpha"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the WER of the model trained on D_real vs the model trained on D_real U D_syn.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "LLM training data overlap",
+        "mitigation": "Ensure the LLM used for dialogue generation was not trained on the specific test set of the target ASR task."
+      },
+      {
+        "risk": "TTS voice overlap",
+        "mitigation": "Verify that the TTS voices used for synthesis are distinct from the speakers in the test set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

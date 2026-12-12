@@ -1,0 +1,107 @@
+{
+  "run_id": "f62aa47e-2559-4dba-b6f9-31882dc2e06c",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "RLVR (Reinforcement Learning from Verifiable Rewards)",
+        "justification": "The method explicitly positions itself as an improvement over RLVR for SP tasks; it provides the baseline for accuracy without confidence calibration."
+      },
+      {
+        "name": "RLCR (Reinforcement Learning for Confidence Calibration)",
+        "justification": "RLCR uses a Brier score penalty to address overconfidence; it is the most direct competitor for achieving calibrated confidence."
+      },
+      {
+        "name": "Standard GRPO with plain AURC reward",
+        "justification": "Necessary to isolate the benefit of the 'Lifted AURC' reformulation (the push-pull dynamic) from the general use of AURC in an RL framework."
+      },
+      {
+        "name": "SFT (Supervised Fine-Tuning) on (Prompt, Response, Confidence) triplets",
+        "justification": "Establishes whether the RL-based ranking approach outperforms simple imitation of calibrated confidence labels."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MATH / GSM8K",
+        "split": "Train/Test split",
+        "justification": "The method mentions RLVR is the gold standard for mathematical tasks; these datasets provide the programmatic verifiers required for the binary reward."
+      },
+      {
+        "name": "HumanEval / MBPP",
+        "split": "Train/Test split",
+        "justification": "The method mentions coding tasks; these allow for exact correctness verification via unit tests."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "AURC (Area Under the Risk-Coverage Curve)",
+        "assumption": "Assumes that the confidence scorer is monotonically related to the probability of correctness.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Expected Calibration Error (ECE)",
+        "assumption": "Assumes that verbalized confidence can be mapped to a probability distribution.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Accuracy @ Coverage X%",
+        "assumption": "Assumes the user has a specific risk tolerance (coverage threshold).",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Brier Score",
+        "assumption": "Assumes the confidence is a point estimate of probability; misleading if the model is consistently biased but precise.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Lifted vs. Plain AURC",
+        "what_it_tests": "Tests the 'push-pull' dynamic hypothesis: whether rewarding correct answers (instead of just penalizing wrong ones) improves the confidence margin."
+      },
+      {
+        "name": "Batch Size (B) and Rollout Count (G)",
+        "what_it_tests": "Tests the approximation quality of the mini-batch ranking versus the population-level global ranking."
+      },
+      {
+        "name": "Verbalized Confidence vs. Logit-based Confidence",
+        "what_it_tests": "Tests if the RLSR framework is agnostic to the confidence scorer type as claimed in Section 3."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where humans rate the 'helpfulness' and 'trustworthiness' of the model's verbalized confidence when the model is wrong.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Welch's t-test",
+        "justification": "To compare AURC scores across different seeds where variances may differ.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Bootstrap Resampling",
+        "justification": "To calculate confidence intervals for the Risk-Coverage curves, as AURC is a rank-based aggregate metric.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Contamination of test sets in the pretrained LLM",
+        "mitigation": "Use a held-out 'canary' set or a recently released benchmark to ensure the model hasn't seen the solutions."
+      },
+      {
+        "risk": "Overfitting to the programmatic verifier (Reward Hacking)",
+        "mitigation": "Evaluate on a separate set of test cases for the same problems to ensure the model isn't just learning the verifier's quirks."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

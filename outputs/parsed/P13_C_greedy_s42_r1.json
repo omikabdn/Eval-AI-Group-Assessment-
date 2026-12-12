@@ -1,0 +1,112 @@
+{
+  "run_id": "6730ab97-63d0-4989-88ec-31e700349689",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "RLVR (Reinforcement Learning from Verifiable Rewards)",
+        "justification": "The method text identifies RLVR as the 'gold-standard' for mathematical and coding tasks. It provides a baseline for accuracy without specific confidence calibration."
+      },
+      {
+        "name": "RLCR (Reinforcement Learning for Confidence Calibration)",
+        "justification": "RLCR is explicitly mentioned as a method that adds a Brier score penalty to RLVR to improve calibration. It serves as the primary baseline for confidence-aware alignment."
+      },
+      {
+        "name": "GRPO with Plain AURC Reward",
+        "justification": "The authors propose 'Lifted AURC' to solve sparse reward and margin issues. Testing against the non-lifted version of the AURC reward is necessary to prove the 'push-pull' dynamic benefit."
+      },
+      {
+        "name": "SFT (Supervised Fine-Tuning)",
+        "justification": "A standard baseline to determine if the RL-based selection reward provides gains over simple supervised learning on correct answer-confidence pairs."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "GSM8K / MATH",
+        "split": "Train/Test",
+        "justification": "The method focuses on RLVR, which is designed for mathematical tasks where programmatic verifiers (binary rewards) are available."
+      },
+      {
+        "name": "HumanEval / MBPP",
+        "split": "Train/Test",
+        "justification": "The method mentions coding tasks as a primary domain for RLVR; these datasets allow for exact correctness verification via unit tests."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "AURC (Area Under the Risk-Coverage Curve)",
+        "assumption": "Assumes that the model's verbalized confidence can be used to rank samples.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Coverage @ Risk $\\epsilon$",
+        "assumption": "Assumes a fixed acceptable risk threshold $\\epsilon$.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Risk @ Coverage $\\gamma$",
+        "assumption": "Assumes a fixed required coverage $\\gamma$.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Expected Calibration Error (ECE)",
+        "assumption": "Assumes verbalized confidence can be binned into probability intervals.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Accuracy",
+        "assumption": "Standard correctness of the response $y$ regardless of confidence.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Lifted vs. Plain AURC",
+        "what_it_tests": "Tests whether the signed variable (2I - 1) actually improves the confidence margin and convergence compared to the one-sided penalty."
+      },
+      {
+        "name": "Batch Size (B) and Rollout Count (G)",
+        "what_it_tests": "Tests the sensitivity of the rank-based reward approximation to the size of the pooled batch (B x G)."
+      },
+      {
+        "name": "Verbalized Confidence vs. Logit-based Confidence",
+        "what_it_tests": "Tests if the RLSR framework is agnostic to the type of confidence scorer used."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "Not required as the method relies on programmatic verifiers for correctness and mathematical/coding benchmarks.",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Welch's t-test",
+        "justification": "To compare the mean AURC scores between RLSR and RLCR across multiple runs/seeds to ensure improvements are statistically significant.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Bootstrap Resampling",
+        "justification": "To calculate confidence intervals for the Risk-Coverage curves, as the ranking is sensitive to the specific test set composition.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Data contamination in the pretrained LLM",
+        "mitigation": "Use a held-out test set or a recently released benchmark to ensure the model hasn't seen the ground truth answers."
+      },
+      {
+        "risk": "Overfitting to the specific verifier",
+        "mitigation": "Evaluate on a separate set of problems with different phrasing but similar logic to ensure the confidence is generalized."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard deviation or 95% confidence intervals"
+    }
+  }
+}

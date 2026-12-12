@@ -1,0 +1,120 @@
+{
+  "run_id": "66feaab9-2888-4e1a-a09c-268c4842be11",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard Blind Inpainting (Single-stage)",
+        "justification": "To demonstrate the necessity of the dual-task (mask estimation + inpainting) framework by comparing against models that perform inpainting without explicit mask estimation."
+      },
+      {
+        "name": "Sequential Mask-then-Inpaint",
+        "justification": "To prove that the 'Mutual Learning' (iterative/simultaneous) approach is superior to a simple pipeline where a frozen mask estimator feeds into a frozen inpainter."
+      },
+      {
+        "name": "MUSICAL",
+        "justification": "The method explicitly cites MUSICAL for its discriminator architecture and general approach; it serves as the primary state-of-the-art competitor in blind image inpainting."
+      },
+      {
+        "name": "Standard GAN-based Inpainting (e.g., DeepFill v2)",
+        "justification": "To establish a performance floor using established non-blind inpainting architectures when ground truth masks are provided."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Places2",
+        "split": "Train/Val/Test",
+        "justification": "Standard large-scale dataset for image completion and inpainting to test generalization across diverse scenes."
+      },
+      {
+        "name": "ImageNet",
+        "split": "Train/Val/Test",
+        "justification": "Provides high-quality object-centric images to evaluate the model's ability to reconstruct complex textures and edges."
+      },
+      {
+        "name": "Custom Contaminated Dataset",
+        "split": "Train/Test",
+        "justification": "Necessary to implement the specific contamination process described (Gaussian smoothing, alpha blending, and noisy signals N) to evaluate 'blind' performance."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "PSNR (Peak Signal-to-Noise Ratio)",
+        "assumption": "Higher is better; measures pixel-level reconstruction accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SSIM (Structural Similarity Index)",
+        "assumption": "Higher is better; measures structural and luminance similarity to ground truth.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "LPIPS (Learned Perceptual Image Patch Similarity)",
+        "assumption": "Lower is better; aligns more closely with human perception of quality.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "F1-Score / IoU (for Mask Estimation)",
+        "assumption": "Higher is better; measures the accuracy of the estimated mask M^ against ground truth M.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "FID (Fréchet Inception Distance)",
+        "assumption": "Lower is better; measures the realism of the generated distribution of images.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o IGCM Learner",
+        "what_it_tests": "Tests if transferring contextual details from the inpainting task to the mask estimation task actually improves mask accuracy."
+      },
+      {
+        "name": "w/o EGCM Learner",
+        "what_it_tests": "Tests if guidance from the mask estimation task improves the final visual quality of the inpainted image."
+      },
+      {
+        "name": "w/o CMAT Soft Gating",
+        "what_it_tests": "Tests the claim that soft gating eliminates 'unbeneficial features' compared to the baseline mentioned in the text."
+      },
+      {
+        "name": "w/o CMAF Block",
+        "what_it_tests": "Tests if the adaptive fusion of contaminated vs non-contaminated features reduces the impact of mask estimation errors."
+      },
+      {
+        "name": "Non-Iterative Training",
+        "what_it_tests": "Tests if the alternating update strategy is superior to simultaneous end-to-end training."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Double-blind side-by-side comparison where users choose which image looks more realistic and consistent between the proposed method and baselines.",
+      "num_annotators": 20,
+      "agreement_metric": "Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvements in PSNR/SSIM over the baselines are statistically significant across the test set.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to specific noise patterns (N) used during training.",
+        "mitigation": "Use a wide variety of noise types (constant, complex, random) and ensure the test set uses noise patterns not seen during training."
+      },
+      {
+        "risk": "Data leakage between training and validation sets if images are augmented/smoothed similarly.",
+        "mitigation": "Strict split of original images before applying contamination and smoothing."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

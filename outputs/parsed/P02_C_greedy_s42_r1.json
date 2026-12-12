@@ -1,0 +1,97 @@
+{
+  "run_id": "fc256d1b-965d-4158-b355-8b9fb4c3dcf2",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "3D-LLM",
+        "justification": "A representative baseline for 3D grounding that uses LLMs to reason over 3D scenes, allowing for a comparison of the proposed candidate-bank approach versus direct point-cloud-to-text interaction."
+      },
+      {
+        "name": "OpenScene / Mask3D",
+        "justification": "Since the method relies on a 'Candidate Generator' (likely based on Mask3D), evaluating against these open-vocabulary segmentation models tests if the LLM-based reasoning and Loopback Verification actually add value over raw proposal generation."
+      },
+      {
+        "name": "CLIP-based 3D Grounding",
+        "justification": "To determine if the complex semantic-spatial selector and loopback mechanism outperform simpler contrastive learning approaches between text and 3D object features."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "ScanNet",
+        "split": "Train/Val/Test",
+        "justification": "The standard benchmark for indoor 3D scene understanding and segmentation, providing the necessary point cloud and semantic labels to evaluate object-level mask accuracy."
+      },
+      {
+        "name": "ScanRefer",
+        "split": "Train/Val/Test",
+        "justification": "Specifically designed for 3D referring expression comprehension, which directly aligns with the method's goal of grounding textual instructions in a 3D scene."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "mIoU (mean Intersection over Union)",
+        "assumption": "The ground truth provides binary masks for the target object.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Acc@K (Accuracy at K)",
+        "assumption": "The target object is considered found if it is among the Top-K candidates selected by the Semantic-Spatial Selector.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Precision/Recall",
+        "assumption": "The model predicts a set of points as the target object.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Loopback Verification",
+        "what_it_tests": "Tests the contribution of the mask refinement and reranking stage compared to simply taking the top candidate from the Semantic-Spatial Selector."
+      },
+      {
+        "name": "w/o Spatial Correction Branch",
+        "what_it_tests": "Evaluates whether the [LOC] token and spatial geometry fusion actually improve disambiguation over purely semantic [SEG] matching."
+      },
+      {
+        "name": "w/o Candidate Bank (Direct Point-to-LLM)",
+        "what_it_tests": "Tests the efficiency and effectiveness of the candidate-level representation versus feeding raw point-wise features into the LLM."
+      },
+      {
+        "name": "Varying K in Top-KK",
+        "what_it_tests": "Determines the sensitivity of the final result to the number of candidates passed to the Loopback Verification module."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Present the predicted mask and the original text instruction to human annotators. Ask them to rate the 'grounding accuracy' and 'semantic alignment' on a Likert scale (1-5) and compare the output of SEGA3D against the best baseline.",
+      "num_annotators": 3,
+      "agreement_metric": "Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in mIoU over the baselines is statistically significant across different scenes in the test set.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Pre-trained LLM may have seen ScanNet/ScanRefer descriptions during its general pre-training phase.",
+        "mitigation": "Use a held-out test set of manually crafted, novel instructions that describe the same objects in different ways."
+      },
+      {
+        "risk": "The Candidate Generator is pre-trained; if it was trained on the test set, the results are inflated.",
+        "mitigation": "Ensure the Candidate Generator is trained only on the training split or a completely separate dataset."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

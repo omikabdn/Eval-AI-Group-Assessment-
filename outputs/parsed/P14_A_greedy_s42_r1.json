@@ -1,0 +1,98 @@
+{
+  "run_id": "e8c4a457-7f67-459a-a7ea-6f3fba1853b2",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "SFT (Supervised Fine-Tuning)",
+        "justification": "Establishes a baseline for performance using standard supervised learning on mathematical datasets without preference optimization."
+      },
+      {
+        "name": "Standard DPO (Direct Preference Optimization)",
+        "justification": "Tests whether the proposed stage-wise rubric approach outperforms standard preference optimization based on final-answer correctness."
+      },
+      {
+        "name": "Rejection Sampling / Online DPO",
+        "justification": "Evaluates if RGSI provides better preference pairs than standard on-policy sampling when the model has limited initial capability."
+      },
+      {
+        "name": "Stronger Open-Source Models (e.g., Llama-3, DeepSeek-Math)",
+        "justification": "The text claims the method can surpass larger open-source models; these serve as competitive benchmarks."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "ConceptMath",
+        "split": "Test",
+        "justification": "Specifically mentioned in the text as a benchmark for concept-level mathematical reasoning."
+      },
+      {
+        "name": "CounterMath",
+        "split": "Test",
+        "justification": "Specifically mentioned as a benchmark for testing the ability to construct counterexamples."
+      },
+      {
+        "name": "GSM8K / MATH",
+        "split": "Test",
+        "justification": "Standard benchmarks to ensure no degradation in general mathematical reasoning ability (OOD check)."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Pass@k / Accuracy",
+        "assumption": "Final answer correctness is the primary goal of mathematical reasoning.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Example-Adoption Rate",
+        "assumption": "The frequency of the model using example-based reasoning strategies indicates internalization of the method.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Rubric-based Score",
+        "assumption": "Multi-dimensional rubrics can quantify the quality of reasoning beyond binary correctness.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without RGSI",
+        "what_it_tests": "Tests if using external references directly (off-policy) instead of student internalization leads to distribution shift and lower performance."
+      },
+      {
+        "name": "Single-Stage Training",
+        "what_it_tests": "Tests if combining method-oriented and correctness-oriented training into one step is less effective than the proposed stage-wise approach."
+      },
+      {
+        "name": "Correctness-Only Preference",
+        "what_it_tests": "Tests if the rubric-based preference (method-oriented) is necessary or if final-answer correctness alone suffices."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where expert mathematicians rate responses based on the 'internalization' of example-based reasoning and the logical soundness of counterexamples.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in accuracy over baselines is statistically significant across different datasets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Contamination of test sets in the pre-training data of the base LLMs.",
+        "mitigation": "Use of held-out sets or recently released benchmarks (e.g., 2025/2026 benchmarks mentioned in text)."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "run_id": "55a2eba0-f7f5-4db6-9cb5-a5fb80778e15",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Full-Model Serving (FF)",
+        "justification": "The gold standard for quality; establishes the upper bound on performance and the baseline for latency/cost."
+      },
+      {
+        "name": "Naive Surrogate Serving (GG)",
+        "justification": "Establishes the performance gap between the teacher and the unadapted surrogate to justify the need for SOMA."
+      },
+      {
+        "name": "Random-FT (Randomly selected local turns)",
+        "justification": "Directly tests the hypothesis that 'soft-prompt mining' identifies more informative training samples than random sampling for LoRA."
+      },
+      {
+        "name": "Standard LoRA (on full history)",
+        "justification": "Determines if the 'local manifold' approach is superior to general fine-tuning on the same data without the mining phase."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Multi-turn Dialogue Corpus (e.g., MultiWOZ or ShareGPT)",
+        "split": "Train/Val/Test (Session-level split)",
+        "justification": "Requires long-form conversations to test the 'warm-start' phase, the 'switch' mechanism, and the 'rollback' trigger."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Perplexity / Cross-Entropy (vs FF)",
+        "assumption": "Assumes that minimizing divergence from the teacher model correlates with maintaining task performance.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Semantic Similarity (BERTScore/Cosine)",
+        "assumption": "Assumes embedding-based similarity captures the 'alignment' mentioned in the method.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Total Session Latency / Cost",
+        "assumption": "Assumes a linear cost model for tokens; may be misleading if the 'warm-start' overhead is not amortized over enough turns.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Rollback Frequency",
+        "assumption": "Assumes frequent rollbacks indicate a failure of the local manifold approximation.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without Semantic Neighborhood (k=0)",
+        "what_it_tests": "Tests if the neighborhood-based unlikelihood loss actually helps find 'hard' cases better than exact-token matching."
+      },
+      {
+        "name": "Without Expectation-Weighting (lambda_exp=0)",
+        "what_it_tests": "Tests if distribution-level alignment is necessary or if token-level divergence is sufficient."
+      },
+      {
+        "name": "Without Anti-Degeneration Regularizer",
+        "what_it_tests": "Tests if the model collapses to high-frequency tokens during the mining phase."
+      },
+      {
+        "name": "Without Drift Detector (No Rollback)",
+        "what_it_tests": "Tests the necessity of the rollback mechanism when the dialogue topic shifts."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Side-by-side blind comparison of FF vs SOMA outputs for turns occurring after the switch, focusing on coherence and factual consistency.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon Signed-Rank Test",
+        "justification": "To compare the performance of SOMA vs Random-FT across multiple dialogue sessions.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to the warm-start window: The LoRA adapter might memorize the specific turns used for mining rather than learning the local manifold.",
+        "mitigation": "Evaluate the adapted surrogate on a held-out set of turns from the same session that were not used in the mining/training set."
+      },
+      {
+        "risk": "Data contamination: The surrogate GG might have been pre-trained on the test set of the dialogue corpus.",
+        "mitigation": "Use a strictly held-out, recently collected dataset for final evaluation."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

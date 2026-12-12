@@ -4,3 +4,15 @@
 2026-12-02 12:25:28,957 WARNING No C:\Temp\2_dec_single_pipeline_ver\data\papers_selected.csv - domains will show as 'unknown'. Fill them in later.
 2026-12-02 12:25:29,162 INFO Wrote 704 blind rows. Sheets for: Omik, Omkar
 2026-12-02 12:25:29,162 INFO Files are in C:\Temp\2_dec_single_pipeline_ver\outputs\annotations. Annotators should do the REAL template first (see the guide).
+2026-12-12 18:09:35,229 WARNING No /workspaces/Eval-AI-Group-Assessment-/data/papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-12 18:09:35,270 INFO Wrote 704 blind rows. Sheets for: Omik, Omkar
+2026-12-12 18:09:35,271 INFO Files are in /workspaces/Eval-AI-Group-Assessment-/outputs/annotations. Annotators should do the REAL template first (see the guide).
+2026-12-12 18:16:10,449 WARNING No /workspaces/Eval-AI-Group-Assessment-/data/papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-12 18:16:10,474 INFO Wrote 704 blind rows. Sheets for: Omik, Omkar
+2026-12-12 18:16:10,474 INFO Files are in /workspaces/Eval-AI-Group-Assessment-/outputs/annotations. Annotators should do the REAL template first (see the guide).
+2026-12-12 18:29:56,549 WARNING No /workspaces/Eval-AI-Group-Assessment-/data/papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-12 18:29:56,575 INFO Wrote 704 blind rows. Sheets for: Omik, Omkar
+2026-12-12 18:29:56,575 INFO Files are in /workspaces/Eval-AI-Group-Assessment-/outputs/annotations. Annotators should do the REAL template first (see the guide).
+2026-12-12 18:56:08,104 WARNING No /workspaces/Eval-AI-Group-Assessment-/data/papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-12 18:56:08,134 INFO Wrote 707 blind rows. Sheets for: Omik, Omkar
+2026-12-12 18:56:08,134 INFO Files are in /workspaces/Eval-AI-Group-Assessment-/outputs/annotations. Annotators should do the REAL template first (see the guide).

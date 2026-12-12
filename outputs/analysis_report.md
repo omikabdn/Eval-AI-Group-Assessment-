@@ -57,12 +57,13 @@ Primary: A vs B. Secondary: A vs C and B vs C (Holm-adjusted across secondary te
 
 | component | n_items | percent_agreement | cohen_kappa | gwet_ac1 | krippendorff_alpha_validity |
 |---|---|---|---|---|---|
-| ablation | 22 | 1.000 | nan | nan | nan |
-| baseline | 21 | 1.000 | 1.000 | 1.000 | nan |
-| dataset | 12 | 0.917 | 0.852 | 0.884 | 0.853 |
-| human_evaluation | 6 | 1.000 | nan | nan | nan |
-| metric | 19 | 0.895 | 0.830 | 0.848 | 0.875 |
-| significance_test | 6 | 1.000 | nan | nan | nan |
+| ablation | 173 | 1.000 | nan | nan | None |
+| baseline | 171 | 1.000 | nan | nan | None |
+| dataset | 100 | 1.000 | nan | nan | None |
+| human_evaluation | 46 | 1.000 | nan | nan | None |
+| metric | 156 | 1.000 | nan | nan | None |
+| parse_failure | 2 | 1.000 | nan | nan | None |
+| significance_test | 59 | 1.000 | nan | nan | None |
 
 ## Notes
 

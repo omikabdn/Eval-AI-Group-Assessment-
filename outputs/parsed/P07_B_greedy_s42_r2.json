@@ -1,0 +1,97 @@
+{
+  "run_id": "280ce992-27c4-4860-ac3b-1e5e138c3c1a",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Audio-only Whisper",
+        "justification": "Establishes the performance floor and tests if the visual modality actually adds value or if the model is simply relying on the strong pretrained audio encoder."
+      },
+      {
+        "name": "AV-HuBERT + Whisper (Uniform Fusion)",
+        "justification": "A fair comparison to test the 'Modality-Aware' claim; it uses the same backbones but lacks the gating mechanisms and MVL encoder, isolating the impact of the proposed fusion logic."
+      },
+      {
+        "name": "Standard AVSR (e.g., AV-HuBERT end-to-end)",
+        "justification": "Provides a benchmark against state-of-the-art visual-speech models to justify the use of the Whisper-based decoder architecture."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "AISHELL8-RealScene",
+        "split": "Speaker-independent split (Train/Val/Test)",
+        "justification": "The primary dataset provided. Speaker-independence is critical to ensure the model generalizes to new faces/voices rather than memorizing speaker-specific lip patterns."
+      },
+      {
+        "name": "LRS3-TED",
+        "split": "Standard split",
+        "justification": "Necessary to evaluate if the MVL encoder's robustness to viewpoint variations generalizes to existing large-scale public datasets beyond the proprietary AISHELL8."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "Assumes a 1:1 mapping between predicted tokens and ground truth transcripts.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Character Error Rate (CER)",
+        "assumption": "Assumes character-level accuracy is a proxy for intelligibility.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Real-Time Factor (RTF)",
+        "assumption": "Assumes inference latency is a critical constraint for 'real-world' deployment.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o MVC Loss",
+        "what_it_tests": "Tests if the element-wise and correlation alignment actually improve viewpoint invariance."
+      },
+      {
+        "name": "w/o RDA Loss",
+        "what_it_tests": "Tests if the contrastive domain alignment is necessary to bridge the gap between simulated and real visual data."
+      },
+      {
+        "name": "w/o Quality-Aware Gate (gq)",
+        "what_it_tests": "Tests the impact of filtering unreliable visual frames (occlusions/blur)."
+      },
+      {
+        "name": "w/o Synchrony-Aware Gate (gs)",
+        "what_it_tests": "Tests the impact of handling audio-visual misalignment and noise-induced inconsistency."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon signed-rank test",
+        "justification": "To determine if the WER reduction over the uniform fusion baseline is statistically significant across different permutation configurations (P1-P5).",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to simulated data: The MVL encoder is trained on simulated views of real samples; if the test set contains the same utterances as the training set (even in different views), the model may memorize content.",
+        "mitigation": "Ensure a strict utterance-level split where no utterance used for MVL pre-training appears in the final test set."
+      },
+      {
+        "risk": "Pre-training overlap: Whisper and AV-HuBERT may have seen similar data during their original pre-training.",
+        "mitigation": "Report performance on a completely novel, held-out domain dataset."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard deviation of WER across runs"
+    }
+  }
+}

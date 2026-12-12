@@ -1,0 +1,93 @@
+{
+  "run_id": "015c4890-339e-40e5-827c-5f6af1136cdf",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "RAG (Retrieval-Augmented Generation) with GPT-4/Claude 3",
+        "justification": "The proposed method claims to decouple knowledge (Knowledge Stores) from the model and retrieve real-time data. RAG is the industry standard for this architecture; comparing against a state-of-the-art LLM with RAG tests if the 'deep linguistic pipeline' provides any advantage over probabilistic retrieval."
+      },
+      {
+        "name": "Traditional Knowledge Graph QA (e.g., SPARQL-based)",
+        "justification": "Since the method relies on GMRs (Meaning Representation Graphs) and ontologies, it is essentially a sophisticated KG-based system. This baseline determines if the 'rhetorical structure' and 'discourse units' add value over standard graph traversal."
+      },
+      {
+        "name": "Standard Transformer LLM (Zero-shot)",
+        "justification": "The author claims the method is superior to 'probabilistic models of word sequences'. A direct comparison with a non-RAG LLM tests the claim that pre-training is inferior to explicit knowledge stores."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed / Medical QA",
+        "split": "Train/Dev/Test (Standard benchmarks like PubMedQA)",
+        "justification": "The text explicitly mentions PubMed as a source for expert studies. This domain requires high precision and traceability, which the author claims the GMR provides."
+      },
+      {
+        "name": "Long-form Document Understanding (e.g., NarrativeQA)",
+        "split": "Standard split",
+        "justification": "The method emphasizes 'Discourse Units' and 'Rhetorical Structure Theory' for complete compositions. Testing on long documents is necessary to validate the claim that it handles compositionality better than word-level LLMs."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Faithfulness / Hallucination Rate",
+        "assumption": "Assumes a ground-truth knowledge base exists to verify claims.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Exact Match (EM) / F1 Score",
+        "assumption": "Assumes the answer can be mapped to a discrete string or set of concepts.",
+        "valid_for_task": "unclear"
+      },
+      {
+        "name": "Traceability Score (Human-rated)",
+        "assumption": "Assumes human experts can verify if the GMR path logically leads to the answer.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Removal of Rhetorical Structure (RS)",
+        "what_it_tests": "Tests if the 'rhetorical relations' and 'discourse units' actually improve understanding compared to a simple concept-relation graph."
+      },
+      {
+        "name": "Knowledge Store Layering",
+        "what_it_tests": "Tests the impact of the 4-layer knowledge hierarchy (factual vs. speculative) on answer quality."
+      },
+      {
+        "name": "Dynamic Internet Retrieval vs. Static KS",
+        "what_it_tests": "Tests the contribution of real-time internet retrieval versus pre-processed knowledge stores."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where experts compare the 'explainability' and 'traceability' of the GMR output against LLM chain-of-thought reasoning.",
+      "num_annotators": 5,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Likely to use non-normal distributions for human ratings and accuracy across different document lengths.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Knowledge Store Contamination",
+        "mitigation": "Ensure that the 'Knowledge Stores' used for the test set are constructed strictly from data available prior to the test set's publication date."
+      },
+      {
+        "risk": "Overfitting to Ontology",
+        "mitigation": "Test on a domain where the base dictionaries/ontologies are minimal to see if the linguistic pipeline generalizes."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": false,
+      "num_runs": 10,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

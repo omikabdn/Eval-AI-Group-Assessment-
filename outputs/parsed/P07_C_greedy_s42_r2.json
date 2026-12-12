@@ -1,0 +1,110 @@
+{
+  "run_id": "42fc7bc6-f24b-4240-8621-d9d9f47133ba",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Audio-only Whisper",
+        "justification": "Establishes the performance floor using only the acoustic modality to quantify the actual gain provided by the visual stream."
+      },
+      {
+        "name": "AV-HuBERT + Whisper (Naive Fusion)",
+        "justification": "A baseline using the same front-ends but without the MVL encoder or Modality-Aware Module, testing the necessity of the proposed architectural improvements."
+      },
+      {
+        "name": "Standard AVSR (e.g., AV-HuBERT end-to-end)",
+        "justification": "Compares the proposed Whisper-based hybrid approach against state-of-the-art dedicated audio-visual speech recognition models."
+      },
+      {
+        "name": "Fixed-weight Fusion",
+        "justification": "Replaces the modality-aware gates with a learnable static scalar to prove that dynamic, frame-level gating is superior to global weighting."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "AISHELL8-RealScene",
+        "split": "Train/Val/Test (by speaker)",
+        "justification": "The primary dataset introduced in the text, specifically designed for real-world noise, multi-view variability, and diverse permutations (P1-P5)."
+      },
+      {
+        "name": "LRS3-TED",
+        "split": "Standard split",
+        "justification": "A large-scale benchmark for AVSR to evaluate the generalizability of the MVL encoder and Modality-Aware Module beyond the specific AISHELL8 scenarios."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "Standard metric for ASR; assumes a reference transcript is available.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Character Error Rate (CER)",
+        "assumption": "Useful for languages like Chinese (implied by AISHELL) where character-level accuracy is critical.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Real-Time Factor (RTF)",
+        "assumption": "Measures inference efficiency, important given the addition of gating modules and cross-attention.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o MVC Loss",
+        "what_it_tests": "The impact of the Multi-View Consistency loss on viewpoint invariance."
+      },
+      {
+        "name": "w/o RDA Loss",
+        "what_it_tests": "The effectiveness of the Representation Domain Alignment loss in bridging the gap between real and simulated data."
+      },
+      {
+        "name": "w/o Quality-Aware Gate (gq)",
+        "what_it_tests": "Whether the model can still handle occlusion and blur without the explicit quality estimation."
+      },
+      {
+        "name": "w/o Synchrony-Aware Gate (gs)",
+        "what_it_tests": "The necessity of modeling audio-visual alignment to prevent modality bias in noisy conditions."
+      },
+      {
+        "name": "w/o Gated Cross-Attention",
+        "what_it_tests": "Whether the gated injection into the Whisper decoder is more stable than standard concatenation or addition."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the WER reduction compared to the naive fusion baseline is statistically significant across different test utterances.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "A non-parametric alternative to the t-test if the error distributions across utterances are not normal.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Speaker overlap between training and testing sets in AISHELL8-RealScene.",
+        "mitigation": "Ensure a strict speaker-independent split where no speaker in the test set appears in the training set."
+      },
+      {
+        "risk": "Data leakage from the pretrained Whisper/AV-HuBERT models if they were trained on AISHELL data.",
+        "mitigation": "Verify the pretraining corpora of the base models and report performance on a completely held-out dataset."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

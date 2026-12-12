@@ -1,0 +1,108 @@
+{
+  "run_id": "b370776f-666a-4e61-9e75-698a2f37771e",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "GPT-4 / Llama-3 (Zero-shot/Few-shot)",
+        "justification": "The method explicitly positions itself as an alternative to transformer-based LLMs; comparing against state-of-the-art neural models is essential."
+      },
+      {
+        "name": "RAG (Retrieval-Augmented Generation)",
+        "justification": "The method uses 'Knowledge Stores' and real-time retrieval, making RAG the most direct architectural competitor."
+      },
+      {
+        "name": "Traditional Knowledge Graphs (KG) + SPARQL",
+        "justification": "Since the method relies on GMRs and ontologies, it should be compared against symbolic AI approaches to justify the 'deep linguistic pipeline'."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed / Medical QA",
+        "split": "Test set",
+        "justification": "The text specifically mentions PubMed as a source for expert studies, making medical domain a primary target for evaluation."
+      },
+      {
+        "name": "HotpotQA / MultiHop-RAG",
+        "split": "Dev/Test",
+        "justification": "The method claims to handle complex compositional structures and multi-document synthesis, which requires multi-hop reasoning."
+      },
+      {
+        "name": "TruthfulQA",
+        "split": "Test",
+        "justification": "The method claims it 'will not hallucinate' due to its deterministic nature; this dataset specifically tests for hallucinations."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Exact Match (EM) / F1 Score",
+        "assumption": "The model provides deterministic answers based on GMRs.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Hallucination Rate",
+        "assumption": "Measured as the percentage of claims not traceable to the Knowledge Store.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Inference Latency & Compute (FLOPs/Memory)",
+        "assumption": "The method claims to use a 'fraction of the compute resources' of neural LLMs.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Traceability Score",
+        "assumption": "Percentage of output tokens/nodes that can be mapped back to a source document via GMR.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Knowledge Store Layer Removal",
+        "what_it_tests": "Tests the contribution of different knowledge layers (e.g., removing 'speculative' vs 'factual' layers) on answer accuracy."
+      },
+      {
+        "name": "GMR Expansion Disable",
+        "what_it_tests": "Tests whether the 'World Model' expansion (blue nodes in Figure 3) actually improves reasoning over the base document GMR."
+      },
+      {
+        "name": "Rhetorical Structure Removal",
+        "what_it_tests": "Tests if the deep linguistic pipeline (RST/semantic roles) provides a benefit over simple keyword-based retrieval."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Expert linguists and domain experts review the GMR 'unpeeling' process to verify if the decomposed meaning representation aligns with human cognitive understanding and if the explanations are logically sound.",
+      "num_annotators": 5,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean accuracy/latency of the proposed method against neural LLMs across multiple datasets.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used for human evaluation scores which may not be normally distributed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Knowledge Store overlap with test set",
+        "mitigation": "Ensure that the documents used to build the Knowledge Stores (KS) are strictly separated from the test set documents."
+      },
+      {
+        "risk": "Real-time internet retrieval",
+        "mitigation": "Disable live internet access during benchmark testing to ensure results are based on the provided KS and not external data leakage."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": false,
+      "num_runs": 10,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

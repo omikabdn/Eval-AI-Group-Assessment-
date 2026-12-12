@@ -1,0 +1,111 @@
+{
+  "run_id": "a22c49f1-a018-4cda-a089-d2b3c48ff58f",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Full-Model Serving (FF)",
+        "justification": "The original large model serves as the upper bound for quality and the baseline for latency/cost."
+      },
+      {
+        "name": "Direct Surrogate Serving (GG)",
+        "justification": "Evaluating the lightweight surrogate without any adaptation to establish the baseline gap."
+      },
+      {
+        "name": "Random-FT (Random Fine-Tuning)",
+        "justification": "Explicitly mentioned in the text; tests if the soft-prompt mining is superior to training on random local turns."
+      },
+      {
+        "name": "Standard LoRA (Global)",
+        "justification": "Comparing session-local adaptation against a globally fine-tuned surrogate on a general dataset."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Multi-turn Dialogue Corpus (e.g., MultiWOZ or ShareGPT)",
+        "split": "Test/Evaluation",
+        "justification": "The method is designed for dialogue state maintenance and local manifold approximation in multi-turn conversations."
+      },
+      {
+        "name": "Domain-Specific Conversation Logs",
+        "split": "Warm-start / Evaluation",
+        "justification": "Necessary to test the 'local state' hypothesis and the effectiveness of the drift detector across different topics."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Response Similarity (BERTScore/ROUGE)",
+        "assumption": "High semantic similarity to the teacher model FF indicates successful local approximation.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Per-Session Latency/Cost",
+        "assumption": "The total cost including warm-start and adaptation must be lower than FF for the method to be viable.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Rollback Rate",
+        "assumption": "Frequency of drift detector triggers indicates the stability of the local surrogate.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Gap Score (Gap_Theta)",
+        "assumption": "The bounded discrepancy score defined in Section 4.1 measures alignment fidelity.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Semantic Neighborhood (k=0)",
+        "what_it_tests": "Tests if the neighborhood-based unlikelihood loss is better than exact-token penalty."
+      },
+      {
+        "name": "w/o Expectation Weighting (lambda_exp=0)",
+        "what_it_tests": "Tests if distribution-level alignment (expected embedding) improves mining over token-level loss."
+      },
+      {
+        "name": "w/o Anti-degeneration Regularizer",
+        "what_it_tests": "Tests if the entropy term prevents the surrogate from collapsing into repetitive/bland outputs."
+      },
+      {
+        "name": "w/o Drift Detector/Rollback",
+        "what_it_tests": "Tests the necessity of the rollback mechanism when the dialogue moves away from the local state."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Side-by-side blind comparison of FF responses vs. SOMA-adapted GG responses for coherence and factual consistency.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean response similarity and latency between SOMA and Random-FT across multiple sessions.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used if the distribution of latency or similarity scores is non-normal.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to the warm-start window",
+        "mitigation": "Ensure the evaluation turns occur strictly after the switch point and are not part of the mining/adaptation set."
+      },
+      {
+        "risk": "Data contamination in surrogate GG",
+        "mitigation": "Use a surrogate model trained on a disjoint dataset from the evaluation corpus."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

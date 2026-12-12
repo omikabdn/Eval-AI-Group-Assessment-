@@ -1,0 +1,97 @@
+{
+  "run_id": "6e1fc545-4b5a-4767-868a-b0959916b631",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Zero-shot Prompting (Persona)",
+        "justification": "A fair comparison to see if explicit steering vectors outperform simple natural language instructions like 'Act as a game developer'."
+      },
+      {
+        "name": "Few-shot Prompting (In-context Learning)",
+        "justification": "Tests if providing examples of the target group's writing style is more effective than the proposed vector-based steering."
+      },
+      {
+        "name": "Standard Activation Addition (Whole-text)",
+        "justification": "The method explicitly claims to improve upon extracting vectors from entire texts; this baseline isolates the benefit of attribute-level granularity."
+      },
+      {
+        "name": "Random Vector Addition",
+        "justification": "Controls for the possibility that adding any noise/vector to the hidden layers improves output diversity or triggers specific LLM behaviors."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Group-Specific Corpus",
+        "split": "Training (for attribute extraction) / Test (for steering evaluation)",
+        "justification": "Necessary to extract the group profiles (v_g) and validate that the steered LLM mimics the target group's actual writing style."
+      },
+      {
+        "name": "General Knowledge QA Dataset",
+        "split": "Test",
+        "justification": "To evaluate if the steering maintains factual correctness while changing style/knowledge perspective across diverse topics."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Perplexity (PPL)",
+        "assumption": "Assumes that lower perplexity relative to a target group's corpus indicates better style mimicry.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Attribute Recovery Rate (LLM-as-a-judge)",
+        "assumption": "Assumes a second LLM can accurately identify the presence of the target attributes in the generated text.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Semantic Similarity (BERTScore)",
+        "assumption": "Assumes that steering should not deviate the core meaning of the answer from a gold standard.",
+        "valid_for_task": "unclear"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Style vs. Knowledge Vectors",
+        "what_it_tests": "Whether the steering effect is driven primarily by style attributes or knowledge attributes."
+      },
+      {
+        "name": "Weighting Scheme (Softmax vs. Uniform)",
+        "what_it_tests": "Whether the group-profile weighting (v_g) provides a significant benefit over simple summation of vectors."
+      },
+      {
+        "name": "Negation Vector Removal",
+        "what_it_tests": "Whether the difference vector (a+ - a-) is superior to using only the positive attribute vector (a+)."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where experts from the target groups (e.g., actual philosophers) rate which output feels more authentic to their group.",
+      "num_annotators": 15,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean performance of the proposed method against baselines across multiple prompts/datasets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "The LLM used for attribute extraction is the same as the LLM being steered.",
+        "mitigation": "Use a different model family for extraction (e.g., GPT-4 for extraction, Llama-3 for steering) to ensure the steering isn't just recovering internal prompt patterns."
+      },
+      {
+        "risk": "Overlapping data between the group-specific corpus used for v_g and the test prompts.",
+        "mitigation": "Strictly partition the corpus; ensure no text used to derive the attribute profile appears in the evaluation set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

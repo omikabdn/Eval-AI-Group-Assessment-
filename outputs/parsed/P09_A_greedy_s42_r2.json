@@ -1,0 +1,94 @@
+{
+  "run_id": "9d3f4c7e-9c03-47f4-bd77-828bf9e232ac",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard SELD Baseline",
+        "justification": "A model trained only on reverberant data (DRIR) using the same architecture and SELD loss, without PGKD or curriculum learning, to establish a performance floor."
+      },
+      {
+        "name": "Free-Field Only Model",
+        "justification": "A model trained only on free-field data to evaluate the upper bound of performance in ideal conditions and the gap created by reverberation."
+      },
+      {
+        "name": "Standard Knowledge Distillation (KD)",
+        "justification": "A model using a teacher trained on free-field data but without the physics-guided pairing of (x_rev, x_ff), testing if the physics-guided alignment is specifically beneficial."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Synthetic RIR Dataset (DRIR)",
+        "split": "Train/Val/Test",
+        "justification": "Necessary to provide the paired reverberant and free-field inputs required for the PGKD loss and curriculum training."
+      },
+      {
+        "name": "Large-scale Free-Field Dataset (DG)",
+        "split": "Teacher Pretraining",
+        "justification": "Used to pretrain the teacher model to provide the target room-independent representations."
+      },
+      {
+        "name": "Real-world SELD Dataset",
+        "split": "Test",
+        "justification": "To evaluate the 'room-robustness' claim on unseen, real-world acoustic environments that were not part of the synthetic generation."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Error in DOA (Degrees)",
+        "assumption": "Lower is better; measures spatial accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "F1-Score for Event Detection",
+        "assumption": "Higher is better; measures temporal activity accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SELD Score",
+        "assumption": "Composite metric combining DOA and activity error; lower is better.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without PGKD Loss",
+        "what_it_tests": "The contribution of the feature-level distillation (L_PGKD) to room robustness."
+      },
+      {
+        "name": "Without Curriculum Learning",
+        "what_it_tests": "Whether the gradual shift from x_ff to x_rev improves convergence or final performance compared to training on x_rev only."
+      },
+      {
+        "name": "Without Projection Matrix W",
+        "what_it_tests": "The necessity of the projection matrix in correcting latent coordinate misalignment between teacher and student."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in SELD score over the baseline is statistically significant across different room configurations.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Teacher and student seeing the same source signals in different conditions during training.",
+        "mitigation": "Ensure the test set contains entirely different source signals and room geometries than those used in DRIR and DG."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

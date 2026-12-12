@@ -1,0 +1,106 @@
+{
+  "run_id": "1816fd20-34f7-42f4-b680-7a77cd97f60b",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Single-task Mask Estimator",
+        "justification": "Isolates the benefit of the mutual learning framework by removing the inpainting guidance (IGCM)."
+      },
+      {
+        "name": "Single-task Inpainter (with GT mask)",
+        "justification": "Establishes an upper bound on inpainting quality when mask estimation is perfect, testing the effectiveness of EGCM."
+      },
+      {
+        "name": "Single-task Inpainter (with estimated mask, no EGCM)",
+        "justification": "Tests if the CMAF block actually improves robustness to mask estimation errors compared to standard concatenation/masking."
+      },
+      {
+        "name": "MUSICAL",
+        "justification": "The method explicitly cites MUSICAL for discriminator architecture and training logic; it is the direct architectural predecessor."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Places2 / ImageNet",
+        "split": "Train/Val/Test",
+        "justification": "Standard benchmarks for image inpainting to ensure generalizability across diverse scenes."
+      },
+      {
+        "name": "Custom Contamination Dataset",
+        "split": "Train/Val/Test",
+        "justification": "Necessary to test the 'Blind' aspect of the inpainting where contamination types (Gaussian, constant) vary."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "PSNR",
+        "assumption": "Assumes pixel-wise alignment and that MSE is a proxy for quality.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SSIM",
+        "assumption": "Assumes structural similarity (luminance, contrast, structure) correlates with human perception.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "FID",
+        "assumption": "Assumes the distribution of generated patches matches the distribution of real patches in feature space.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "mIoU (for Mask Estimation)",
+        "assumption": "Assumes the binary mask overlap is the primary measure of localization accuracy.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o IGCM",
+        "what_it_tests": "The contribution of inpainting-guided features to mask estimation accuracy."
+      },
+      {
+        "name": "w/o EGCM",
+        "what_it_tests": "The contribution of mask-guided features to inpainting quality."
+      },
+      {
+        "name": "w/o CMAF (Adaptive Fusion)",
+        "what_it_tests": "Whether the pixel-wise weighting of contaminated vs non-contaminated features actually mitigates mask error."
+      },
+      {
+        "name": "w/o Soft Gating in CMAT",
+        "what_it_tests": "Whether the gating mechanism effectively filters 'unbeneficial' features as claimed."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Two-alternative forced choice (2AFC) where users pick the more realistic image between CAML and baselines.",
+      "num_annotators": 15,
+      "agreement_metric": "Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean PSNR/SSIM of CAML against the best baseline across multiple test images.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to specific contamination patterns (e.g., constant values) if the same noise type is used in train and test.",
+        "mitigation": "Use a hold-out set of contamination types not seen during training."
+      },
+      {
+        "risk": "Iterative training leakage: The mask estimator might memorize the inpainter's specific artifacts rather than learning general context.",
+        "mitigation": "Evaluate the mask estimator on a frozen inpainter and vice versa."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

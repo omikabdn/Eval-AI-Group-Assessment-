@@ -1,0 +1,110 @@
+{
+  "run_id": "9fdd32a9-0a84-4717-a579-e4515041eac2",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Base (Pre-trained)",
+        "justification": "Establishes the zero-shot performance of the detector on unseen generators before any test-time adaptation."
+      },
+      {
+        "name": "Standard Self-Training (NPR)",
+        "justification": "A baseline using pseudo-labels without the curriculum selection or class balancing proposed in TTC to isolate the benefit of the selection strategy."
+      },
+      {
+        "name": "DDA / AIDE / C2P-CLIP",
+        "justification": "State-of-the-art domain adaptation or forensic detectors mentioned in the provided results table to benchmark against current competitive methods."
+      },
+      {
+        "name": "Random Selection TTA",
+        "justification": "Replacing the entropy-based selection with random sampling to prove that the 'reliable' and 'informative' selection logic is necessary."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Multi-Generator Forensic Suite",
+        "split": "Train: Known generators (G1...GK), Test: Unseen generators (GK+1...)",
+        "justification": "The method specifically addresses distribution shift from unseen generators (e.g., DALLE2, Midjourney, SDXL as seen in the table)."
+      },
+      {
+        "name": "Evolving Distribution Stream",
+        "split": "Sequential test batches",
+        "justification": "The method claims to handle 'evolving test distributions' during deployment, requiring a temporal sequence of test sets."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Accuracy",
+        "assumption": "Balanced real/fake distribution in the test set.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "AUC-ROC",
+        "assumption": "The model outputs a probability score; performance should be invariant to the decision threshold.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "F1-Score",
+        "assumption": "Necessary if the test distribution of real vs fake images is imbalanced.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Class Balancing",
+        "what_it_tests": "Tests if the min(|R_fake|, |R_real|) constraint prevents gradient bias toward the easier-to-classify class."
+      },
+      {
+        "name": "w/o Hard-within-Reliable Selection",
+        "what_it_tests": "Tests if prioritizing high-uncertainty samples within the reliable set actually improves learning compared to using all reliable samples."
+      },
+      {
+        "name": "w/o Cross-Scale Refinement",
+        "what_it_tests": "Tests the contribution of multi-resolution predictions and log-sum-exp pooling to pseudo-label reliability."
+      },
+      {
+        "name": "w/o L2 Regularization",
+        "what_it_tests": "Tests if the constraint on deviation from theta_0 prevents catastrophic forgetting/drift."
+      },
+      {
+        "name": "Single-round vs Multi-round",
+        "what_it_tests": "Tests the effectiveness of the curriculum approach (gradually relaxing tau) versus a single-step adaptation."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean accuracy of TTC against the Base and NPR baselines across multiple different unseen generator datasets.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "A non-parametric alternative if the performance gains across generators are not normally distributed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Test-set leakage via hyperparameter tuning",
+        "mitigation": "Tune tau_0 and lambda on a separate validation set or a small subset of the test data that is not used for final reporting."
+      },
+      {
+        "risk": "Overfitting to a specific unseen generator",
+        "mitigation": "Evaluate on a diverse set of generators (as shown in the table) and report the average performance."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "run_id": "196a46b8-2d04-44f4-af34-eead3fe31e2c",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Zero-shot Prompting",
+        "justification": "Standard LLM generation without steering, using a simple prompt like 'Explain [topic] to a [group].'"
+      },
+      {
+        "name": "Few-shot Prompting",
+        "justification": "Providing examples of texts written by the target group in the prompt to induce style and knowledge levels."
+      },
+      {
+        "name": "Standard Activation Steering",
+        "justification": "Using steering vectors derived from full texts of the target group rather than the proposed fine-grained attribute-based vectors."
+      },
+      {
+        "name": "Persona Prompting",
+        "justification": "Explicitly instructing the LLM to 'Act as a [group member]' to compare the effectiveness of steering vs. prompting."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Group-Specific Text Corpus",
+        "split": "Training/Extraction",
+        "justification": "A collection of texts written by members of target groups (e.g., game developers, philosophers) to extract style and knowledge attributes."
+      },
+      {
+        "name": "General Explanation Benchmark (e.g., SciTLDR or custom Q&A)",
+        "split": "Test",
+        "justification": "A set of general questions (e.g., 'How does DNA work?') used to evaluate the steering effectiveness across different target groups."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Attribute Adherence Score",
+        "assumption": "An LLM can be used to verify if the generated text exhibits the target attributes (F_mg).",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Perplexity",
+        "assumption": "Steering should not degrade the linguistic fluency of the model.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Group-Similarity (Cosine Similarity)",
+        "assumption": "Embeddings of generated text should be closer to the target group's original texts than to the baseline.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Style vs. Knowledge",
+        "what_it_tests": "The individual contribution of style attributes F(S) and knowledge attributes F(K) to the final output."
+      },
+      {
+        "name": "Weighting Mechanism",
+        "what_it_tests": "Comparing the softmax-weighted sum of vectors against a simple unweighted sum of attribute vectors."
+      },
+      {
+        "name": "Negation Vector Removal",
+        "what_it_tests": "Whether using the difference vector (a+ - a-) is superior to using only the positive attribute vector (a+)."
+      },
+      {
+        "name": "Layer Selection",
+        "what_it_tests": "The impact of applying steering to different layers (i) of the LLM."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Expert members of the target groups (e.g., actual philosophers) rate the generated explanations on a Likert scale for 'Appropriateness of Style' and 'Correctness of Knowledge Level'.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa or Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean attribute adherence scores between the proposed method and the baselines across multiple prompts.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "The LLM used for attribute extraction might be the same as the steered LLM, leading to a self-reinforcing loop.",
+        "mitigation": "Use a different, larger model (e.g., GPT-4) for attribute extraction and a smaller model (e.g., Llama-3) for steering."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

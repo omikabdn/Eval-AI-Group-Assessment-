@@ -1,0 +1,97 @@
+{
+  "run_id": "7d395100-5f44-48ad-96de-47b427851b12",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Vanilla MLLM (Zero-shot)",
+        "justification": "Establishes the base capability of the model to localize anomalies via attention without the ReAL aggregation or CGRO optimization."
+      },
+      {
+        "name": "ReAL without CGRO",
+        "justification": "Isolates the contribution of the attention aggregation mechanism from the reinforcement learning optimization."
+      },
+      {
+        "name": "Supervised Fine-Tuning (SFT) with Pixel-level Masks",
+        "justification": "The method claims to avoid costly dense annotations; comparing against a fully supervised model provides an upper-bound performance benchmark."
+      },
+      {
+        "name": "Grad-CAM / Attention-Rollout",
+        "justification": "Standard interpretability baselines to determine if the proposed semantic/entropy filtering is superior to generic attention visualization."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MVTec AD",
+        "split": "Train/Test (Standard)",
+        "justification": "Industry standard for anomaly localization; provides diverse textures and object types to test generalization."
+      },
+      {
+        "name": "VisA",
+        "split": "Train/Test (Standard)",
+        "justification": "More complex scenes than MVTec, testing the robustness of the spatial entropy score in cluttered environments."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Pixel-level AUROC",
+        "assumption": "Assumes a binary classification of pixels (anomaly vs normal) and that the threshold for the aggregated map can be tuned.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "mAP (mean Average Precision)",
+        "assumption": "Assumes the existence of ground truth masks and that the precision-recall curve is a meaningful measure of localization accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Reasoning Accuracy",
+        "assumption": "Assumes the final answer token (y=0/1) is the sole indicator of correctness, ignoring the quality of the reasoning chain.",
+        "valid_for_task": "unclear"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Removal of Semantic Relevance (S_T)",
+        "what_it_tests": "Tests if filtering by text-token attention is necessary or if spatial concentration alone is sufficient."
+      },
+      {
+        "name": "Removal of Spatial Entropy (S_I)",
+        "what_it_tests": "Tests if the entropy-based filtering actually removes noise/dispersed attention."
+      },
+      {
+        "name": "Reward Component Analysis (R_fmt vs R_acc vs R_cons)",
+        "what_it_tests": "Determines which part of the RL reward function drives the localization improvement."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where annotators compare the generated reasoning chains and the resulting heatmaps against ground truth masks for 'interpretability' and 'faithfulness'.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Non-parametric test suitable for comparing performance across multiple datasets where normality of distribution cannot be assumed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "RL reward based on ground truth labels (y=0/1) during training may lead to overfitting on specific dataset labels rather than learning general anomaly features.",
+        "mitigation": "Strict separation of training and testing categories/products; report performance on 'unseen' anomaly types."
+      },
+      {
+        "risk": "The MLLM backbone may have seen the test images during its pre-training phase (data contamination).",
+        "mitigation": "Test on a completely novel, private industrial dataset not available on the web."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

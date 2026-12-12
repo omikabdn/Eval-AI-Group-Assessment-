@@ -1,0 +1,102 @@
+{
+  "run_id": "466c1349-e308-4583-ac89-31ae61ad6311",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard Encoder-Decoder Inpainting",
+        "justification": "The method uses a basic encoder-decoder as a baseline; comparing against a non-mutual learning version isolates the gain from CAML."
+      },
+      {
+        "name": "MUSICAL",
+        "justification": "The text explicitly mentions being inspired by MUSICAL for discriminator architecture and training, making it a direct state-of-the-art competitor."
+      },
+      {
+        "name": "Single-Task Mask Estimation",
+        "justification": "To evaluate the benefit of the IGCM learner, a baseline that estimates masks without guidance from the inpainting task is necessary."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Places2",
+        "split": "Train/Val/Test",
+        "justification": "Standard dataset for image inpainting and contextual understanding tasks."
+      },
+      {
+        "name": "ImageNet",
+        "split": "Train/Val/Test",
+        "justification": "Provides diverse object-centric images to test the robustness of the mask estimation and inpainting quality."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "PSNR",
+        "assumption": "Higher is better; measures pixel-level reconstruction accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SSIM",
+        "assumption": "Higher is better; measures structural similarity to ground truth.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "FID",
+        "assumption": "Lower is better; measures the realism of the generated distribution.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "mIoU / F1-Score",
+        "assumption": "Higher is better; evaluates the accuracy of the estimated mask M^ against ground truth M.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o IGCM Learner",
+        "what_it_tests": "The contribution of inpainting-guided features to the mask estimation accuracy."
+      },
+      {
+        "name": "w/o EGCM Learner",
+        "what_it_tests": "The contribution of mask-estimation-guided features to the final inpainting quality."
+      },
+      {
+        "name": "w/o CMAT Soft Gating",
+        "what_it_tests": "Whether the soft gating mechanism effectively filters unbeneficial guiding features as claimed."
+      },
+      {
+        "name": "w/o CMAF Block",
+        "what_it_tests": "The effectiveness of adaptive fusion in mitigating mask estimation errors."
+      },
+      {
+        "name": "Non-Iterative Training",
+        "what_it_tests": "The necessity of the alternate update strategy versus simultaneous end-to-end training."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Side-by-side visual comparison of CAML vs baselines where users rate the 'visual realism' and 'boundary consistency' of the inpainted regions.",
+      "num_annotators": 10,
+      "agreement_metric": "Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvements in PSNR/SSIM over baselines are statistically significant across the test set.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to specific noise patterns (N) used during training.",
+        "mitigation": "Test the model on unseen contamination types (e.g., different noise distributions or real-world artifacts) not used in training."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

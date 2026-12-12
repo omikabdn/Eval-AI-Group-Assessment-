@@ -1,0 +1,106 @@
+{
+  "run_id": "00d8fecd-c52f-4328-ad10-26e891e3a000",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Vanilla MLLM (Zero-shot)",
+        "justification": "Establishes a baseline for the model's intrinsic ability to reason and localize anomalies without the ReAL or CGRO modules."
+      },
+      {
+        "name": "Grad-CAM / Attention-based Localization",
+        "justification": "Compares the proposed ReAL token-aggregation method against standard visual attention visualization techniques."
+      },
+      {
+        "name": "Supervised Fine-Tuning (SFT) with Pixel-level Masks",
+        "justification": "The method claims to avoid costly dense annotations; comparing against a fully supervised model demonstrates the efficiency and effectiveness of the RL-based CGRO approach."
+      },
+      {
+        "name": "MLLM with Instruction Tuning (Anomaly-specific)",
+        "justification": "Tests if the proposed method outperforms models tuned on large-scale anomaly datasets without requiring dense masks."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MVTec AD",
+        "split": "Train/Test",
+        "justification": "Standard benchmark for industrial anomaly localization containing various product categories and defect types."
+      },
+      {
+        "name": "VisA",
+        "split": "Train/Test",
+        "justification": "Provides more complex industrial scenes to test the generalization of the reasoning-driven localization."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "mAP (mean Average Precision)",
+        "assumption": "Pixel-level ground truth masks are available for the test set.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "AUROC (Area Under the ROC Curve)",
+        "assumption": "The aggregated map can be thresholded to produce binary anomaly masks.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Classification Accuracy",
+        "assumption": "The model provides a final binary answer (normal vs. anomalous).",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Reasoning Consistency Score",
+        "assumption": "Measured by the Jaccard Index between top-t reasoning tokens.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Semantic Relevance (S_T)",
+        "what_it_tests": "Tests the importance of filtering tokens based on their relationship to anomaly-related keywords."
+      },
+      {
+        "name": "w/o Spatial Entropy (S_I)",
+        "what_it_tests": "Tests whether filtering for concentrated attention is necessary to remove dispersed/background tokens."
+      },
+      {
+        "name": "w/o CGRO (RL Optimization)",
+        "what_it_tests": "Evaluates the gain provided by the reinforcement learning alignment versus the raw ReAL extraction."
+      },
+      {
+        "name": "w/o Consistency Reward (R_cons)",
+        "what_it_tests": "Isolates the effect of the spatial consensus reward from the accuracy and format rewards."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Experts review the generated reasoning chains and the corresponding visual attention maps to score the 'groundedness' (whether the text describes the region the model is actually attending to).",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in mAP/AUROC over the baseline is statistically significant across different dataset categories.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Training on test set images during RL optimization.",
+        "mitigation": "Strict separation of training and testing images; RL optimization performed only on the training split."
+      },
+      {
+        "risk": "Overfitting to specific anomaly keywords in the prompt.",
+        "mitigation": "Use a variety of synonyms for 'defect' and 'abnormal' during evaluation to ensure semantic robustness."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

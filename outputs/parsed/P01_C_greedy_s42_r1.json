@@ -1,0 +1,106 @@
+{
+  "run_id": "d9d1dbc4-9339-4aed-a7fb-e8b045af79bd",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Vanilla MLLM (Zero-shot)",
+        "justification": "Establishes a performance floor to determine if the proposed ReAL and CGRO modules provide any improvement over the base model's intrinsic reasoning and attention."
+      },
+      {
+        "name": "Grad-CAM / Attention-Rollout",
+        "justification": "Standard post-hoc visualization methods for MLLMs to compare if the proposed token-filtering and aggregation (ReAL) produce more precise localization maps than generic attention maps."
+      },
+      {
+        "name": "Supervised Fine-Tuning (SFT) with Pixel-level Masks",
+        "justification": "The method claims to avoid costly dense annotations; comparing against a fully supervised model demonstrates the performance gap between the proposed RL-based consistency approach and the gold-standard supervised approach."
+      },
+      {
+        "name": "RL with Accuracy Reward only (without CGRO)",
+        "justification": "Isolates the effect of the Consistency-Guided Reasoning Optimization (CGRO) by removing the consistency reward while keeping the accuracy and format rewards."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MVTec AD",
+        "split": "Train/Test",
+        "justification": "The industry standard for anomaly localization; provides a diverse set of industrial objects and defect types to test the generalization claims."
+      },
+      {
+        "name": "VisA",
+        "split": "Train/Test",
+        "justification": "A more complex anomaly detection dataset with larger images and more varied defects, testing the robustness of the spatial entropy and semantic relevance filters."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "mAP (mean Average Precision)",
+        "assumption": "The task is pixel-level anomaly localization.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "IoU (Intersection over Union)",
+        "assumption": "The generated anomaly map is binarized via a threshold.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Classification Accuracy",
+        "assumption": "The model must first correctly identify if an image is normal or anomalous.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Reasoning Consistency Score",
+        "assumption": "The Jaccard Index used in the reward can be used as a metric to evaluate the coherence of the model's internal attention.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Removal of Semantic Relevance Filter (STr)",
+        "what_it_tests": "Tests whether filtering tokens based on textual relevance to 'defect/abnormal' is necessary for accurate localization."
+      },
+      {
+        "name": "Removal of Spatial Entropy Filter (SIr)",
+        "what_it_tests": "Tests whether the concentration of attention (low entropy) is a valid proxy for identifying localized anomalies versus global image features."
+      },
+      {
+        "name": "Varying alpha and beta weights",
+        "what_it_tests": "Determines the optimal balance between semantic relevance and visual concentration in the composite token weight wr."
+      },
+      {
+        "name": "Removal of Rfmt (Format Reward)",
+        "what_it_tests": "Evaluates if the structured output (reasoning then answer) is critical for the localization performance."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where human experts compare the generated reasoning chains and the resulting localization maps against ground truth masks to assess 'interpretability' and 'plausibility'.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in mAP between the baseline MLLM and the proposed method is statistically significant across different dataset categories.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to specific defect keywords in the training set of the MLLM.",
+        "mitigation": "Evaluate on 'novel' product categories not seen during the RL optimization phase to test generalization."
+      },
+      {
+        "risk": "Data leakage between training and testing splits of the anomaly datasets.",
+        "mitigation": "Strict separation of images; ensure no overlapping samples from the same object instance across splits."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

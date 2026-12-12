@@ -1,0 +1,90 @@
+{
+  "run_id": "c1f7593b-bc77-4976-b869-331aad7db3c8",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard SELD (No KD)",
+        "justification": "Establishes the performance floor by training the student model on the same dataset without the PGKD loss or curriculum strategy."
+      },
+      {
+        "name": "Standard KD (Non-Physics Guided)",
+        "justification": "A teacher trained on general reverberant data rather than a free-field model to determine if the 'physics-guided' aspect specifically provides value over general knowledge distillation."
+      },
+      {
+        "name": "Curriculum Learning Only",
+        "justification": "Isolates the effect of the probabilistic shift from free-field to reverberant inputs from the effect of the feature-level distillation loss."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Synthetic RIR Dataset (D_RIR)",
+        "split": "Train/Val/Test (by room geometry/materials)",
+        "justification": "Necessary to evaluate the 'room-robust' claim; test set must contain rooms not seen during training."
+      },
+      {
+        "name": "Real-world SELD Dataset",
+        "split": "Train/Test",
+        "justification": "Validates if the physics-guided approach generalizes from synthetic RIRs to actual recorded acoustic environments."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Error in DOA (Degrees)",
+        "assumption": "Assumes a linear relationship between angular error and performance; misleading if the distribution of sources is highly clustered."
+      },
+      {
+        "name": "F1-Score (Event Detection)",
+        "assumption": "Assumes balanced classes or that precision/recall trade-off is equally important; misleading if event activity is extremely sparse."
+      },
+      {
+        "name": "Cosine Similarity (Feature Alignment)",
+        "assumption": "Assumes that alignment with the teacher's latent space correlates with task performance; misleading if the teacher's representations are suboptimal."
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Projection Matrix W",
+        "what_it_tests": "Tests whether the latent coordinate misalignment is significant enough to require a projection matrix."
+      },
+      {
+        "name": "Teacher Architecture",
+        "what_it_tests": "Tests if the teacher must share the same architecture as the student for effective distillation."
+      },
+      {
+        "name": "Curriculum Schedule",
+        "what_it_tests": "Tests the sensitivity of the model to the rate of transition from free-field to reverberant inputs."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Non-parametric test to compare performance across multiple room configurations where normality of error distribution cannot be assumed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Source signal overlap between D_G (teacher) and D_RIR (student).",
+        "mitigation": "Ensure that the source signals used to synthesize the teacher's free-field dataset are disjoint from those used in the student's training set."
+      },
+      {
+        "risk": "Room geometry leakage in synthetic datasets.",
+        "mitigation": "Strictly split the dataset by room ID/parameters rather than random shuffling of samples."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

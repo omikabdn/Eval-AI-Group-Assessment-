@@ -355,3 +355,271 @@
 2026-12-02 12:22:29,183 INFO Determinism check: identical to run 1 = True
 2026-12-02 12:22:30,255 INFO Blinded 48 answers. The key is in C:\Temp\2_dec_single_pipeline_ver\outputs\private - annotators must NOT open it.
 2026-12-02 12:22:30,256 INFO Step 4 finished. Next: python src/05_validate_outputs.py
+2026-12-12 18:05:47,646 WARNING No /workspaces/Eval-AI-Group-Assessment-/data/papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-12 18:05:47,646 WARNING No redaction log found - leakage hits recorded as 0.
+2026-12-12 18:05:47,647 INFO 96 API calls planned for 16 paper(s).
+2026-12-12 18:09:34,417 WARNING No /workspaces/Eval-AI-Group-Assessment-/data/papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-12 18:09:34,417 WARNING No redaction log found - leakage hits recorded as 0.
+2026-12-12 18:09:34,418 INFO 96 API calls planned for 16 paper(s).
+2026-12-12 18:09:34,529 INFO Blinded 48 answers. The key is in /workspaces/Eval-AI-Group-Assessment-/outputs/private - annotators must NOT open it.
+2026-12-12 18:09:34,529 INFO Step 4 finished. Next: python src/05_validate_outputs.py
+2026-12-12 18:16:09,517 WARNING No /workspaces/Eval-AI-Group-Assessment-/data/papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-12 18:16:09,517 WARNING No redaction log found - leakage hits recorded as 0.
+2026-12-12 18:16:09,517 INFO 96 API calls planned for 16 paper(s).
+2026-12-12 18:16:09,612 INFO Blinded 48 answers. The key is in /workspaces/Eval-AI-Group-Assessment-/outputs/private - annotators must NOT open it.
+2026-12-12 18:16:09,613 INFO Step 4 finished. Next: python src/05_validate_outputs.py
+2026-12-12 18:29:55,699 WARNING No /workspaces/Eval-AI-Group-Assessment-/data/papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-12 18:29:55,700 WARNING No redaction log found - leakage hits recorded as 0.
+2026-12-12 18:29:55,700 INFO 96 API calls planned for 16 paper(s).
+2026-12-12 18:29:55,819 INFO Blinded 48 answers. The key is in /workspaces/Eval-AI-Group-Assessment-/outputs/private - annotators must NOT open it.
+2026-12-12 18:29:55,819 INFO Step 4 finished. Next: python src/05_validate_outputs.py
+2026-12-12 18:38:52,817 WARNING No /workspaces/Eval-AI-Group-Assessment-/data/papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-12 18:38:52,819 WARNING No redaction log found - leakage hits recorded as 0.
+2026-12-12 18:38:52,820 INFO 96 API calls planned for 16 paper(s).
+2026-12-12 18:38:52,887 INFO [1/96] P01 A greedy seed=42 run=1
+2026-12-12 18:39:35,885 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:39:36,890 INFO [2/96] P01 A greedy seed=42 run=2
+2026-12-12 18:39:37,027 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:39:37,030 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:39:38,031 INFO [3/96] P01 B greedy seed=42 run=1
+2026-12-12 18:40:02,689 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:40:03,690 INFO [4/96] P01 B greedy seed=42 run=2
+2026-12-12 18:40:05,942 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:40:05,943 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:40:06,943 INFO [5/96] P01 C greedy seed=42 run=1
+2026-12-12 18:40:43,737 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:40:44,738 INFO [6/96] P01 C greedy seed=42 run=2
+2026-12-12 18:40:45,465 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:40:45,466 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:40:46,467 INFO [7/96] P02 A greedy seed=42 run=1
+2026-12-12 18:41:06,700 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:41:07,701 INFO [8/96] P02 A greedy seed=42 run=2
+2026-12-12 18:41:07,969 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:41:07,970 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:41:08,974 INFO [9/96] P02 B greedy seed=42 run=1
+2026-12-12 18:41:28,902 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:41:29,906 INFO [10/96] P02 B greedy seed=42 run=2
+2026-12-12 18:41:30,034 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:41:30,035 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:41:31,036 INFO [11/96] P02 C greedy seed=42 run=1
+2026-12-12 18:41:47,753 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:41:48,754 INFO [12/96] P02 C greedy seed=42 run=2
+2026-12-12 18:41:48,885 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:41:48,887 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:41:49,887 INFO [13/96] P03 A greedy seed=42 run=1
+2026-12-12 18:42:16,513 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:42:17,515 INFO [14/96] P03 A greedy seed=42 run=2
+2026-12-12 18:42:17,803 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:42:17,805 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:42:18,806 INFO [15/96] P03 B greedy seed=42 run=1
+2026-12-12 18:42:46,298 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:42:47,299 INFO [16/96] P03 B greedy seed=42 run=2
+2026-12-12 18:42:47,441 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:42:47,444 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:42:48,446 INFO [17/96] P03 C greedy seed=42 run=1
+2026-12-12 18:43:12,866 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:43:13,867 INFO [18/96] P03 C greedy seed=42 run=2
+2026-12-12 18:43:15,101 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:43:15,102 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:43:16,102 INFO [19/96] P04 A greedy seed=42 run=1
+2026-12-12 18:43:41,113 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:43:42,115 INFO [20/96] P04 A greedy seed=42 run=2
+2026-12-12 18:43:44,260 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:43:44,261 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:43:45,262 INFO [21/96] P04 B greedy seed=42 run=1
+2026-12-12 18:44:03,124 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:44:04,126 INFO [22/96] P04 B greedy seed=42 run=2
+2026-12-12 18:44:06,064 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:44:06,065 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:44:07,066 INFO [23/96] P04 C greedy seed=42 run=1
+2026-12-12 18:44:45,025 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:44:46,027 INFO [24/96] P04 C greedy seed=42 run=2
+2026-12-12 18:44:47,096 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:44:47,098 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:44:48,098 INFO [25/96] P05 A greedy seed=42 run=1
+2026-12-12 18:45:06,109 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:45:07,111 INFO [26/96] P05 A greedy seed=42 run=2
+2026-12-12 18:45:08,412 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:45:08,413 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:45:09,414 INFO [27/96] P05 B greedy seed=42 run=1
+2026-12-12 18:45:27,315 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:45:28,318 INFO [28/96] P05 B greedy seed=42 run=2
+2026-12-12 18:45:29,601 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:45:29,602 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:45:30,603 INFO [29/96] P05 C greedy seed=42 run=1
+2026-12-12 18:45:46,248 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:45:47,250 INFO [30/96] P05 C greedy seed=42 run=2
+2026-12-12 18:45:47,570 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:45:47,571 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:45:48,571 INFO [31/96] P06 A greedy seed=42 run=1
+2026-12-12 18:45:58,432 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:45:59,441 INFO [32/96] P06 A greedy seed=42 run=2
+2026-12-12 18:45:59,591 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:45:59,592 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:46:00,593 INFO [33/96] P06 B greedy seed=42 run=1
+2026-12-12 18:46:08,716 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:46:09,718 INFO [34/96] P06 B greedy seed=42 run=2
+2026-12-12 18:46:10,628 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:46:10,629 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:46:11,629 INFO [35/96] P06 C greedy seed=42 run=1
+2026-12-12 18:46:29,316 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:46:30,318 INFO [36/96] P06 C greedy seed=42 run=2
+2026-12-12 18:46:30,478 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:46:30,483 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:46:31,485 INFO [37/96] P07 A greedy seed=42 run=1
+2026-12-12 18:46:41,781 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:46:42,783 INFO [38/96] P07 A greedy seed=42 run=2
+2026-12-12 18:46:42,963 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:46:42,965 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:46:43,966 INFO [39/96] P07 B greedy seed=42 run=1
+2026-12-12 18:46:57,248 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:46:58,251 INFO [40/96] P07 B greedy seed=42 run=2
+2026-12-12 18:46:58,519 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:46:58,522 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:46:59,523 INFO [41/96] P07 C greedy seed=42 run=1
+2026-12-12 18:47:14,640 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:47:15,641 INFO [42/96] P07 C greedy seed=42 run=2
+2026-12-12 18:47:16,494 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:47:16,495 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:47:17,496 INFO [43/96] P08 A greedy seed=42 run=1
+2026-12-12 18:47:33,563 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:47:34,564 INFO [44/96] P08 A greedy seed=42 run=2
+2026-12-12 18:47:34,833 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:47:34,834 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:47:35,835 INFO [45/96] P08 B greedy seed=42 run=1
+2026-12-12 18:47:49,291 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:47:50,292 INFO [46/96] P08 B greedy seed=42 run=2
+2026-12-12 18:47:50,496 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:47:50,500 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:47:51,500 INFO [47/96] P08 C greedy seed=42 run=1
+2026-12-12 18:48:05,551 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:48:06,553 INFO [48/96] P08 C greedy seed=42 run=2
+2026-12-12 18:48:06,912 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:48:06,913 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:48:07,914 INFO [49/96] P09 A greedy seed=42 run=1
+2026-12-12 18:48:34,179 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:48:35,180 INFO [50/96] P09 A greedy seed=42 run=2
+2026-12-12 18:48:35,382 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:48:35,383 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:48:36,384 INFO [51/96] P09 B greedy seed=42 run=1
+2026-12-12 18:48:57,761 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:48:58,763 INFO [52/96] P09 B greedy seed=42 run=2
+2026-12-12 18:48:58,969 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:48:58,975 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:48:59,978 INFO [53/96] P09 C greedy seed=42 run=1
+2026-12-12 18:49:17,996 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:49:18,998 INFO [54/96] P09 C greedy seed=42 run=2
+2026-12-12 18:49:19,449 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:49:19,450 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:49:20,450 INFO [55/96] P10 A greedy seed=42 run=1
+2026-12-12 18:49:40,915 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:49:41,918 INFO [56/96] P10 A greedy seed=42 run=2
+2026-12-12 18:49:43,598 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:49:43,599 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:49:44,599 INFO [57/96] P10 B greedy seed=42 run=1
+2026-12-12 18:50:04,628 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:50:05,630 INFO [58/96] P10 B greedy seed=42 run=2
+2026-12-12 18:50:05,818 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:50:05,820 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:50:06,822 INFO [59/96] P10 C greedy seed=42 run=1
+2026-12-12 18:50:22,475 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:50:23,477 INFO [60/96] P10 C greedy seed=42 run=2
+2026-12-12 18:50:23,761 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:50:23,766 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:50:24,768 INFO [61/96] P11 A greedy seed=42 run=1
+2026-12-12 18:50:48,720 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:50:49,723 INFO [62/96] P11 A greedy seed=42 run=2
+2026-12-12 18:50:51,734 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:50:51,735 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:50:52,736 INFO [63/96] P11 B greedy seed=42 run=1
+2026-12-12 18:51:14,172 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:51:15,173 INFO [64/96] P11 B greedy seed=42 run=2
+2026-12-12 18:51:16,477 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:51:16,478 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:51:17,478 INFO [65/96] P11 C greedy seed=42 run=1
+2026-12-12 18:51:45,530 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:51:46,532 INFO [66/96] P11 C greedy seed=42 run=2
+2026-12-12 18:51:46,702 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:51:46,705 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:51:47,708 INFO [67/96] P12 A greedy seed=42 run=1
+2026-12-12 18:52:03,708 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:52:04,710 INFO [68/96] P12 A greedy seed=42 run=2
+2026-12-12 18:52:05,979 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:52:05,980 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:52:06,980 INFO [69/96] P12 B greedy seed=42 run=1
+2026-12-12 18:52:07,101 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 503 Service Unavailable"
+2026-12-12 18:52:07,102 WARNING Temporary problem (InternalServerError: Error code: 503). Waiting 1s, retry 1 of 3.
+2026-12-12 18:52:25,006 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:52:26,008 INFO [70/96] P12 B greedy seed=42 run=2
+2026-12-12 18:52:26,137 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:52:26,138 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:52:27,139 INFO [71/96] P12 C greedy seed=42 run=1
+2026-12-12 18:52:42,547 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:52:43,548 INFO [72/96] P12 C greedy seed=42 run=2
+2026-12-12 18:52:44,404 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:52:44,405 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:52:45,406 INFO [73/96] P13 A greedy seed=42 run=1
+2026-12-12 18:52:58,890 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:52:59,892 INFO [74/96] P13 A greedy seed=42 run=2
+2026-12-12 18:53:01,618 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:53:01,619 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:53:02,620 INFO [75/96] P13 B greedy seed=42 run=1
+2026-12-12 18:53:18,149 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:53:19,151 INFO [76/96] P13 B greedy seed=42 run=2
+2026-12-12 18:53:20,220 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:53:20,232 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:53:21,233 INFO [77/96] P13 C greedy seed=42 run=1
+2026-12-12 18:53:38,253 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:53:39,255 INFO [78/96] P13 C greedy seed=42 run=2
+2026-12-12 18:53:39,378 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:53:39,379 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:53:40,380 INFO [79/96] P14 A greedy seed=42 run=1
+2026-12-12 18:53:51,323 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:53:52,324 INFO [80/96] P14 A greedy seed=42 run=2
+2026-12-12 18:53:53,648 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:53:53,649 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:53:54,651 INFO [81/96] P14 B greedy seed=42 run=1
+2026-12-12 18:54:07,929 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:54:08,931 INFO [82/96] P14 B greedy seed=42 run=2
+2026-12-12 18:54:10,176 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:54:10,177 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:54:11,178 INFO [83/96] P14 C greedy seed=42 run=1
+2026-12-12 18:54:28,243 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:54:29,245 INFO [84/96] P14 C greedy seed=42 run=2
+2026-12-12 18:54:32,731 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:54:32,732 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:54:33,733 INFO [85/96] P15 A greedy seed=42 run=1
+2026-12-12 18:54:48,274 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:54:49,275 INFO [86/96] P15 A greedy seed=42 run=2
+2026-12-12 18:54:50,136 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:54:50,137 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:54:51,138 INFO [87/96] P15 B greedy seed=42 run=1
+2026-12-12 18:55:07,881 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:55:08,882 INFO [88/96] P15 B greedy seed=42 run=2
+2026-12-12 18:55:09,274 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:55:09,275 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:55:10,276 INFO [89/96] P15 C greedy seed=42 run=1
+2026-12-12 18:55:21,119 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:55:22,120 INFO [90/96] P15 C greedy seed=42 run=2
+2026-12-12 18:55:22,357 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:55:22,359 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:55:23,360 INFO [91/96] P16 A greedy seed=42 run=1
+2026-12-12 18:55:39,133 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:55:40,135 INFO [92/96] P16 A greedy seed=42 run=2
+2026-12-12 18:55:40,414 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:55:40,415 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:55:41,416 INFO [93/96] P16 B greedy seed=42 run=1
+2026-12-12 18:55:54,073 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:55:55,074 INFO [94/96] P16 B greedy seed=42 run=2
+2026-12-12 18:55:55,261 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:55:55,262 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:55:56,263 INFO [95/96] P16 C greedy seed=42 run=1
+2026-12-12 18:56:04,963 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:56:05,965 INFO [96/96] P16 C greedy seed=42 run=2
+2026-12-12 18:56:06,169 INFO HTTP Request: POST https://cloud.olakrutrim.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-12 18:56:06,174 INFO Determinism check: identical to run 1 = True
+2026-12-12 18:56:07,198 INFO Blinded 48 answers. The key is in /workspaces/Eval-AI-Group-Assessment-/outputs/private - annotators must NOT open it.
+2026-12-12 18:56:07,198 INFO Step 4 finished. Next: python src/05_validate_outputs.py
+2026-12-12 20:22:31,874 WARNING No /workspaces/Eval-AI-Group-Assessment-/data/papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-12 20:22:31,876 WARNING No redaction log found - leakage hits recorded as 0.
+2026-12-12 20:22:31,876 INFO 96 API calls planned for 16 paper(s).

@@ -1,0 +1,96 @@
+{
+  "run_id": "743a39b9-60c4-47b1-949e-417eab872aca",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Pre-trained Base Model (No Adaptation)",
+        "justification": "Establishes the zero-shot generalization performance of the detector on unseen generators; necessary to quantify the actual gain from TTA."
+      },
+      {
+        "name": "Standard Self-Training (Pseudo-labeling)",
+        "justification": "A fair comparison to isolate the effect of the 'Curriculum' (entropy-based selection) and 'Class Balancing' from the general effect of self-training."
+      },
+      {
+        "name": "TTA with Random Sample Selection",
+        "justification": "Tests whether the specific 'hard-within-reliable' selection strategy is superior to simply picking any reliable samples."
+      },
+      {
+        "name": "Single-Scale TTA",
+        "justification": "Isolates the contribution of the Cross-Scale Pseudo-Label Refinement from the TTC framework."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Multi-Generator AI-Image Dataset",
+        "split": "Train: Known Generators {G1...GK}, Test: Unseen Generators {GK+1...}",
+        "justification": "The method specifically targets distribution shift from unseen generators; the split must strictly separate generator identities to avoid identity leakage."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Accuracy / AUC-ROC",
+        "assumption": "Assumes a balanced or representative test set; AUC-ROC assumes the threshold 0.5 is not the only point of interest.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Equal Error Rate (EER)",
+        "assumption": "Assumes the cost of False Positives and False Negatives is equal.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Class-wise Accuracy (Real vs Fake)",
+        "assumption": "Assumes that performance on 'Real' images is as critical as 'Fake' images.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without Class Balancing",
+        "what_it_tests": "Whether the min(|R_fake|, |R_real|) constraint prevents gradient bias toward the easier-to-classify class."
+      },
+      {
+        "name": "Without Hard-within-Reliable Selection",
+        "what_it_tests": "Whether prioritizing samples near the decision boundary (higher entropy within the reliable set) actually improves learning over using the most confident samples."
+      },
+      {
+        "name": "Without L2 Regularization (lambda=0)",
+        "what_it_tests": "The risk of catastrophic forgetting or model drift when the model is not constrained to the initial parameters theta_0."
+      },
+      {
+        "name": "Varying Threshold Schedule (tau_r)",
+        "what_it_tests": "The sensitivity of the curriculum to the rate of threshold relaxation."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon Signed-Rank Test",
+        "justification": "To determine if the improvement over the Base and Standard Self-Training baselines is statistically significant across multiple unseen generator test sets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Generator Overlap",
+        "mitigation": "Strictly audit that no generator used in the test set was present in the training set, even in different versions."
+      },
+      {
+        "risk": "TTA Data Contamination",
+        "mitigation": "Ensure the model is reset to theta_0 before adapting to a new test set to prevent information leaking between different test-time scenarios."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

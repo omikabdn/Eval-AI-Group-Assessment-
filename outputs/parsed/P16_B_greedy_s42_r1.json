@@ -1,0 +1,97 @@
+{
+  "run_id": "68851d1c-e2b4-455b-8456-6fa37ca1eb5c",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Vanilla LLM (Zero-shot/Few-shot)",
+        "justification": "Establishes the performance of the model without any CTTA editing or weighting, serving as the lower bound for the proposed method's utility."
+      },
+      {
+        "name": "Uniform Weighting (Uniform CTTA)",
+        "justification": "Directly mentioned in the text as a fixed-weight baseline; tests if complex weighting (Model-Weighted) is necessary over simple averaging."
+      },
+      {
+        "name": "Neutral CTTA",
+        "justification": "Tests the hypothesis that removing the sensitive attribute entirely is superior to averaging across all possible values."
+      },
+      {
+        "name": "Model-Weighted CTTA (without Select-CTTA)",
+        "justification": "Isolates the effect of the adaptive selection mechanism (Select-CTTA) from the underlying weighting logic."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Bias-heavy Classification Benchmarks (e.g., BOLD, ToxiGen)",
+        "split": "Train/Test (with held-out test set)",
+        "justification": "The method aims for 'proposed method-invariance' (likely fairness/bias mitigation), requiring datasets where a sensitive attribute (S) is correlated with the label (Y)."
+      },
+      {
+        "name": "Synthetic Controlled Dataset",
+        "split": "Custom split",
+        "justification": "Necessary to verify Propositions 1-3 by controlling the exact relationship between S, X_Y, and Y to see if the optimal predictor is recovered."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "AUROC",
+        "assumption": "Assumes the ranking of predictions is more important than the absolute probability calibration.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Expected Calibration Error (ECE)",
+        "assumption": "Assumes that the predicted probability should match the empirical frequency of the label.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Demographic Parity / Equalized Odds",
+        "assumption": "Assumes that the 'proposed method-invariance' translates to standard fairness definitions.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Test 1 Removal (Strength)",
+        "what_it_tests": "Whether the strength threshold $\\delta_{str}$ effectively prevents unnecessary weight estimation in low-signal regimes."
+      },
+      {
+        "name": "Test 2 Removal (Collapse)",
+        "what_it_tests": "Whether detecting weight collapse is critical for preventing performance degradation when (A1) or (A2) are violated."
+      },
+      {
+        "name": "Test 3 Removal (Alignment)",
+        "what_it_tests": "Whether the Spearman correlation check is the primary driver for switching to Uniform CTTA in misaligned models."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Expert review of the 'Editor' output to verify if edits preserve label-relevant content $X_Y$ while correctly modifying $S$.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used to compare AUROC across different datasets/tasks where the distribution of performance gains may not be normal.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "The LLM used for CTTA may have seen the test set during its pre-training phase.",
+        "mitigation": "Use a variety of LLMs (different families) and evaluate on very recent or synthetic data."
+      },
+      {
+        "risk": "The 'Editor' might inadvertently leak label information into the edited text.",
+        "mitigation": "Perform a 'blind' classification task where the editor is applied to a neutral prompt to check for label-leakage signals."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "run_id": "4f95702d-229b-43fb-b0e5-aa99d4fc136c",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Base (Pre-trained)",
+        "justification": "The initial detector without any test-time adaptation to establish a performance floor."
+      },
+      {
+        "name": "Standard Self-Training",
+        "justification": "A vanilla pseudo-labeling approach without curriculum selection or class balancing to isolate the benefit of TTC."
+      },
+      {
+        "name": "DDA / AIDE / C2P-CLIP",
+        "justification": "Existing state-of-the-art methods for AI-generated image detection as listed in the provided results table."
+      },
+      {
+        "name": "Random Selection TTA",
+        "justification": "Adapting on random test samples instead of entropy-based reliable samples to test the selection mechanism."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Multi-Generator Benchmark",
+        "split": "Train/Test",
+        "justification": "Must include known generators (G1-GK) for training and unseen generators (GK+1...) for testing to evaluate distribution shift."
+      },
+      {
+        "name": "Generator-Specific Sets",
+        "split": "Test",
+        "justification": "Individual evaluations on DALLE2, Midjourney, SDXL, etc., to check robustness across different AI architectures."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Accuracy",
+        "assumption": "Balanced real/fake distribution in the test set.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "AUC-ROC",
+        "assumption": "The model outputs a probability score.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "F1-Score",
+        "assumption": "Necessary if the test distribution of real vs fake is imbalanced.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Class Balancing",
+        "what_it_tests": "The effect of the min(|R_fake|, |R_real|) constraint on preventing gradient bias."
+      },
+      {
+        "name": "w/o Hard-within-Reliable Selection",
+        "what_it_tests": "Whether prioritizing high-uncertainty samples within the reliable set improves learning over using all reliable samples."
+      },
+      {
+        "name": "w/o Cross-Scale Refinement",
+        "what_it_tests": "The contribution of multi-resolution predictions and mean probability fusion to pseudo-label reliability."
+      },
+      {
+        "name": "w/o L2 Regularization",
+        "what_it_tests": "The role of the distance constraint to the initial parameters theta_0 in preventing catastrophic drift."
+      },
+      {
+        "name": "Single-round vs Multi-round",
+        "what_it_tests": "The effectiveness of the progressive relaxation of the uncertainty threshold tau."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean accuracy of the proposed method against the best baseline across multiple generator datasets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Test-set leakage during TTA",
+        "mitigation": "Ensure the detector is reset to theta_0 for every new test set and that no ground-truth labels are used during the adaptation phase."
+      },
+      {
+        "risk": "Overfitting to a specific generator in the test batch",
+        "mitigation": "Use the L2 regularization term and the safety check to reject unstable updates."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

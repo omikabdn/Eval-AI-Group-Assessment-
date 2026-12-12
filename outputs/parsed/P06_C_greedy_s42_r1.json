@@ -1,0 +1,93 @@
+{
+  "run_id": "dee1124b-55dd-473d-94be-b51f7ca7af32",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Real-data only",
+        "justification": "Establishes the performance floor using only the original dataset D_real to quantify the actual gain provided by the synthetic augmentation."
+      },
+      {
+        "name": "Randomly sampled synthetic text (Non-LLM)",
+        "justification": "Tests whether the specific LLM-based scenario and dialogue generation (Stage I) provides better conversational structure than simple random text sampling."
+      },
+      {
+        "name": "Single-speaker TTS baseline",
+        "justification": "Evaluates the benefit of the multi-speaker, metadata-conditioned synthesis compared to a generic TTS system that does not account for speaker roles or demographics."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Hungarian Conversational Corpus",
+        "split": "Train/Val/Test",
+        "justification": "The method is explicitly instantiated for Hungarian; a native dataset is required to evaluate the effectiveness of the synthetic augmentation on the target language."
+      },
+      {
+        "name": "Cross-lingual Transfer Set (e.g., English)",
+        "split": "Train/Val/Test",
+        "justification": "The authors claim the stages can be transferred to other settings; testing on a high-resource language like English validates this generalizability claim."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "The downstream task is likely Automatic Speech Recognition (ASR) given the (audio, transcript) pairs.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Speaker Identification Accuracy",
+        "assumption": "The method focuses on multi-speaker conversational audio, implying speaker diarization or identification is a key goal.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Fréchet Audio Distance (FAD)",
+        "assumption": "Measures the distribution distance between real and synthetic audio to assess synthesis quality.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Removal of Metadata Conditioning",
+        "what_it_tests": "Tests if the age, gender, occupation, and role metadata actually improve the realism or utility of the synthetic data."
+      },
+      {
+        "name": "Removal of Scenario Generation",
+        "what_it_tests": "Tests if generating a scenario (topic/metadata) before the dialogue improves coherence compared to direct dialogue generation."
+      },
+      {
+        "name": "Varying Synthetic-to-Real Ratio",
+        "what_it_tests": "Determines the optimal balance between D_real and D_syn to avoid model collapse or overfitting to synthetic artifacts."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Mean Opinion Score (MOS) for naturalness and a side-by-side preference test for conversational coherence between LLM-generated dialogues and real dialogues.",
+      "num_annotators": 5,
+      "agreement_metric": "Cohen's Kappa or Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in WER/Accuracy using D_syn is statistically significant compared to the real-data-only baseline.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "LLM training data overlap",
+        "mitigation": "Ensure the LLM used for dialogue generation has not been trained on the specific test set of the real audio corpus."
+      },
+      {
+        "risk": "Synthetic data in test set",
+        "mitigation": "Strictly partition the data so that only real audio is used for the final evaluation/test set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard deviation across multiple random seeds for both LLM generation and model training."
+    }
+  }
+}

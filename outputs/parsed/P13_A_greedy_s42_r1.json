@@ -1,0 +1,112 @@
+{
+  "run_id": "d85047b9-4e37-4f4f-bad4-d945bdf77fe2",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "RLVR",
+        "justification": "The gold-standard framework for mathematical and coding tasks mentioned in the text, providing a baseline for accuracy without specific selection reward optimization."
+      },
+      {
+        "name": "RLCR",
+        "justification": "A method that adds a Brier score penalty to RLVR to improve calibration, serving as a baseline for confidence-aware alignment."
+      },
+      {
+        "name": "GRPO with Plain AURC",
+        "justification": "The text explicitly compares the 'Lifted AURC' to 'plain AURC' to demonstrate the benefit of two-sided rewards and margin enforcement."
+      },
+      {
+        "name": "SFT (Supervised Fine-Tuning)",
+        "justification": "Standard baseline to ensure that RL-based alignment provides a significant gain over simple supervised learning on the same tasks."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MATH / GSM8K",
+        "split": "train/test",
+        "justification": "The method is specifically designed for mathematical and coding tasks where programmatic verifiers (binary rewards) are available."
+      },
+      {
+        "name": "HumanEval / MBPP",
+        "split": "train/test",
+        "justification": "Coding tasks are explicitly mentioned as a primary domain for RLVR and the proposed RLSR method."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "AURC (Area Under the Risk-Coverage Curve)",
+        "assumption": "Lower is better; measures the tradeoff between coverage and risk.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Coverage",
+        "assumption": "Higher is better for a fixed risk level; measures the portion of samples not rejected by the selector.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Risk",
+        "assumption": "Lower is better; measures the error rate over the covered subpopulation.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Accuracy",
+        "assumption": "Higher is better; measures the raw correctness of the model without selection.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Expected Calibration Error (ECE)",
+        "assumption": "Lower is better; measures the gap between verbalized confidence and actual accuracy.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Lifted vs. Plain AURC",
+        "what_it_tests": "Tests the 'push-pull' dynamic and margin enforcement provided by the signed variable reformulation."
+      },
+      {
+        "name": "Batch Size (B) and Rollouts (G)",
+        "what_it_tests": "Tests the impact of the pooled batch size on the approximation of the population-level ranking."
+      },
+      {
+        "name": "Verbalized Confidence vs. Logit-based Confidence",
+        "what_it_tests": "Tests if the method's success is dependent on the specific confidence scorer used."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "Not required as the method relies on programmatic verifiers for correctness and quantitative AURC metrics.",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Welch's t-test",
+        "justification": "To compare the mean AURC scores between RLSR and baselines across multiple seeds.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Bootstrap Resampling",
+        "justification": "To calculate confidence intervals for the Risk-Coverage curves.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Data contamination between training and test sets in math/code benchmarks.",
+        "mitigation": "Use strictly held-out test sets and perform contamination checks via n-gram overlap."
+      },
+      {
+        "risk": "Overfitting to the programmatic verifier (Reward Hacking).",
+        "mitigation": "Evaluate on a separate set of problems with different structures but same domain."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard deviation or 95% confidence intervals"
+    }
+  }
+}
