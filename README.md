@@ -1,6 +1,3 @@
-# Study project - technical quick reference
-
-For the full plain-English walkthrough, read GUIDE_FOR_BEGINNERS.md first.
 
 Order of steps (run from the project folder):
 
@@ -18,4 +15,4 @@ Order of steps (run from the project folder):
 
 Setup: `pip install -r requirements.txt`, then copy `.env.example` to `.env` and paste your key.
 Settings live in `config.yaml`. Prompts live in `prompts/`. Codebook lives in `codebook/`.
-Never edit files in `outputs/raw/`. Those are the record of what the model said.
+
