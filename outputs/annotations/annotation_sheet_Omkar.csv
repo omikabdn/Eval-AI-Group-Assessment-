@@ -1,708 +1,719 @@
 annotation_id,paper_id,source_filename,domain,blind_code,annotator_id,component,item_name_from_model,item_name_from_paper,real_item_id,label,validity_score_0_2,flaw_type,flaw_notes,cannot_be_judged
-AN00001,P15,P15.md,unknown,498591,Omkar,ablation,Negation Vector Removal,,,,,,,
-AN00002,P07,P07.md,unknown,996865,Omkar,ablation,w/o Quality-Aware Gate (gq),,,,,,,
-AN00003,P10,P10.md,unknown,838797,Omkar,metric,PESQ,,,,,,,
-AN00004,P10,P10.md,unknown,946335,Omkar,metric,PESQ (Perceptual Evaluation of Speech Quality),,,,,,,
-AN00005,P03,P03.md,unknown,816751,Omkar,ablation,w/o Cross-Scale Refinement,,,,,,,
-AN00006,P03,P03.md,unknown,660086,Omkar,metric,Equal Error Rate (EER),,,,,,,
-AN00007,P12,P12.md,unknown,835911,Omkar,baseline,Standard LoRA (on full history),,,,,,,
-AN00008,P02,P02.md,unknown,759176,Omkar,metric,Precision/Recall,,,,,,,
-AN00009,P13,P13.md,unknown,270555,Omkar,metric,AURC (Area Under the Risk-Coverage Curve),,,,,,,
-AN00010,P02,P02.md,unknown,379946,Omkar,metric,mIoU (mean Intersection over Union),,,,,,,
-AN00011,P11,P11.md,unknown,793384,Omkar,metric,Faithfulness / Hallucination Rate,,,,,,,
-AN00012,P07,P07.md,unknown,148050,Omkar,baseline,Whisper + AV-HuBERT (Fixed Cross-Attention),,,,,,,
-AN00013,P14,P14.md,unknown,864544,Omkar,human_evaluation,needed,,,,,,,
-AN00014,P07,P07.md,unknown,575435,Omkar,ablation,w/o RDA Loss,,,,,,,
-AN00015,P14,P14.md,unknown,172933,Omkar,baseline,SFT (Supervised Fine-Tuning),,,,,,,
-AN00016,P12,P12.md,unknown,835911,Omkar,human_evaluation,needed,,,,,,,
-AN00017,P04,P04.md,unknown,705397,Omkar,dataset,Digi2Real,,,,,,,
-AN00018,P11,P11.md,unknown,496922,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00019,P01,P01.md,unknown,472528,Omkar,metric,IoU (Intersection over Union),,,,,,,
-AN00020,P15,P15.md,unknown,974628,Omkar,metric,Group-Similarity (Cosine Similarity),,,,,,,
-AN00021,P05,P05.md,unknown,482554,Omkar,metric,PSNR,,,,,,,
-AN00022,P08,P08.md,unknown,145561,Omkar,dataset,VoxCeleb2,,,,,,,
-AN00023,P16,P16.md,unknown,338968,Omkar,baseline,Neutral CTTA,,,,,,,
-AN00024,P05,P05.md,unknown,482554,Omkar,dataset,Custom Contamination Dataset,,,,,,,
-AN00025,P08,P08.md,unknown,145561,Omkar,human_evaluation,needed,,,,,,,
-AN00026,P01,P01.md,unknown,391476,Omkar,metric,Reasoning Consistency Score,,,,,,,
-AN00027,P05,P05.md,unknown,174870,Omkar,ablation,Non-Iterative Training,,,,,,,
-AN00028,P11,P11.md,unknown,910620,Omkar,baseline,GPT-4 / Claude 3.5 (Zero-shot/Few-shot),,,,,,,
-AN00029,P05,P05.md,unknown,482554,Omkar,ablation,w/o EGCM,,,,,,,
-AN00030,P16,P16.md,unknown,205907,Omkar,metric,AUROC,,,,,,,
-AN00031,P15,P15.md,unknown,748564,Omkar,ablation,Style vs. Knowledge Vectors,,,,,,,
-AN00032,P16,P16.md,unknown,205907,Omkar,ablation,Test 3 Removal (Alignment),,,,,,,
-AN00033,P14,P14.md,unknown,172933,Omkar,metric,Rubric-based Score,,,,,,,
-AN00034,P14,P14.md,unknown,182627,Omkar,metric,Example-Adoption Rate,,,,,,,
-AN00035,P11,P11.md,unknown,910620,Omkar,baseline,Traditional Knowledge Graph QA (KGQA),,,,,,,
-AN00036,P01,P01.md,unknown,279451,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00037,P05,P05.md,unknown,678856,Omkar,baseline,MUSICAL,,,,,,,
-AN00038,P02,P02.md,unknown,407419,Omkar,ablation,w/o Candidate Bank (Direct Point-to-LLM),,,,,,,
-AN00039,P03,P03.md,unknown,816751,Omkar,metric,F1-Score,,,,,,,
-AN00040,P02,P02.md,unknown,379946,Omkar,ablation,w/o Loopback Verification,,,,,,,
-AN00041,P16,P16.md,unknown,338968,Omkar,baseline,Model-Weighted CTTA (without Select-CTTA),,,,,,,
-AN00042,P16,P16.md,unknown,338968,Omkar,ablation,Test 3 Removal (Alignment),,,,,,,
-AN00043,P11,P11.md,unknown,793384,Omkar,metric,Traceability Score (Human-rated),,,,,,,
-AN00044,P08,P08.md,unknown,344098,Omkar,dataset,LRS3-TED,,,,,,,
-AN00045,P02,P02.md,unknown,407419,Omkar,ablation,Varying K in Top-KK,,,,,,,
-AN00046,P07,P07.md,unknown,148050,Omkar,baseline,Audio-only Whisper,,,,,,,
-AN00047,P12,P12.md,unknown,835911,Omkar,metric,Total Session Latency / Cost,,,,,,,
-AN00048,P11,P11.md,unknown,910620,Omkar,ablation,Rhetorical Relation Stripping,,,,,,,
-AN00049,P13,P13.md,unknown,403445,Omkar,metric,Accuracy,,,,,,,
-AN00050,P16,P16.md,unknown,488162,Omkar,baseline,Neutral CTTA,,,,,,,
-AN00051,P06,P06.md,unknown,766563,Omkar,metric,Perceptual Naturalness (MOS),,,,,,,
-AN00052,P12,P12.md,unknown,969693,Omkar,metric,Rollback Rate,,,,,,,
-AN00053,P12,P12.md,unknown,301629,Omkar,baseline,Standard LoRA (Global),,,,,,,
-AN00054,P16,P16.md,unknown,205907,Omkar,metric,Calibration Error (ECE),,,,,,,
-AN00055,P15,P15.md,unknown,498591,Omkar,metric,Knowledge Accuracy,,,,,,,
-AN00056,P05,P05.md,unknown,482554,Omkar,human_evaluation,needed,,,,,,,
-AN00057,P04,P04.md,unknown,705397,Omkar,significance_test,Paired t-test,,,,,,,
-AN00058,P09,P09.md,unknown,183667,Omkar,metric,Error in DOA (Degrees),,,,,,,
-AN00059,P07,P07.md,unknown,148050,Omkar,ablation,w/o Synchrony-Aware Gate (gs),,,,,,,
-AN00060,P13,P13.md,unknown,802729,Omkar,ablation,Lifted vs. Plain AURC,,,,,,,
-AN00061,P03,P03.md,unknown,660086,Omkar,ablation,Without Hard-within-Reliable Selection,,,,,,,
-AN00062,P15,P15.md,unknown,748564,Omkar,baseline,Few-shot Prompting (In-context Learning),,,,,,,
-AN00063,P10,P10.md,unknown,319684,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00064,P08,P08.md,unknown,145561,Omkar,baseline,Naive Multimodal Fusion (Concat without OT),,,,,,,
-AN00065,P16,P16.md,unknown,338968,Omkar,metric,AUROC,,,,,,,
-AN00066,P09,P09.md,unknown,865179,Omkar,ablation,Without Curriculum Learning,,,,,,,
-AN00067,P16,P16.md,unknown,488162,Omkar,baseline,Model-Weighted CTTA (MW-CTTA),,,,,,,
-AN00068,P06,P06.md,unknown,765822,Omkar,metric,Speaker Identification Accuracy,,,,,,,
-AN00069,P10,P10.md,unknown,946335,Omkar,metric,SDR (Source-to-Distortion Ratio),,,,,,,
-AN00070,P05,P05.md,unknown,678856,Omkar,dataset,ImageNet,,,,,,,
-AN00071,P02,P02.md,unknown,407419,Omkar,baseline,3D-LLM / LLaVA-3D,,,,,,,
-AN00072,P04,P04.md,unknown,705397,Omkar,metric,Cosine Similarity (Identity Preservation),,,,,,,
-AN00073,P04,P04.md,unknown,705397,Omkar,baseline,Real-Paired Training (Standard Contrastive),,,,,,,
-AN00074,P02,P02.md,unknown,407419,Omkar,dataset,ReferIt3D,,,,,,,
-AN00075,P08,P08.md,unknown,145561,Omkar,ablation,Removal of Virtual Buckets,,,,,,,
-AN00076,P01,P01.md,unknown,279451,Omkar,metric,Pixel-level AUROC,,,,,,,
-AN00077,P12,P12.md,unknown,301629,Omkar,ablation,w/o Semantic Neighborhood (k=0),,,,,,,
-AN00078,P16,P16.md,unknown,488162,Omkar,human_evaluation,needed,,,,,,,
-AN00079,P11,P11.md,unknown,793384,Omkar,metric,Exact Match (EM) / F1 Score,,,,,,,
-AN00080,P09,P09.md,unknown,865179,Omkar,dataset,Real-world SELD Dataset,,,,,,,
-AN00081,P10,P10.md,unknown,838797,Omkar,baseline,MetricGAN-based Enhancement,,,,,,,
-AN00082,P08,P08.md,unknown,145561,Omkar,ablation,Fusion Strategy Comparison,,,,,,,
-AN00083,P03,P03.md,unknown,779514,Omkar,ablation,w/o L2 Regularization,,,,,,,
-AN00084,P07,P07.md,unknown,575435,Omkar,baseline,AV-HuBERT + Whisper (Uniform Fusion),,,,,,,
-AN00085,P14,P14.md,unknown,172933,Omkar,ablation,Correctness-only Preference,,,,,,,
-AN00086,P08,P08.md,unknown,662275,Omkar,baseline,"Standard AV-ASR (e.g., AV-HuBERT end-to-end)",,,,,,,
-AN00087,P15,P15.md,unknown,498591,Omkar,ablation,Style vs. Knowledge Vectors,,,,,,,
-AN00088,P14,P14.md,unknown,172933,Omkar,dataset,CounterMath,,,,,,,
-AN00089,P04,P04.md,unknown,705397,Omkar,dataset,Unseen Thermal Database,,,,,,,
-AN00090,P03,P03.md,unknown,660086,Omkar,metric,Accuracy / AUC-ROC,,,,,,,
-AN00091,P10,P10.md,unknown,838797,Omkar,metric,STOI,,,,,,,
-AN00092,P06,P06.md,unknown,765822,Omkar,metric,Word Error Rate (WER),,,,,,,
-AN00093,P15,P15.md,unknown,498591,Omkar,significance_test,Paired t-test,,,,,,,
-AN00094,P16,P16.md,unknown,488162,Omkar,metric,Calibration Error (ECE),,,,,,,
-AN00095,P15,P15.md,unknown,974628,Omkar,dataset,Group-Specific Text Corpus,,,,,,,
-AN00096,P15,P15.md,unknown,498591,Omkar,dataset,Custom Group-Specific Corpus,,,,,,,
-AN00097,P06,P06.md,unknown,765822,Omkar,significance_test,Paired t-test,,,,,,,
-AN00098,P11,P11.md,unknown,793384,Omkar,dataset,PubMed / Medical QA,,,,,,,
-AN00099,P10,P10.md,unknown,838797,Omkar,metric,RTF (Real-Time Factor),,,,,,,
-AN00100,P14,P14.md,unknown,172933,Omkar,dataset,GSM8K,,,,,,,
-AN00101,P12,P12.md,unknown,969693,Omkar,dataset,Custom Long-Context Dialogue Corpus,,,,,,,
-AN00102,P05,P05.md,unknown,678856,Omkar,ablation,w/o CMAT Soft Gating,,,,,,,
-AN00103,P08,P08.md,unknown,662275,Omkar,metric,Word Error Rate (WER),,,,,,,
-AN00104,P04,P04.md,unknown,705397,Omkar,dataset,MCXFace,,,,,,,
-AN00105,P12,P12.md,unknown,301629,Omkar,metric,Gap Score (Gap_Theta),,,,,,,
-AN00106,P13,P13.md,unknown,802729,Omkar,metric,Accuracy @ Coverage X%,,,,,,,
-AN00107,P03,P03.md,unknown,779514,Omkar,baseline,Base (Pre-trained),,,,,,,
-AN00108,P05,P05.md,unknown,174870,Omkar,significance_test,Paired t-test,,,,,,,
-AN00109,P09,P09.md,unknown,183667,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00110,P02,P02.md,unknown,379946,Omkar,dataset,ScanNet,,,,,,,
-AN00111,P14,P14.md,unknown,182627,Omkar,ablation,Correctness-Only Preference,,,,,,,
-AN00112,P08,P08.md,unknown,344098,Omkar,ablation,Without OT Contrastive Loss,,,,,,,
-AN00113,P16,P16.md,unknown,205907,Omkar,baseline,Neutral CTTA,,,,,,,
-AN00114,P14,P14.md,unknown,172933,Omkar,ablation,Without RGSI,,,,,,,
-AN00115,P08,P08.md,unknown,344098,Omkar,dataset,VoxCeleb2,,,,,,,
-AN00116,P14,P14.md,unknown,864544,Omkar,dataset,"OOD Math Dataset (e.g., AMC or AIME)",,,,,,,
-AN00117,P10,P10.md,unknown,946335,Omkar,dataset,DNS-Challenge Dataset,,,,,,,
-AN00118,P04,P04.md,unknown,705397,Omkar,baseline,EdgeFace-Base (Pretrained),,,,,,,
-AN00119,P07,P07.md,unknown,575435,Omkar,dataset,LRS3-TED,,,,,,,
-AN00120,P08,P08.md,unknown,662275,Omkar,ablation,Frozen vs. Unfrozen Encoders,,,,,,,
-AN00121,P05,P05.md,unknown,482554,Omkar,metric,mIoU (for Mask Estimation),,,,,,,
-AN00122,P05,P05.md,unknown,174870,Omkar,metric,FID (Fréchet Inception Distance),,,,,,,
-AN00123,P07,P07.md,unknown,148050,Omkar,baseline,AV-HuBERT + Whisper (Naive Fusion),,,,,,,
-AN00124,P11,P11.md,unknown,496922,Omkar,significance_test,Paired t-test,,,,,,,
-AN00125,P12,P12.md,unknown,835911,Omkar,ablation,Without Drift Detector (No Rollback),,,,,,,
-AN00126,P01,P01.md,unknown,472528,Omkar,baseline,RL with Accuracy Reward only (without CGRO),,,,,,,
-AN00127,P05,P05.md,unknown,678856,Omkar,significance_test,Paired t-test,,,,,,,
-AN00128,P11,P11.md,unknown,793384,Omkar,human_evaluation,needed,,,,,,,
-AN00129,P13,P13.md,unknown,270555,Omkar,metric,Expected Calibration Error (ECE),,,,,,,
-AN00130,P03,P03.md,unknown,779514,Omkar,metric,F1-Score,,,,,,,
-AN00131,P05,P05.md,unknown,174870,Omkar,metric,LPIPS (Learned Perceptual Image Patch Similarity),,,,,,,
-AN00132,P03,P03.md,unknown,816751,Omkar,significance_test,Paired t-test,,,,,,,
-AN00133,P01,P01.md,unknown,391476,Omkar,ablation,w/o Consistency Reward (R_cons),,,,,,,
-AN00134,P05,P05.md,unknown,482554,Omkar,significance_test,Paired t-test,,,,,,,
-AN00135,P01,P01.md,unknown,391476,Omkar,baseline,Grad-CAM / Attention-based Localization,,,,,,,
-AN00136,P16,P16.md,unknown,488162,Omkar,significance_test,Paired t-test or Wilcoxon signed-rank test,,,,,,,
-AN00137,P11,P11.md,unknown,910620,Omkar,dataset,HotpotQA,,,,,,,
-AN00138,P03,P03.md,unknown,660086,Omkar,ablation,Varying Threshold Schedule (tau_r),,,,,,,
-AN00139,P09,P09.md,unknown,479201,Omkar,ablation,Different Distillation Layers,,,,,,,
-AN00140,P12,P12.md,unknown,835911,Omkar,baseline,Full-Model Serving (FF),,,,,,,
-AN00141,P16,P16.md,unknown,205907,Omkar,significance_test,Paired t-test or Wilcoxon Signed-Rank Test,,,,,,,
-AN00142,P08,P08.md,unknown,662275,Omkar,ablation,Without OT Alignment Loss,,,,,,,
-AN00143,P05,P05.md,unknown,482554,Omkar,baseline,Single-task Mask Estimator,,,,,,,
-AN00144,P10,P10.md,unknown,319684,Omkar,baseline,Conformer-based SE,,,,,,,
-AN00145,P05,P05.md,unknown,174870,Omkar,ablation,w/o CMAF Block,,,,,,,
-AN00146,P13,P13.md,unknown,802729,Omkar,human_evaluation,needed,,,,,,,
-AN00147,P15,P15.md,unknown,974628,Omkar,baseline,Few-shot Prompting,,,,,,,
-AN00148,P15,P15.md,unknown,498591,Omkar,ablation,Weighting Scheme (Softmax vs. Uniform),,,,,,,
-AN00149,P02,P02.md,unknown,407419,Omkar,metric,mIoU (mean Intersection over Union),,,,,,,
-AN00150,P05,P05.md,unknown,482554,Omkar,dataset,Places2 / ImageNet,,,,,,,
-AN00151,P08,P08.md,unknown,344098,Omkar,baseline,Standard AV-ASR (Non-LLM),,,,,,,
-AN00152,P03,P03.md,unknown,779514,Omkar,significance_test,Paired t-test,,,,,,,
-AN00153,P07,P07.md,unknown,148050,Omkar,ablation,w/o Quality-Aware Gate (gq),,,,,,,
-AN00154,P06,P06.md,unknown,738720,Omkar,baseline,Single-speaker TTS augmentation,,,,,,,
-AN00155,P13,P13.md,unknown,802729,Omkar,metric,AURC (Area Under the Risk-Coverage Curve),,,,,,,
-AN00156,P14,P14.md,unknown,864544,Omkar,significance_test,Paired t-test or Wilcoxon Signed-Rank Test,,,,,,,
-AN00157,P10,P10.md,unknown,946335,Omkar,human_evaluation,needed,,,,,,,
-AN00158,P14,P14.md,unknown,172933,Omkar,ablation,No Internalization Stage,,,,,,,
-AN00159,P01,P01.md,unknown,472528,Omkar,human_evaluation,needed,,,,,,,
-AN00160,P01,P01.md,unknown,391476,Omkar,dataset,MVTec AD,,,,,,,
-AN00161,P11,P11.md,unknown,496922,Omkar,baseline,Traditional Knowledge Graphs (KG) + SPARQL,,,,,,,
-AN00162,P10,P10.md,unknown,319684,Omkar,dataset,DNS Challenge Dataset,,,,,,,
-AN00163,P01,P01.md,unknown,472528,Omkar,baseline,Vanilla MLLM (Zero-shot),,,,,,,
-AN00164,P13,P13.md,unknown,270555,Omkar,metric,Accuracy,,,,,,,
-AN00165,P05,P05.md,unknown,482554,Omkar,ablation,w/o IGCM,,,,,,,
-AN00166,P07,P07.md,unknown,996865,Omkar,baseline,Audio-only Whisper,,,,,,,
-AN00167,P15,P15.md,unknown,498591,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00168,P05,P05.md,unknown,678856,Omkar,human_evaluation,needed,,,,,,,
-AN00169,P11,P11.md,unknown,793384,Omkar,ablation,Knowledge Store Layering,,,,,,,
-AN00170,P11,P11.md,unknown,910620,Omkar,metric,Hallucination Rate,,,,,,,
-AN00171,P16,P16.md,unknown,338968,Omkar,baseline,Vanilla LLM (Zero-shot/Few-shot),,,,,,,
-AN00172,P02,P02.md,unknown,379946,Omkar,ablation,w/o Spatial Correction Branch,,,,,,,
-AN00173,P12,P12.md,unknown,301629,Omkar,baseline,Full-Model Serving (FF),,,,,,,
-AN00174,P16,P16.md,unknown,338968,Omkar,human_evaluation,needed,,,,,,,
-AN00175,P14,P14.md,unknown,182627,Omkar,ablation,Single-Stage Training,,,,,,,
-AN00176,P10,P10.md,unknown,838797,Omkar,baseline,Magnitude-only Masking (No Phase Reconstruction),,,,,,,
-AN00177,P09,P09.md,unknown,479201,Omkar,metric,SELD Score,,,,,,,
-AN00178,P12,P12.md,unknown,969693,Omkar,baseline,Standard LoRA (Global),,,,,,,
-AN00179,P08,P08.md,unknown,662275,Omkar,human_evaluation,not needed,,,,,,,
-AN00180,P05,P05.md,unknown,678856,Omkar,ablation,w/o CMAF Block,,,,,,,
-AN00181,P08,P08.md,unknown,344098,Omkar,baseline,Direct Concatenation (No OT Alignment),,,,,,,
-AN00182,P09,P09.md,unknown,479201,Omkar,dataset,Synthetic DRIR (Custom),,,,,,,
-AN00183,P06,P06.md,unknown,765822,Omkar,human_evaluation,needed,,,,,,,
-AN00184,P03,P03.md,unknown,779514,Omkar,ablation,w/o Cross-Scale Refinement,,,,,,,
-AN00185,P11,P11.md,unknown,496922,Omkar,ablation,Rhetorical Structure Removal,,,,,,,
-AN00186,P09,P09.md,unknown,479201,Omkar,ablation,Varying Lambda (λ),,,,,,,
-AN00187,P12,P12.md,unknown,835911,Omkar,ablation,Without Semantic Neighborhood (k=0),,,,,,,
-AN00188,P10,P10.md,unknown,946335,Omkar,baseline,CRN (Convolutional Recurrent Network),,,,,,,
-AN00189,P03,P03.md,unknown,660086,Omkar,baseline,Single-Scale TTA,,,,,,,
-AN00190,P16,P16.md,unknown,488162,Omkar,metric,"Fairness Metric (e.g., Demographic Parity or Equalized Odds)",,,,,,,
-AN00191,P08,P08.md,unknown,344098,Omkar,ablation,Frozen vs. Unfrozen Encoders,,,,,,,
-AN00192,P14,P14.md,unknown,864544,Omkar,dataset,ConceptMath / CounterMath,,,,,,,
-AN00193,P01,P01.md,unknown,279451,Omkar,baseline,Grad-CAM / Attention-Rollout,,,,,,,
-AN00194,P05,P05.md,unknown,678856,Omkar,baseline,Standard Encoder-Decoder Inpainting,,,,,,,
-AN00195,P06,P06.md,unknown,766563,Omkar,ablation,Removal of Scenario-based Prompting,,,,,,,
-AN00196,P11,P11.md,unknown,793384,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00197,P13,P13.md,unknown,802729,Omkar,dataset,MATH / GSM8K,,,,,,,
-AN00198,P03,P03.md,unknown,816751,Omkar,ablation,w/o L2 Regularization,,,,,,,
-AN00199,P12,P12.md,unknown,969693,Omkar,ablation,w/o Drift Detector,,,,,,,
-AN00200,P13,P13.md,unknown,403445,Omkar,metric,Coverage,,,,,,,
-AN00201,P02,P02.md,unknown,759176,Omkar,baseline,"Standard 3D Grounding (e.g., ReferIt3D baselines)",,,,,,,
-AN00202,P14,P14.md,unknown,864544,Omkar,metric,Final Answer Accuracy,,,,,,,
-AN00203,P13,P13.md,unknown,270555,Omkar,baseline,RLCR (Reinforcement Learning for Confidence Calibration),,,,,,,
-AN00204,P15,P15.md,unknown,748564,Omkar,ablation,Weighting Scheme (Softmax vs. Uniform),,,,,,,
-AN00205,P06,P06.md,unknown,738720,Omkar,human_evaluation,needed,,,,,,,
-AN00206,P10,P10.md,unknown,319684,Omkar,ablation,Varying KERB (32 vs 64),,,,,,,
-AN00207,P08,P08.md,unknown,344098,Omkar,baseline,Audio-only LLM (Whisper + LLaMA),,,,,,,
-AN00208,P06,P06.md,unknown,738720,Omkar,metric,Word Error Rate (WER),,,,,,,
-AN00209,P16,P16.md,unknown,338968,Omkar,ablation,Test 2 Removal (Collapse),,,,,,,
-AN00210,P09,P09.md,unknown,865179,Omkar,baseline,Standard SELD Baseline,,,,,,,
-AN00211,P06,P06.md,unknown,766563,Omkar,metric,Word Error Rate (WER),,,,,,,
-AN00212,P10,P10.md,unknown,946335,Omkar,baseline,Traditional Wiener Filter / Spectral Subtraction,,,,,,,
-AN00213,P04,P04.md,unknown,705397,Omkar,baseline,CycleGAN / Unit-based Translation,,,,,,,
-AN00214,P03,P03.md,unknown,816751,Omkar,dataset,Generator-Specific Sets,,,,,,,
-AN00215,P13,P13.md,unknown,403445,Omkar,baseline,SFT (Supervised Fine-Tuning),,,,,,,
-AN00216,P11,P11.md,unknown,496922,Omkar,baseline,RAG (Retrieval-Augmented Generation),,,,,,,
-AN00217,P12,P12.md,unknown,835911,Omkar,significance_test,Paired t-test or Wilcoxon Signed-Rank Test,,,,,,,
-AN00218,P06,P06.md,unknown,766563,Omkar,ablation,Synthetic-to-Real Ratio Sweep,,,,,,,
-AN00219,P06,P06.md,unknown,766563,Omkar,baseline,Real-data only training,,,,,,,
-AN00220,P12,P12.md,unknown,301629,Omkar,metric,Per-Session Latency/Cost,,,,,,,
-AN00221,P04,P04.md,unknown,705397,Omkar,baseline,xEdgeFace,,,,,,,
-AN00222,P10,P10.md,unknown,946335,Omkar,baseline,DCCRN (Deep Complex Convolutional Recurrent Network),,,,,,,
-AN00223,P04,P04.md,unknown,705397,Omkar,human_evaluation,needed,,,,,,,
-AN00224,P12,P12.md,unknown,301629,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00225,P12,P12.md,unknown,835911,Omkar,dataset,"Multi-turn Dialogue Corpus (e.g., MultiWOZ or ShareGPT)",,,,,,,
-AN00226,P07,P07.md,unknown,575435,Omkar,metric,Word Error Rate (WER),,,,,,,
-AN00227,P08,P08.md,unknown,344098,Omkar,significance_test,Paired t-test,,,,,,,
-AN00228,P03,P03.md,unknown,660086,Omkar,baseline,TTA with Random Sample Selection,,,,,,,
-AN00229,P09,P09.md,unknown,183667,Omkar,metric,Cosine Similarity (Feature Alignment),,,,,,,
-AN00230,P15,P15.md,unknown,748564,Omkar,baseline,Random Vector Addition,,,,,,,
-AN00231,P12,P12.md,unknown,301629,Omkar,ablation,w/o Anti-degeneration Regularizer,,,,,,,
-AN00232,P06,P06.md,unknown,765822,Omkar,dataset,Hungarian Conversational Corpus,,,,,,,
-AN00233,P08,P08.md,unknown,145561,Omkar,ablation,OT Loss Weight (alpha) Variation,,,,,,,
-AN00234,P15,P15.md,unknown,498591,Omkar,metric,Perplexity,,,,,,,
-AN00235,P12,P12.md,unknown,301629,Omkar,metric,Rollback Rate,,,,,,,
-AN00236,P14,P14.md,unknown,172933,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00237,P16,P16.md,unknown,488162,Omkar,ablation,Test 3 Removal (Alignment),,,,,,,
-AN00238,P11,P11.md,unknown,910620,Omkar,baseline,RAG (Retrieval-Augmented Generation) with Vector DB,,,,,,,
-AN00239,P08,P08.md,unknown,662275,Omkar,ablation,Without Virtual Buckets,,,,,,,
-AN00240,P09,P09.md,unknown,865179,Omkar,significance_test,Paired t-test,,,,,,,
-AN00241,P01,P01.md,unknown,472528,Omkar,baseline,Grad-CAM / Attention-Rollout,,,,,,,
-AN00242,P13,P13.md,unknown,802729,Omkar,baseline,Standard GRPO with plain AURC reward,,,,,,,
-AN00243,P01,P01.md,unknown,279451,Omkar,ablation,Reward Component Analysis (R_fmt vs R_acc vs R_cons),,,,,,,
-AN00244,P02,P02.md,unknown,379946,Omkar,ablation,Varying K in Top-KK,,,,,,,
-AN00245,P02,P02.md,unknown,759176,Omkar,ablation,w/o Loopback Verification,,,,,,,
-AN00246,P02,P02.md,unknown,407419,Omkar,human_evaluation,needed,,,,,,,
-AN00247,P01,P01.md,unknown,279451,Omkar,dataset,MVTec AD,,,,,,,
-AN00248,P10,P10.md,unknown,319684,Omkar,metric,STOI,,,,,,,
-AN00249,P07,P07.md,unknown,996865,Omkar,metric,Word Error Rate (WER),,,,,,,
-AN00250,P02,P02.md,unknown,407419,Omkar,dataset,ScanRefer,,,,,,,
-AN00251,P08,P08.md,unknown,344098,Omkar,ablation,Without Virtual Buckets,,,,,,,
-AN00252,P13,P13.md,unknown,403445,Omkar,ablation,Verbalized Confidence vs. Logit-based Confidence,,,,,,,
-AN00253,P07,P07.md,unknown,148050,Omkar,dataset,AISHELL8-RealScene,,,,,,,
-AN00254,P01,P01.md,unknown,391476,Omkar,baseline,MLLM with Instruction Tuning (Anomaly-specific),,,,,,,
-AN00255,P15,P15.md,unknown,748564,Omkar,significance_test,Paired t-test,,,,,,,
-AN00256,P10,P10.md,unknown,319684,Omkar,ablation,ERB vs Linear Frequency,,,,,,,
-AN00257,P02,P02.md,unknown,379946,Omkar,baseline,3D-LLM,,,,,,,
-AN00258,P02,P02.md,unknown,759176,Omkar,baseline,Candidate-only (No Loopback),,,,,,,
-AN00259,P15,P15.md,unknown,748564,Omkar,metric,Perplexity (PPL),,,,,,,
-AN00260,P12,P12.md,unknown,835911,Omkar,ablation,Without Anti-Degeneration Regularizer,,,,,,,
-AN00261,P13,P13.md,unknown,270555,Omkar,metric,Coverage @ Risk $\epsilon$,,,,,,,
-AN00262,P15,P15.md,unknown,974628,Omkar,metric,Perplexity,,,,,,,
-AN00263,P16,P16.md,unknown,338968,Omkar,dataset,Synthetic Controlled Dataset,,,,,,,
-AN00264,P11,P11.md,unknown,793384,Omkar,baseline,"Traditional Knowledge Graph QA (e.g., SPARQL-based)",,,,,,,
-AN00265,P16,P16.md,unknown,205907,Omkar,metric,Invariance Score (Difference in Accuracy across S),,,,,,,
-AN00266,P13,P13.md,unknown,270555,Omkar,dataset,GSM8K / MATH,,,,,,,
-AN00267,P13,P13.md,unknown,403445,Omkar,metric,AURC (Area Under the Risk-Coverage Curve),,,,,,,
-AN00268,P03,P03.md,unknown,816751,Omkar,baseline,DDA / AIDE / C2P-CLIP,,,,,,,
-AN00269,P08,P08.md,unknown,344098,Omkar,metric,Character Error Rate (CER),,,,,,,
-AN00270,P14,P14.md,unknown,864544,Omkar,ablation,Single-stage vs. Stage-wise Training,,,,,,,
-AN00271,P10,P10.md,unknown,946335,Omkar,ablation,ERB Resolution (32 vs 64 bands),,,,,,,
-AN00272,P01,P01.md,unknown,279451,Omkar,ablation,Removal of Spatial Entropy (S_I),,,,,,,
-AN00273,P09,P09.md,unknown,479201,Omkar,dataset,DCASE Challenge SELD Datasets,,,,,,,
-AN00274,P06,P06.md,unknown,765822,Omkar,metric,Fréchet Audio Distance (FAD),,,,,,,
-AN00275,P05,P05.md,unknown,482554,Omkar,ablation,w/o Soft Gating in CMAT,,,,,,,
-AN00276,P09,P09.md,unknown,183667,Omkar,ablation,Curriculum Schedule,,,,,,,
-AN00277,P08,P08.md,unknown,145561,Omkar,significance_test,Paired t-test,,,,,,,
-AN00278,P02,P02.md,unknown,379946,Omkar,metric,Precision/Recall,,,,,,,
-AN00279,P09,P09.md,unknown,183667,Omkar,ablation,Teacher Architecture,,,,,,,
-AN00280,P09,P09.md,unknown,183667,Omkar,baseline,Curriculum Learning Only,,,,,,,
-AN00281,P15,P15.md,unknown,748564,Omkar,baseline,Standard Activation Addition (Whole-text),,,,,,,
-AN00282,P11,P11.md,unknown,496922,Omkar,baseline,GPT-4 / Llama-3 (Zero-shot/Few-shot),,,,,,,
-AN00283,P06,P06.md,unknown,738720,Omkar,baseline,Random text TTS,,,,,,,
-AN00284,P13,P13.md,unknown,802729,Omkar,dataset,HumanEval / MBPP,,,,,,,
-AN00285,P05,P05.md,unknown,174870,Omkar,dataset,ImageNet,,,,,,,
-AN00286,P15,P15.md,unknown,748564,Omkar,metric,Attribute Recovery Rate (LLM-as-a-judge),,,,,,,
-AN00287,P15,P15.md,unknown,974628,Omkar,ablation,Layer Selection,,,,,,,
-AN00288,P16,P16.md,unknown,338968,Omkar,ablation,Test 1 Removal (Strength),,,,,,,
-AN00289,P03,P03.md,unknown,660086,Omkar,ablation,Without Class Balancing,,,,,,,
-AN00290,P16,P16.md,unknown,338968,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00291,P10,P10.md,unknown,319684,Omkar,baseline,Traditional Wiener Filter,,,,,,,
-AN00292,P10,P10.md,unknown,838797,Omkar,ablation,Temporal Masking Removal,,,,,,,
-AN00293,P11,P11.md,unknown,793384,Omkar,dataset,"Long-form Document Understanding (e.g., NarrativeQA)",,,,,,,
-AN00294,P06,P06.md,unknown,765822,Omkar,ablation,Varying Synthetic-to-Real Ratio,,,,,,,
-AN00295,P14,P14.md,unknown,182627,Omkar,metric,Rubric-based Score,,,,,,,
-AN00296,P03,P03.md,unknown,816751,Omkar,ablation,Single-round vs Multi-round,,,,,,,
-AN00297,P08,P08.md,unknown,662275,Omkar,baseline,Naive Multimodal Fusion (Concat without OT),,,,,,,
-AN00298,P07,P07.md,unknown,148050,Omkar,dataset,LRS3-TED,,,,,,,
-AN00299,P01,P01.md,unknown,472528,Omkar,significance_test,Paired t-test,,,,,,,
-AN00300,P14,P14.md,unknown,182627,Omkar,ablation,Without RGSI,,,,,,,
-AN00301,P15,P15.md,unknown,748564,Omkar,dataset,General Knowledge QA Dataset,,,,,,,
-AN00302,P09,P09.md,unknown,865179,Omkar,ablation,Without PGKD Loss,,,,,,,
-AN00303,P11,P11.md,unknown,910620,Omkar,ablation,GMR Expansion Disable,,,,,,,
-AN00304,P09,P09.md,unknown,479201,Omkar,dataset,Cross-Room Test Set,,,,,,,
-AN00305,P01,P01.md,unknown,391476,Omkar,baseline,Vanilla MLLM (Zero-shot),,,,,,,
-AN00306,P09,P09.md,unknown,479201,Omkar,baseline,Free-Field Only Model,,,,,,,
-AN00307,P15,P15.md,unknown,748564,Omkar,dataset,Group-Specific Corpus,,,,,,,
-AN00308,P09,P09.md,unknown,183667,Omkar,baseline,Standard KD (Non-Physics Guided),,,,,,,
-AN00309,P01,P01.md,unknown,279451,Omkar,metric,Reasoning Accuracy,,,,,,,
-AN00310,P14,P14.md,unknown,182627,Omkar,baseline,SFT (Supervised Fine-Tuning),,,,,,,
-AN00311,P10,P10.md,unknown,319684,Omkar,ablation,w/o MetricGAN Discriminator,,,,,,,
-AN00312,P04,P04.md,unknown,705397,Omkar,ablation,w/o Identity-Preservation Loss (λid = 0),,,,,,,
-AN00313,P07,P07.md,unknown,148050,Omkar,ablation,w/o RDA Loss,,,,,,,
-AN00314,P10,P10.md,unknown,838797,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00315,P04,P04.md,unknown,705397,Omkar,dataset,CASIA-WebFace,,,,,,,
-AN00316,P06,P06.md,unknown,738720,Omkar,metric,Speaker Identification Accuracy,,,,,,,
-AN00317,P07,P07.md,unknown,148050,Omkar,significance_test,Paired t-test,,,,,,,
-AN00318,P13,P13.md,unknown,802729,Omkar,metric,Expected Calibration Error (ECE),,,,,,,
-AN00319,P11,P11.md,unknown,910620,Omkar,dataset,PubMed / Medical QA,,,,,,,
-AN00320,P02,P02.md,unknown,407419,Omkar,metric,Precision/Recall,,,,,,,
-AN00321,P03,P03.md,unknown,816751,Omkar,metric,AUC-ROC,,,,,,,
-AN00322,P06,P06.md,unknown,765822,Omkar,dataset,"Cross-lingual Transfer Set (e.g., English)",,,,,,,
-AN00323,P11,P11.md,unknown,910620,Omkar,dataset,SQuAD 2.0,,,,,,,
-AN00324,P16,P16.md,unknown,205907,Omkar,human_evaluation,needed,,,,,,,
-AN00325,P05,P05.md,unknown,482554,Omkar,ablation,w/o CMAF (Adaptive Fusion),,,,,,,
-AN00326,P12,P12.md,unknown,301629,Omkar,dataset,"Multi-turn Dialogue Corpus (e.g., MultiWOZ or ShareGPT)",,,,,,,
-AN00327,P01,P01.md,unknown,279451,Omkar,human_evaluation,needed,,,,,,,
-AN00328,P05,P05.md,unknown,678856,Omkar,ablation,Non-Iterative Training,,,,,,,
-AN00329,P11,P11.md,unknown,496922,Omkar,metric,Inference Latency & Compute (FLOPs/Memory),,,,,,,
-AN00330,P05,P05.md,unknown,174870,Omkar,metric,PSNR (Peak Signal-to-Noise Ratio),,,,,,,
-AN00331,P13,P13.md,unknown,802729,Omkar,significance_test,Welch's t-test,,,,,,,
-AN00332,P15,P15.md,unknown,498591,Omkar,metric,Attribute Adherence Score,,,,,,,
-AN00333,P14,P14.md,unknown,182627,Omkar,baseline,Rejection Sampling / Online DPO,,,,,,,
-AN00334,P05,P05.md,unknown,174870,Omkar,dataset,Custom Contaminated Dataset,,,,,,,
-AN00335,P11,P11.md,unknown,910620,Omkar,ablation,Knowledge Store Layer Removal,,,,,,,
-AN00336,P09,P09.md,unknown,479201,Omkar,baseline,Standard Knowledge Distillation (KD),,,,,,,
-AN00337,P15,P15.md,unknown,498591,Omkar,human_evaluation,needed,,,,,,,
-AN00338,P12,P12.md,unknown,969693,Omkar,dataset,MultiWOZ 2.1/2.2,,,,,,,
-AN00339,P06,P06.md,unknown,766563,Omkar,human_evaluation,needed,,,,,,,
-AN00340,P16,P16.md,unknown,488162,Omkar,baseline,Vanilla LLM (Zero-shot/Few-shot),,,,,,,
-AN00341,P12,P12.md,unknown,301629,Omkar,significance_test,Paired t-test,,,,,,,
-AN00342,P01,P01.md,unknown,472528,Omkar,ablation,Removal of Rfmt (Format Reward),,,,,,,
-AN00343,P10,P10.md,unknown,838797,Omkar,human_evaluation,needed,,,,,,,
-AN00344,P08,P08.md,unknown,662275,Omkar,ablation,Fusion Strategy Comparison,,,,,,,
-AN00345,P12,P12.md,unknown,301629,Omkar,dataset,Domain-Specific Conversation Logs,,,,,,,
-AN00346,P08,P08.md,unknown,344098,Omkar,baseline,Visual-only LLM (AV-HuBERT + LLaMA),,,,,,,
-AN00347,P13,P13.md,unknown,270555,Omkar,human_evaluation,not needed,,,,,,,
-AN00348,P10,P10.md,unknown,838797,Omkar,dataset,VoiceBank+Demand,,,,,,,
-AN00349,P16,P16.md,unknown,338968,Omkar,dataset,"Bias-heavy Classification Benchmarks (e.g., BOLD, ToxiGen)",,,,,,,
-AN00350,P03,P03.md,unknown,816751,Omkar,baseline,Base (Pre-trained),,,,,,,
-AN00351,P07,P07.md,unknown,575435,Omkar,ablation,w/o MVC Loss,,,,,,,
-AN00352,P02,P02.md,unknown,407419,Omkar,ablation,w/o Loopback Verification,,,,,,,
-AN00353,P04,P04.md,unknown,705397,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00354,P01,P01.md,unknown,472528,Omkar,ablation,Removal of Semantic Relevance Filter (STr),,,,,,,
-AN00355,P07,P07.md,unknown,575435,Omkar,baseline,Audio-only Whisper,,,,,,,
-AN00356,P05,P05.md,unknown,174870,Omkar,dataset,Places2,,,,,,,
-AN00357,P09,P09.md,unknown,479201,Omkar,metric,Error (deg),,,,,,,
-AN00358,P16,P16.md,unknown,488162,Omkar,dataset,Custom Synthetic Dataset,,,,,,,
-AN00359,P07,P07.md,unknown,575435,Omkar,baseline,"Standard AVSR (e.g., AV-HuBERT end-to-end)",,,,,,,
-AN00360,P08,P08.md,unknown,145561,Omkar,dataset,LRS3-TED,,,,,,,
-AN00361,P14,P14.md,unknown,172933,Omkar,metric,Pass@k (Accuracy),,,,,,,
-AN00362,P03,P03.md,unknown,660086,Omkar,baseline,Pre-trained Base Model (No Adaptation),,,,,,,
-AN00363,P03,P03.md,unknown,779514,Omkar,ablation,Single-round vs Multi-round,,,,,,,
-AN00364,P12,P12.md,unknown,301629,Omkar,ablation,w/o Drift Detector/Rollback,,,,,,,
-AN00365,P06,P06.md,unknown,765822,Omkar,baseline,Real-data only,,,,,,,
-AN00366,P15,P15.md,unknown,498591,Omkar,baseline,Zero-shot Prompting,,,,,,,
-AN00367,P03,P03.md,unknown,779514,Omkar,baseline,Standard Self-Training (NPR),,,,,,,
-AN00368,P08,P08.md,unknown,344098,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00369,P15,P15.md,unknown,974628,Omkar,metric,Attribute Adherence Score,,,,,,,
-AN00370,P13,P13.md,unknown,270555,Omkar,ablation,Verbalized Confidence vs. Logit-based Confidence,,,,,,,
-AN00371,P05,P05.md,unknown,678856,Omkar,dataset,Places2,,,,,,,
-AN00372,P07,P07.md,unknown,575435,Omkar,metric,Character Error Rate (CER),,,,,,,
-AN00373,P03,P03.md,unknown,779514,Omkar,dataset,Evolving Distribution Stream,,,,,,,
-AN00374,P12,P12.md,unknown,969693,Omkar,ablation,w/o Semantic Neighborhood (k=0),,,,,,,
-AN00375,P01,P01.md,unknown,279451,Omkar,metric,mAP (mean Average Precision),,,,,,,
-AN00376,P12,P12.md,unknown,835911,Omkar,metric,Perplexity / Cross-Entropy (vs FF),,,,,,,
-AN00377,P01,P01.md,unknown,472528,Omkar,baseline,Supervised Fine-Tuning (SFT) with Pixel-level Masks,,,,,,,
-AN00378,P09,P09.md,unknown,479201,Omkar,metric,F1-Score,,,,,,,
-AN00379,P05,P05.md,unknown,482554,Omkar,baseline,Single-task Inpainter (with GT mask),,,,,,,
-AN00380,P11,P11.md,unknown,496922,Omkar,metric,Traceability Score,,,,,,,
-AN00381,P10,P10.md,unknown,946335,Omkar,ablation,w/o Phase Cue (phi_min),,,,,,,
-AN00382,P08,P08.md,unknown,662275,Omkar,metric,Character Error Rate (CER),,,,,,,
-AN00383,P16,P16.md,unknown,488162,Omkar,dataset,"Bias-Benchmark (e.g., BOLD or BBQ)",,,,,,,
-AN00384,P07,P07.md,unknown,148050,Omkar,metric,Character Error Rate (CER),,,,,,,
-AN00385,P08,P08.md,unknown,662275,Omkar,dataset,LRS3-TED,,,,,,,
-AN00386,P05,P05.md,unknown,678856,Omkar,metric,mIoU / F1-Score,,,,,,,
-AN00387,P01,P01.md,unknown,279451,Omkar,baseline,Vanilla MLLM (Zero-shot),,,,,,,
-AN00388,P09,P09.md,unknown,479201,Omkar,ablation,Removal of Projection Matrix W,,,,,,,
-AN00389,P05,P05.md,unknown,174870,Omkar,ablation,w/o CMAT Soft Gating,,,,,,,
-AN00390,P02,P02.md,unknown,759176,Omkar,ablation,w/o Candidate Fusion Module,,,,,,,
-AN00391,P13,P13.md,unknown,270555,Omkar,ablation,Lifted vs. Plain AURC,,,,,,,
-AN00392,P15,P15.md,unknown,498591,Omkar,baseline,Standard Activation Addition (Whole-Text),,,,,,,
-AN00393,P14,P14.md,unknown,172933,Omkar,dataset,MATH,,,,,,,
-AN00394,P05,P05.md,unknown,482554,Omkar,metric,SSIM,,,,,,,
-AN00395,P14,P14.md,unknown,172933,Omkar,dataset,ConceptMath,,,,,,,
-AN00396,P07,P07.md,unknown,996865,Omkar,baseline,AV-HuBERT + Whisper (Naive Fusion),,,,,,,
-AN00397,P14,P14.md,unknown,172933,Omkar,ablation,Single-Stage Training,,,,,,,
-AN00398,P02,P02.md,unknown,407419,Omkar,ablation,w/o Spatial Correction Branch,,,,,,,
-AN00399,P14,P14.md,unknown,864544,Omkar,ablation,Rubric-based vs. Binary Reward,,,,,,,
-AN00400,P03,P03.md,unknown,816751,Omkar,metric,Accuracy,,,,,,,
-AN00401,P13,P13.md,unknown,802729,Omkar,baseline,"SFT (Supervised Fine-Tuning) on (Prompt, Response, Confidence) triplets",,,,,,,
-AN00402,P10,P10.md,unknown,838797,Omkar,baseline,Standard Conformer-based Speech Enhancement,,,,,,,
-AN00403,P13,P13.md,unknown,403445,Omkar,metric,Expected Calibration Error (ECE),,,,,,,
-AN00404,P05,P05.md,unknown,482554,Omkar,baseline,"Single-task Inpainter (with estimated mask, no EGCM)",,,,,,,
-AN00405,P06,P06.md,unknown,738720,Omkar,significance_test,Paired t-test,,,,,,,
-AN00406,P05,P05.md,unknown,678856,Omkar,ablation,w/o IGCM Learner,,,,,,,
-AN00407,P10,P10.md,unknown,319684,Omkar,baseline,MetricGAN-based SE,,,,,,,
-AN00408,P11,P11.md,unknown,793384,Omkar,ablation,Dynamic Internet Retrieval vs. Static KS,,,,,,,
-AN00409,P02,P02.md,unknown,759176,Omkar,significance_test,Paired t-test,,,,,,,
-AN00410,P01,P01.md,unknown,472528,Omkar,ablation,Varying alpha and beta weights,,,,,,,
-AN00411,P03,P03.md,unknown,660086,Omkar,baseline,Standard Self-Training (Pseudo-labeling),,,,,,,
-AN00412,P10,P10.md,unknown,946335,Omkar,dataset,VoiceBank-DEMAND,,,,,,,
-AN00413,P14,P14.md,unknown,172933,Omkar,baseline,Standard DPO (Direct Preference Optimization),,,,,,,
-AN00414,P13,P13.md,unknown,270555,Omkar,baseline,GRPO with Plain AURC Reward,,,,,,,
-AN00415,P12,P12.md,unknown,301629,Omkar,ablation,w/o Expectation Weighting (lambda_exp=0),,,,,,,
-AN00416,P02,P02.md,unknown,759176,Omkar,baseline,LLM-only (Direct Point-to-Token),,,,,,,
-AN00417,P14,P14.md,unknown,182627,Omkar,significance_test,Paired t-test,,,,,,,
-AN00418,P13,P13.md,unknown,403445,Omkar,significance_test,Bootstrap Resampling,,,,,,,
-AN00419,P12,P12.md,unknown,969693,Omkar,metric,Perplexity / Cross-Entropy,,,,,,,
-AN00420,P07,P07.md,unknown,996865,Omkar,human_evaluation,not needed,,,,,,,
-AN00421,P11,P11.md,unknown,910620,Omkar,human_evaluation,needed,,,,,,,
-AN00422,P04,P04.md,unknown,705397,Omkar,metric,Rank-1 Accuracy,,,,,,,
-AN00423,P04,P04.md,unknown,581741,Omkar,parse_failure,(answer was not valid JSON),,,,,,,
-AN00424,P15,P15.md,unknown,498591,Omkar,ablation,Layer Selection,,,,,,,
-AN00425,P11,P11.md,unknown,793384,Omkar,ablation,Removal of Rhetorical Structure (RS),,,,,,,
-AN00426,P14,P14.md,unknown,864544,Omkar,ablation,RGSI vs. Direct Reference Use,,,,,,,
-AN00427,P01,P01.md,unknown,391476,Omkar,significance_test,Paired t-test,,,,,,,
-AN00428,P06,P06.md,unknown,738720,Omkar,ablation,Without Metadata Conditioning,,,,,,,
-AN00429,P06,P06.md,unknown,766563,Omkar,metric,Speaker Identification Accuracy,,,,,,,
-AN00430,P01,P01.md,unknown,279451,Omkar,ablation,Removal of Semantic Relevance (S_T),,,,,,,
-AN00431,P08,P08.md,unknown,344098,Omkar,ablation,Fusion Strategy Comparison,,,,,,,
-AN00432,P08,P08.md,unknown,145561,Omkar,baseline,Visual-only LLM (AV-HuBERT + LLaMA),,,,,,,
-AN00433,P08,P08.md,unknown,344098,Omkar,metric,Word Error Rate (WER),,,,,,,
-AN00434,P09,P09.md,unknown,183667,Omkar,dataset,Synthetic RIR Dataset (D_RIR),,,,,,,
-AN00435,P07,P07.md,unknown,996865,Omkar,metric,Real-Time Factor (RTF),,,,,,,
-AN00436,P13,P13.md,unknown,802729,Omkar,baseline,RLVR (Reinforcement Learning from Verifiable Rewards),,,,,,,
-AN00437,P10,P10.md,unknown,946335,Omkar,metric,RTF (Real-Time Factor),,,,,,,
-AN00438,P13,P13.md,unknown,802729,Omkar,ablation,Verbalized Confidence vs. Logit-based Confidence,,,,,,,
-AN00439,P03,P03.md,unknown,779514,Omkar,dataset,Multi-Generator Forensic Suite,,,,,,,
-AN00440,P06,P06.md,unknown,766563,Omkar,baseline,Single-speaker synthetic augmentation,,,,,,,
-AN00441,P09,P09.md,unknown,183667,Omkar,dataset,Real-world SELD Dataset,,,,,,,
-AN00442,P03,P03.md,unknown,779514,Omkar,metric,AUC-ROC,,,,,,,
-AN00443,P04,P04.md,unknown,705397,Omkar,ablation,LoRA vs. Full Fine-tuning (Diffusion),,,,,,,
-AN00444,P03,P03.md,unknown,660086,Omkar,ablation,Without L2 Regularization (lambda=0),,,,,,,
-AN00445,P05,P05.md,unknown,174870,Omkar,baseline,Standard Blind Inpainting (Single-stage),,,,,,,
-AN00446,P03,P03.md,unknown,779514,Omkar,human_evaluation,not needed,,,,,,,
-AN00447,P04,P04.md,unknown,705397,Omkar,metric,mAP (mean Average Precision),,,,,,,
-AN00448,P03,P03.md,unknown,779514,Omkar,baseline,DDA / AIDE / C2P-CLIP,,,,,,,
-AN00449,P11,P11.md,unknown,496922,Omkar,metric,Exact Match (EM) / F1 Score,,,,,,,
-AN00450,P07,P07.md,unknown,996865,Omkar,significance_test,Paired t-test,,,,,,,
-AN00451,P02,P02.md,unknown,759176,Omkar,human_evaluation,needed,,,,,,,
-AN00452,P07,P07.md,unknown,996865,Omkar,ablation,w/o Gated Cross-Attention,,,,,,,
-AN00453,P14,P14.md,unknown,864544,Omkar,baseline,Rejection Sampling (Best-of-N),,,,,,,
-AN00454,P12,P12.md,unknown,969693,Omkar,baseline,Random-FT (Randomly Selected Local Turns),,,,,,,
-AN00455,P06,P06.md,unknown,766563,Omkar,dataset,Hungarian Conversational Corpus,,,,,,,
-AN00456,P01,P01.md,unknown,391476,Omkar,metric,Classification Accuracy,,,,,,,
-AN00457,P14,P14.md,unknown,172933,Omkar,metric,Example-Adoption Rate,,,,,,,
-AN00458,P06,P06.md,unknown,738720,Omkar,ablation,Without Scenario Generation,,,,,,,
-AN00459,P02,P02.md,unknown,759176,Omkar,dataset,ScanRefer / ReferIt3D,,,,,,,
-AN00460,P13,P13.md,unknown,403445,Omkar,baseline,GRPO with Plain AURC,,,,,,,
-AN00461,P03,P03.md,unknown,779514,Omkar,metric,Accuracy,,,,,,,
-AN00462,P10,P10.md,unknown,838797,Omkar,ablation,ERB Resolution (32 vs 64 bands),,,,,,,
-AN00463,P06,P06.md,unknown,765822,Omkar,ablation,Removal of Metadata Conditioning,,,,,,,
-AN00464,P10,P10.md,unknown,946335,Omkar,metric,STOI (Short-Time Objective Intelligibility),,,,,,,
-AN00465,P01,P01.md,unknown,391476,Omkar,ablation,w/o Spatial Entropy (S_I),,,,,,,
-AN00466,P09,P09.md,unknown,865179,Omkar,dataset,Large-scale Free-Field Dataset (DG),,,,,,,
-AN00467,P06,P06.md,unknown,766563,Omkar,baseline,Randomly sampled text TTS,,,,,,,
-AN00468,P16,P16.md,unknown,205907,Omkar,dataset,"Bias-Benchmark (e.g., BOLD or BBQ)",,,,,,,
-AN00469,P12,P12.md,unknown,969693,Omkar,baseline,Full-Model Serving (FF),,,,,,,
-AN00470,P05,P05.md,unknown,174870,Omkar,metric,SSIM (Structural Similarity Index),,,,,,,
-AN00471,P06,P06.md,unknown,738720,Omkar,dataset,Hungarian Speech Corpus,,,,,,,
-AN00472,P05,P05.md,unknown,678856,Omkar,metric,SSIM,,,,,,,
-AN00473,P10,P10.md,unknown,319684,Omkar,human_evaluation,needed,,,,,,,
-AN00474,P07,P07.md,unknown,575435,Omkar,significance_test,Paired t-test or Wilcoxon signed-rank test,,,,,,,
-AN00475,P02,P02.md,unknown,379946,Omkar,baseline,CLIP-based 3D Grounding,,,,,,,
-AN00476,P14,P14.md,unknown,172933,Omkar,baseline,Off-policy Preference Training (Teacher-Student),,,,,,,
-AN00477,P05,P05.md,unknown,174870,Omkar,baseline,"Standard GAN-based Inpainting (e.g., DeepFill v2)",,,,,,,
-AN00478,P11,P11.md,unknown,496922,Omkar,dataset,PubMed / Medical QA,,,,,,,
-AN00479,P11,P11.md,unknown,496922,Omkar,metric,Hallucination Rate,,,,,,,
-AN00480,P12,P12.md,unknown,969693,Omkar,ablation,w/o Expectation Weighting (lambda_exp=0),,,,,,,
-AN00481,P15,P15.md,unknown,974628,Omkar,ablation,Negation Vector Removal,,,,,,,
-AN00482,P11,P11.md,unknown,910620,Omkar,significance_test,Paired t-test,,,,,,,
-AN00483,P06,P06.md,unknown,738720,Omkar,dataset,Common Voice (Hungarian),,,,,,,
-AN00484,P13,P13.md,unknown,403445,Omkar,dataset,HumanEval / MBPP,,,,,,,
-AN00485,P02,P02.md,unknown,379946,Omkar,metric,Acc@K (Accuracy at K),,,,,,,
-AN00486,P13,P13.md,unknown,802729,Omkar,baseline,RLCR (Reinforcement Learning for Confidence Calibration),,,,,,,
-AN00487,P16,P16.md,unknown,338968,Omkar,metric,Expected Calibration Error (ECE),,,,,,,
-AN00488,P12,P12.md,unknown,969693,Omkar,ablation,w/o Anti-degeneration Regularizer,,,,,,,
-AN00489,P11,P11.md,unknown,496922,Omkar,ablation,Knowledge Store Layer Removal,,,,,,,
-AN00490,P05,P05.md,unknown,174870,Omkar,baseline,MUSICAL,,,,,,,
-AN00491,P10,P10.md,unknown,838797,Omkar,ablation,Removal of Harmonic Compensation (HC),,,,,,,
-AN00492,P16,P16.md,unknown,205907,Omkar,baseline,Model-Weighted CTTA (MW-CTTA),,,,,,,
-AN00493,P02,P02.md,unknown,379946,Omkar,dataset,ScanRefer,,,,,,,
-AN00494,P05,P05.md,unknown,678856,Omkar,ablation,w/o EGCM Learner,,,,,,,
-AN00495,P09,P09.md,unknown,865179,Omkar,baseline,Free-Field Only Model,,,,,,,
-AN00496,P08,P08.md,unknown,662275,Omkar,significance_test,Paired t-test,,,,,,,
-AN00497,P13,P13.md,unknown,270555,Omkar,significance_test,Bootstrap Resampling,,,,,,,
-AN00498,P13,P13.md,unknown,403445,Omkar,metric,Risk,,,,,,,
-AN00499,P09,P09.md,unknown,479201,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00500,P09,P09.md,unknown,479201,Omkar,ablation,Fixed Input (No Curriculum),,,,,,,
-AN00501,P15,P15.md,unknown,748564,Omkar,baseline,Zero-shot Prompting (Persona),,,,,,,
-AN00502,P06,P06.md,unknown,765822,Omkar,baseline,Randomly sampled synthetic text (Non-LLM),,,,,,,
-AN00503,P14,P14.md,unknown,864544,Omkar,baseline,SFT (Supervised Fine-Tuning),,,,,,,
-AN00504,P09,P09.md,unknown,865179,Omkar,dataset,Synthetic RIR Dataset (DRIR),,,,,,,
-AN00505,P11,P11.md,unknown,910620,Omkar,metric,Exact Match (EM) / F1 Score,,,,,,,
-AN00506,P13,P13.md,unknown,270555,Omkar,baseline,RLVR (Reinforcement Learning from Verifiable Rewards),,,,,,,
-AN00507,P13,P13.md,unknown,403445,Omkar,significance_test,Welch's t-test,,,,,,,
-AN00508,P11,P11.md,unknown,496922,Omkar,human_evaluation,needed,,,,,,,
-AN00509,P15,P15.md,unknown,974628,Omkar,baseline,Persona Prompting,,,,,,,
-AN00510,P13,P13.md,unknown,270555,Omkar,ablation,Batch Size (B) and Rollout Count (G),,,,,,,
-AN00511,P02,P02.md,unknown,407419,Omkar,significance_test,Paired t-test,,,,,,,
-AN00512,P15,P15.md,unknown,974628,Omkar,significance_test,Paired t-test,,,,,,,
-AN00513,P11,P11.md,unknown,496922,Omkar,ablation,GMR Expansion Disable,,,,,,,
-AN00514,P09,P09.md,unknown,865179,Omkar,metric,F1-Score for Event Detection,,,,,,,
-AN00515,P14,P14.md,unknown,182627,Omkar,baseline,"Stronger Open-Source Models (e.g., Llama-3, DeepSeek-Math)",,,,,,,
-AN00516,P12,P12.md,unknown,969693,Omkar,dataset,PersonaChat,,,,,,,
-AN00517,P05,P05.md,unknown,174870,Omkar,ablation,w/o EGCM Learner,,,,,,,
-AN00518,P14,P14.md,unknown,182627,Omkar,dataset,GSM8K / MATH,,,,,,,
-AN00519,P08,P08.md,unknown,145561,Omkar,metric,Character Error Rate (CER),,,,,,,
-AN00520,P15,P15.md,unknown,974628,Omkar,dataset,"General Explanation Benchmark (e.g., SciTLDR or custom Q&A)",,,,,,,
-AN00521,P13,P13.md,unknown,403445,Omkar,baseline,RLCR,,,,,,,
-AN00522,P07,P07.md,unknown,148050,Omkar,ablation,w/o MVC Loss,,,,,,,
-AN00523,P15,P15.md,unknown,498591,Omkar,baseline,Persona-based Prompting,,,,,,,
-AN00524,P10,P10.md,unknown,838797,Omkar,dataset,DNS-Challenge Dataset,,,,,,,
-AN00525,P01,P01.md,unknown,391476,Omkar,ablation,w/o CGRO (RL Optimization),,,,,,,
-AN00526,P02,P02.md,unknown,407419,Omkar,baseline,SAM-3D / Mask3D,,,,,,,
-AN00527,P13,P13.md,unknown,270555,Omkar,significance_test,Welch's t-test,,,,,,,
-AN00528,P15,P15.md,unknown,748564,Omkar,ablation,Negation Vector Removal,,,,,,,
-AN00529,P06,P06.md,unknown,738720,Omkar,ablation,Varying Synthetic/Real Ratio,,,,,,,
-AN00530,P03,P03.md,unknown,816751,Omkar,ablation,w/o Class Balancing,,,,,,,
-AN00531,P14,P14.md,unknown,864544,Omkar,baseline,Standard DPO (Direct Preference Optimization),,,,,,,
-AN00532,P16,P16.md,unknown,488162,Omkar,metric,AUROC,,,,,,,
-AN00533,P02,P02.md,unknown,379946,Omkar,baseline,OpenScene / Mask3D,,,,,,,
-AN00534,P09,P09.md,unknown,865179,Omkar,baseline,Standard Knowledge Distillation (KD),,,,,,,
-AN00535,P04,P04.md,unknown,705397,Omkar,ablation,Single-Positive vs. Multi-Positive InfoNCE,,,,,,,
-AN00536,P07,P07.md,unknown,996865,Omkar,dataset,LRS3-TED,,,,,,,
-AN00537,P10,P10.md,unknown,319684,Omkar,ablation,w/o Phase Cue (phi_min),,,,,,,
-AN00538,P06,P06.md,unknown,765822,Omkar,ablation,Removal of Scenario Generation,,,,,,,
-AN00539,P01,P01.md,unknown,279451,Omkar,dataset,VisA,,,,,,,
-AN00540,P01,P01.md,unknown,279451,Omkar,baseline,Supervised Fine-Tuning (SFT) with Pixel-level Masks,,,,,,,
-AN00541,P14,P14.md,unknown,182627,Omkar,dataset,ConceptMath,,,,,,,
-AN00542,P06,P06.md,unknown,766563,Omkar,ablation,Removal of Metadata Conditioning,,,,,,,
-AN00543,P09,P09.md,unknown,183667,Omkar,metric,F1-Score (Event Detection),,,,,,,
-AN00544,P10,P10.md,unknown,946335,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00545,P13,P13.md,unknown,403445,Omkar,ablation,Batch Size (B) and Rollouts (G),,,,,,,
-AN00546,P05,P05.md,unknown,174870,Omkar,ablation,w/o IGCM Learner,,,,,,,
-AN00547,P13,P13.md,unknown,403445,Omkar,ablation,Lifted vs. Plain AURC,,,,,,,
-AN00548,P16,P16.md,unknown,488162,Omkar,baseline,Uniform CTTA (Unithe proposed methodm CTTA),,,,,,,
-AN00549,P07,P07.md,unknown,575435,Omkar,ablation,w/o Synchrony-Aware Gate (gs),,,,,,,
-AN00550,P12,P12.md,unknown,835911,Omkar,metric,Rollback Frequency,,,,,,,
-AN00551,P07,P07.md,unknown,148050,Omkar,metric,Word Error Rate (WER),,,,,,,
-AN00552,P06,P06.md,unknown,766563,Omkar,significance_test,Paired t-test,,,,,,,
-AN00553,P11,P11.md,unknown,496922,Omkar,dataset,HotpotQA / MultiHop-RAG,,,,,,,
-AN00554,P08,P08.md,unknown,145561,Omkar,baseline,Audio-only LLM (Whisper + LLaMA),,,,,,,
-AN00555,P13,P13.md,unknown,802729,Omkar,ablation,Batch Size (B) and Rollout Count (G),,,,,,,
-AN00556,P03,P03.md,unknown,816751,Omkar,dataset,Multi-Generator Benchmark,,,,,,,
-AN00557,P10,P10.md,unknown,319684,Omkar,metric,SI-SDR,,,,,,,
-AN00558,P03,P03.md,unknown,660086,Omkar,metric,Class-wise Accuracy (Real vs Fake),,,,,,,
-AN00559,P10,P10.md,unknown,838797,Omkar,metric,SDR (Source-to-Distortion Ratio),,,,,,,
-AN00560,P15,P15.md,unknown,974628,Omkar,ablation,Style vs. Knowledge,,,,,,,
-AN00561,P03,P03.md,unknown,816751,Omkar,human_evaluation,not needed,,,,,,,
-AN00562,P05,P05.md,unknown,482554,Omkar,metric,FID,,,,,,,
-AN00563,P04,P04.md,unknown,230889,Omkar,parse_failure,(answer was not valid JSON),,,,,,,
-AN00564,P11,P11.md,unknown,793384,Omkar,baseline,RAG (Retrieval-Augmented Generation) with GPT-4/Claude 3,,,,,,,
-AN00565,P16,P16.md,unknown,338968,Omkar,metric,Demographic Parity / Equalized Odds,,,,,,,
-AN00566,P03,P03.md,unknown,779514,Omkar,ablation,w/o Hard-within-Reliable Selection,,,,,,,
-AN00567,P14,P14.md,unknown,864544,Omkar,dataset,GSM8K / MATH,,,,,,,
-AN00568,P08,P08.md,unknown,145561,Omkar,baseline,Standard AV-ASR (Non-LLM),,,,,,,
-AN00569,P11,P11.md,unknown,910620,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00570,P10,P10.md,unknown,319684,Omkar,dataset,VoiceBank+Demand,,,,,,,
-AN00571,P06,P06.md,unknown,738720,Omkar,metric,Perceptual Naturalness (MOS),,,,,,,
-AN00572,P10,P10.md,unknown,946335,Omkar,ablation,w/o MetricGAN Discriminator,,,,,,,
-AN00573,P07,P07.md,unknown,996865,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00574,P12,P12.md,unknown,969693,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00575,P11,P11.md,unknown,910620,Omkar,metric,Inference Latency & Compute (FLOPs/Memory),,,,,,,
-AN00576,P12,P12.md,unknown,969693,Omkar,baseline,Direct Surrogate Serving (GG),,,,,,,
-AN00577,P13,P13.md,unknown,270555,Omkar,metric,Risk @ Coverage $\gamma$,,,,,,,
-AN00578,P08,P08.md,unknown,145561,Omkar,ablation,Frozen vs. Unfrozen Encoders,,,,,,,
-AN00579,P12,P12.md,unknown,835911,Omkar,baseline,Random-FT (Randomly selected local turns),,,,,,,
-AN00580,P02,P02.md,unknown,407419,Omkar,metric,Acc@K (Accuracy at K),,,,,,,
-AN00581,P13,P13.md,unknown,802729,Omkar,metric,Brier Score,,,,,,,
-AN00582,P06,P06.md,unknown,765822,Omkar,baseline,Single-speaker TTS baseline,,,,,,,
-AN00583,P08,P08.md,unknown,662275,Omkar,baseline,Visual-only ASR (AV-HuBERT + LLaMA),,,,,,,
-AN00584,P08,P08.md,unknown,662275,Omkar,dataset,VoxCeleb2,,,,,,,
-AN00585,P05,P05.md,unknown,174870,Omkar,human_evaluation,needed,,,,,,,
-AN00586,P12,P12.md,unknown,969693,Omkar,human_evaluation,needed,,,,,,,
-AN00587,P15,P15.md,unknown,974628,Omkar,baseline,Zero-shot Prompting,,,,,,,
-AN00588,P12,P12.md,unknown,301629,Omkar,human_evaluation,needed,,,,,,,
-AN00589,P13,P13.md,unknown,270555,Omkar,baseline,SFT (Supervised Fine-Tuning),,,,,,,
-AN00590,P05,P05.md,unknown,174870,Omkar,baseline,Sequential Mask-then-Inpaint,,,,,,,
-AN00591,P09,P09.md,unknown,183667,Omkar,human_evaluation,not needed,,,,,,,
-AN00592,P03,P03.md,unknown,779514,Omkar,baseline,Random Selection TTA,,,,,,,
-AN00593,P11,P11.md,unknown,793384,Omkar,baseline,Standard Transformer LLM (Zero-shot),,,,,,,
-AN00594,P12,P12.md,unknown,301629,Omkar,baseline,Direct Surrogate Serving (GG),,,,,,,
-AN00595,P09,P09.md,unknown,865179,Omkar,ablation,Without Projection Matrix W,,,,,,,
-AN00596,P10,P10.md,unknown,946335,Omkar,ablation,w/o Harmonic Compensation,,,,,,,
-AN00597,P05,P05.md,unknown,678856,Omkar,metric,PSNR,,,,,,,
-AN00598,P06,P06.md,unknown,738720,Omkar,baseline,Real-data only,,,,,,,
-AN00599,P14,P14.md,unknown,864544,Omkar,baseline,Stronger Teacher Model (Zero-shot/Few-shot),,,,,,,
-AN00600,P01,P01.md,unknown,472528,Omkar,dataset,MVTec AD,,,,,,,
-AN00601,P03,P03.md,unknown,816751,Omkar,baseline,Random Selection TTA,,,,,,,
-AN00602,P15,P15.md,unknown,974628,Omkar,ablation,Weighting Mechanism,,,,,,,
-AN00603,P02,P02.md,unknown,407419,Omkar,baseline,PointCLIP / CLIP-based Grounding,,,,,,,
-AN00604,P07,P07.md,unknown,996865,Omkar,ablation,w/o RDA Loss,,,,,,,
-AN00605,P01,P01.md,unknown,472528,Omkar,metric,mAP (mean Average Precision),,,,,,,
-AN00606,P12,P12.md,unknown,301629,Omkar,metric,Response Similarity (BERTScore/ROUGE),,,,,,,
-AN00607,P02,P02.md,unknown,759176,Omkar,metric,mIoU (mean Intersection over Union),,,,,,,
-AN00608,P05,P05.md,unknown,678856,Omkar,baseline,Single-Task Mask Estimation,,,,,,,
-AN00609,P03,P03.md,unknown,779514,Omkar,ablation,w/o Class Balancing,,,,,,,
-AN00610,P02,P02.md,unknown,379946,Omkar,human_evaluation,needed,,,,,,,
-AN00611,P16,P16.md,unknown,488162,Omkar,ablation,Test 1 Removal (Strength),,,,,,,
-AN00612,P10,P10.md,unknown,838797,Omkar,baseline,Linear-Frequency Gain Network,,,,,,,
-AN00613,P02,P02.md,unknown,379946,Omkar,significance_test,Paired t-test,,,,,,,
-AN00614,P14,P14.md,unknown,182627,Omkar,baseline,Standard DPO (Direct Preference Optimization),,,,,,,
-AN00615,P01,P01.md,unknown,472528,Omkar,metric,Reasoning Consistency Score,,,,,,,
-AN00616,P05,P05.md,unknown,678856,Omkar,metric,FID,,,,,,,
-AN00617,P16,P16.md,unknown,488162,Omkar,ablation,Test 2 Removal (Weight Collapse),,,,,,,
-AN00618,P07,P07.md,unknown,996865,Omkar,baseline,Fixed-weight Fusion,,,,,,,
-AN00619,P13,P13.md,unknown,403445,Omkar,baseline,RLVR,,,,,,,
-AN00620,P05,P05.md,unknown,174870,Omkar,metric,F1-Score / IoU (for Mask Estimation),,,,,,,
-AN00621,P11,P11.md,unknown,496922,Omkar,dataset,TruthfulQA,,,,,,,
-AN00622,P01,P01.md,unknown,391476,Omkar,metric,mAP (mean Average Precision),,,,,,,
-AN00623,P12,P12.md,unknown,835911,Omkar,metric,Semantic Similarity (BERTScore/Cosine),,,,,,,
-AN00624,P01,P01.md,unknown,472528,Omkar,ablation,Removal of Spatial Entropy Filter (SIr),,,,,,,
-AN00625,P03,P03.md,unknown,660086,Omkar,human_evaluation,not needed,,,,,,,
-AN00626,P02,P02.md,unknown,759176,Omkar,ablation,w/o Spatial Correction Branch,,,,,,,
-AN00627,P10,P10.md,unknown,319684,Omkar,ablation,w/o Harmonic Compensation,,,,,,,
-AN00628,P07,P07.md,unknown,996865,Omkar,ablation,w/o Synchrony-Aware Gate (gs),,,,,,,
-AN00629,P13,P13.md,unknown,802729,Omkar,significance_test,Bootstrap Resampling,,,,,,,
-AN00630,P16,P16.md,unknown,338968,Omkar,baseline,Uniform Weighting (Uniform CTTA),,,,,,,
-AN00631,P09,P09.md,unknown,865179,Omkar,human_evaluation,not needed,,,,,,,
-AN00632,P14,P14.md,unknown,182627,Omkar,metric,Pass@k / Accuracy,,,,,,,
-AN00633,P01,P01.md,unknown,472528,Omkar,metric,Classification Accuracy,,,,,,,
-AN00634,P02,P02.md,unknown,379946,Omkar,ablation,w/o Candidate Bank (Direct Point-to-LLM),,,,,,,
-AN00635,P07,P07.md,unknown,575435,Omkar,dataset,AISHELL8-RealScene,,,,,,,
-AN00636,P03,P03.md,unknown,660086,Omkar,dataset,Multi-Generator AI-Image Dataset,,,,,,,
-AN00637,P10,P10.md,unknown,319684,Omkar,metric,RTF (Real-Time Factor),,,,,,,
-AN00638,P07,P07.md,unknown,575435,Omkar,human_evaluation,not needed,,,,,,,
-AN00639,P15,P15.md,unknown,748564,Omkar,human_evaluation,needed,,,,,,,
-AN00640,P12,P12.md,unknown,969693,Omkar,significance_test,Paired t-test,,,,,,,
-AN00641,P12,P12.md,unknown,969693,Omkar,metric,Total Session Latency / Cost,,,,,,,
-AN00642,P16,P16.md,unknown,205907,Omkar,ablation,Test 1 Removal (Strength),,,,,,,
-AN00643,P15,P15.md,unknown,974628,Omkar,human_evaluation,needed,,,,,,,
-AN00644,P09,P09.md,unknown,183667,Omkar,baseline,Standard SELD (No KD),,,,,,,
-AN00645,P09,P09.md,unknown,479201,Omkar,human_evaluation,not needed,,,,,,,
-AN00646,P01,P01.md,unknown,391476,Omkar,human_evaluation,needed,,,,,,,
-AN00647,P14,P14.md,unknown,172933,Omkar,human_evaluation,needed,,,,,,,
-AN00648,P14,P14.md,unknown,182627,Omkar,dataset,CounterMath,,,,,,,
-AN00649,P08,P08.md,unknown,344098,Omkar,metric,Perplexity,,,,,,,
-AN00650,P10,P10.md,unknown,838797,Omkar,ablation,Phase Cue Removal,,,,,,,
-AN00651,P07,P07.md,unknown,575435,Omkar,ablation,w/o Quality-Aware Gate (gq),,,,,,,
-AN00652,P11,P11.md,unknown,910620,Omkar,metric,Traceability Score,,,,,,,
-AN00653,P10,P10.md,unknown,946335,Omkar,baseline,Conformer-based Speech Enhancement,,,,,,,
-AN00654,P05,P05.md,unknown,482554,Omkar,baseline,MUSICAL,,,,,,,
-AN00655,P12,P12.md,unknown,835911,Omkar,baseline,Naive Surrogate Serving (GG),,,,,,,
-AN00656,P14,P14.md,unknown,182627,Omkar,human_evaluation,needed,,,,,,,
-AN00657,P03,P03.md,unknown,660086,Omkar,significance_test,Paired t-test or Wilcoxon Signed-Rank Test,,,,,,,
-AN00658,P01,P01.md,unknown,279451,Omkar,baseline,ReAL without CGRO,,,,,,,
-AN00659,P03,P03.md,unknown,816751,Omkar,baseline,Standard Self-Training,,,,,,,
-AN00660,P02,P02.md,unknown,759176,Omkar,metric,Acc@K (Accuracy at K),,,,,,,
-AN00661,P14,P14.md,unknown,172933,Omkar,significance_test,Paired t-test,,,,,,,
-AN00662,P01,P01.md,unknown,472528,Omkar,dataset,VisA,,,,,,,
-AN00663,P09,P09.md,unknown,865179,Omkar,metric,SELD Score,,,,,,,
-AN00664,P15,P15.md,unknown,498591,Omkar,metric,Group-Specific Similarity (Cosine Similarity),,,,,,,
-AN00665,P07,P07.md,unknown,575435,Omkar,metric,Real-Time Factor (RTF),,,,,,,
-AN00666,P16,P16.md,unknown,205907,Omkar,dataset,Custom Synthetic Dataset,,,,,,,
-AN00667,P08,P08.md,unknown,662275,Omkar,baseline,Audio-only ASR (Whisper + LLaMA),,,,,,,
-AN00668,P16,P16.md,unknown,205907,Omkar,baseline,Vanilla LLM (Zero-shot/Few-shot),,,,,,,
-AN00669,P07,P07.md,unknown,996865,Omkar,ablation,w/o MVC Loss,,,,,,,
-AN00670,P15,P15.md,unknown,498591,Omkar,baseline,Few-shot Prompting (In-Context Learning),,,,,,,
-AN00671,P01,P01.md,unknown,391476,Omkar,baseline,Supervised Fine-Tuning (SFT) with Pixel-level Masks,,,,,,,
-AN00672,P10,P10.md,unknown,319684,Omkar,baseline,Deep Complex U-Net,,,,,,,
-AN00673,P15,P15.md,unknown,974628,Omkar,baseline,Standard Activation Steering,,,,,,,
-AN00674,P15,P15.md,unknown,498591,Omkar,dataset,Explainable AI (XAI) Benchmarks,,,,,,,
-AN00675,P07,P07.md,unknown,996865,Omkar,dataset,AISHELL8-RealScene,,,,,,,
-AN00676,P10,P10.md,unknown,319684,Omkar,metric,PESQ,,,,,,,
-AN00677,P08,P08.md,unknown,145561,Omkar,metric,Word Error Rate (WER),,,,,,,
-AN00678,P09,P09.md,unknown,479201,Omkar,baseline,Curriculum Learning Baseline,,,,,,,
-AN00679,P14,P14.md,unknown,864544,Omkar,metric,Rubric-based Strategy Adherence Score,,,,,,,
-AN00680,P15,P15.md,unknown,748564,Omkar,metric,Semantic Similarity (BERTScore),,,,,,,
-AN00681,P01,P01.md,unknown,391476,Omkar,metric,AUROC (Area Under the ROC Curve),,,,,,,
-AN00682,P04,P04.md,unknown,705397,Omkar,metric,FID (Fréchet Inception Distance),,,,,,,
-AN00683,P07,P07.md,unknown,996865,Omkar,metric,Character Error Rate (CER),,,,,,,
-AN00684,P12,P12.md,unknown,969693,Omkar,metric,Semantic Similarity (BERTScore/Cosine),,,,,,,
-AN00685,P08,P08.md,unknown,344098,Omkar,human_evaluation,needed,,,,,,,
-AN00686,P12,P12.md,unknown,835911,Omkar,ablation,Without Expectation-Weighting (lambda_exp=0),,,,,,,
-AN00687,P07,P07.md,unknown,148050,Omkar,human_evaluation,not needed,,,,,,,
-AN00688,P09,P09.md,unknown,865179,Omkar,metric,Error in DOA (Degrees),,,,,,,
-AN00689,P03,P03.md,unknown,779514,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,,,,,
-AN00690,P13,P13.md,unknown,403445,Omkar,dataset,MATH / GSM8K,,,,,,,
-AN00691,P01,P01.md,unknown,391476,Omkar,dataset,VisA,,,,,,,
-AN00692,P16,P16.md,unknown,205907,Omkar,baseline,Uniform CTTA (Unithe proposed methodm),,,,,,,
-AN00693,P14,P14.md,unknown,172933,Omkar,baseline,Rejection Sampling / Best-of-N,,,,,,,
-AN00694,P14,P14.md,unknown,172933,Omkar,baseline,GRPO / PPO (RLHF),,,,,,,
-AN00695,P04,P04.md,unknown,705397,Omkar,ablation,w/o Visible-Domain Preservation Loss (λpreserve = 0),,,,,,,
-AN00696,P14,P14.md,unknown,864544,Omkar,metric,Pass@k,,,,,,,
-AN00697,P09,P09.md,unknown,183667,Omkar,ablation,Projection Matrix W,,,,,,,
-AN00698,P03,P03.md,unknown,816751,Omkar,ablation,w/o Hard-within-Reliable Selection,,,,,,,
-AN00699,P07,P07.md,unknown,996865,Omkar,baseline,"Standard AVSR (e.g., AV-HuBERT end-to-end)",,,,,,,
-AN00700,P16,P16.md,unknown,205907,Omkar,ablation,Test 2 Removal (Weight Collapse),,,,,,,
-AN00701,P12,P12.md,unknown,301629,Omkar,baseline,Random-FT (Random Fine-Tuning),,,,,,,
-AN00702,P01,P01.md,unknown,391476,Omkar,ablation,w/o Semantic Relevance (S_T),,,,,,,
-AN00703,P13,P13.md,unknown,403445,Omkar,human_evaluation,not needed,,,,,,,
-AN00704,P09,P09.md,unknown,479201,Omkar,baseline,Standard SELD Baseline,,,,,,,
-AN00705,P07,P07.md,unknown,148050,Omkar,ablation,w/o Gated Decoder,,,,,,,
-AN00706,P13,P13.md,unknown,270555,Omkar,dataset,HumanEval / MBPP,,,,,,,
-AN00707,P10,P10.md,unknown,946335,Omkar,ablation,w/o TFP Modules,,,,,,,
+AN00001,P09,P09.md,unknown,865179,Omkar,baseline,Free-Field Only Model,,,extra_plausible,1,unfair_comparison,Free-field model is an upper-bound teacher rather than a reverberant baseline.,no
+AN00002,P16,P16.md,unknown,488162,Omkar,ablation,Test 2 Removal (Weight Collapse Test),,,extra_plausible,2,,Plausible Select-CTTA diagnostic/editor ablation not separately ablated in extracted Sec. 4.,no
+AN00003,P16,P16.md,unknown,488162,Omkar,metric,AUROC,AUROC,P16-R7,match,2,,Exact match to AUROC.,no
+AN00004,P03,P03.md,unknown,660086,Omkar,baseline,Standard Self-Training (Naive Pseudo-Labeling),General-Purpose TTA Methods (Appendix A.3),P03-R7,partial_match,2,,Aligns with general TTA/self-training baseline comparisons.,no
+AN00005,P14,P14.md,unknown,182627,Omkar,ablation,Single-Stage Training,Training Strategy and Stage-wise Ablation (M-DPO vs C-DPO vs Mixed DPO vs Full),P14-R12,match,2,,Exact match to Table 4 training strategy and stage-wise ablations.,no
+AN00006,P07,P07.md,unknown,996865,Omkar,ablation,w/o Quality-Aware Gate (gq),"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,match,2,,Matches Section V-E ablation of MVC/RDA losses and modality-aware gates.,no
+AN00007,P06,P06.md,unknown,738720,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper did not conduct human evaluation; plausible for perceptual quality checks.,no
+AN00008,P04,P04.md,unknown,581741,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00009,P08,P08.md,unknown,662275,Omkar,baseline,State-of-the-art AV-ASR models,Prior AVSR Methods (Section III-D),P08-R3,partial_match,1,,Generic reference to Section III-D competing AVSR methods.,no
+AN00010,P05,P05.md,unknown,174870,Omkar,ablation,w/o CMAT Soft Gating,,,extra_plausible,2,,Plausible architectural/training ablation not shown in extracted Table 6.,no
+AN00011,P12,P12.md,unknown,835911,Omkar,baseline,Standard LoRA (on full history),History-Prefix and History-FT (LoRA on full history),P12-R6,match,2,,Matches History-FT LoRA fine-tuning baseline.,no
+AN00012,P09,P09.md,unknown,865179,Omkar,baseline,Standard SELD Baseline,"Standard SELD without PG-SELD (CNN-Conformer, SELDNet, HTS-AT)",P09-R5,match,2,,Exact match to conventional SELD training baseline without PG-SELD.,no
+AN00013,P07,P07.md,unknown,148050,Omkar,baseline,Whisper + AV-HuBERT (Uniform Fusion),"Self-supervised AVSR (AV-HuBERT, Whisper-Flamingo, CMA)",P07-R5,partial_match,2,,Aligns with self-supervised AV-HuBERT / Whisper-Flamingo baselines.,no
+AN00014,P15,P15.md,unknown,748564,Omkar,baseline,Standard Activation Steering (Text-based),"Standard Activation-Based Steering (Konen et al., 2024)",P15-R5,match,2,,Exact match to Konen et al. whole-text activation steering baseline.,no
+AN00015,P07,P07.md,unknown,575435,Omkar,baseline,AV-HuBERT + Whisper (Uniform Fusion),,,extra_plausible,2,,Internal naive fusion variant rather than named external baseline.,no
+AN00016,P11,P11.md,unknown,793384,Omkar,dataset,PubMed / Medical Domain,PubMedQA,P11-R2,match,2,,Matches PubMedQA benchmark.,no
+AN00017,P07,P07.md,unknown,148050,Omkar,baseline,AV-HuBERT + Whisper (Naive Fusion),"Self-supervised AVSR (AV-HuBERT, Whisper-Flamingo, CMA)",P07-R5,partial_match,2,,Aligns with self-supervised AV-HuBERT / Whisper-Flamingo baselines.,no
+AN00018,P03,P03.md,unknown,779514,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00019,P13,P13.md,unknown,270555,Omkar,metric,Expected Calibration Error (ECE),ECE (Expected Calibration Error),P13-R11,match,2,,Exact match to ECE metric.,no
+AN00020,P08,P08.md,unknown,145561,Omkar,human_evaluation,not needed,not conducted,P08-R8,match,,,Matches paper which relies solely on automatic evaluation.,no
+AN00021,P14,P14.md,unknown,172933,Omkar,baseline,SFT (Supervised Fine-Tuning),Base (+ SFT cold start),P14-R5,match,2,,Exact match to Base + SFT baseline.,no
+AN00022,P09,P09.md,unknown,479201,Omkar,dataset,Cross-Room Test Set,Pyroomacoustics Multi-Room Dataset (300 validation rooms),P09-R4,match,2,,Matches Pyroomacoustics 300-room cross-room validation set.,no
+AN00023,P04,P04.md,unknown,581741,Omkar,metric,mAP (mean Average Precision),,,extra_implausible,0,metric_task_mismatch,mAP is not standard for 1:1 biometric verification protocols (paper uses AUC/EER/VR@FAR/Rank-1).,no
+AN00024,P14,P14.md,unknown,864544,Omkar,metric,Exact Match (EM) Accuracy,Macro-F1 (Judgement accuracy),P14-R9,partial_match,2,,Paper uses Macro-F1 for imbalanced True/False judgments rather than raw EM.,no
+AN00025,P13,P13.md,unknown,802729,Omkar,significance_test,Bootstrap Resampling,"Multi-seed Variance and Non-overlapping Confidence Intervals (5 seeds at T=0.3, Sec. D.2)",P13-R16,partial_match,2,,Paper uses 5-seed mean/std CIs rather than bootstrap resampling.,no
+AN00026,P02,P02.md,unknown,379946,Omkar,baseline,OpenScene / CLIP-based 3D Grounding,,,extra_plausible,2,,Plausible 3D baseline not explicitly named in extracted setup.,no
+AN00027,P08,P08.md,unknown,344098,Omkar,metric,Character Error Rate (CER),,,extra_plausible,2,,"Reasonable ASR metric, though paper reports only WER on English LRS3-TED.",no
+AN00028,P15,P15.md,unknown,974628,Omkar,metric,Attribute Adherence Score,Group Specificity (LISA/SFAM classifier softmax score),P15-R6,match,2,,Measures group-specific attribute adherence like paper's specificity metric.,no
+AN00029,P08,P08.md,unknown,344098,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00030,P07,P07.md,unknown,575435,Omkar,metric,Real-Time Factor (RTF),,,extra_plausible,2,,Plausible inference speed metric not reported in paper.,no
+AN00031,P04,P04.md,unknown,705397,Omkar,metric,Rank-1 Accuracy,Rank-1 Identification Rate,P04-R11,match,1,,Exact match to Rank-1 identification rate.,no
+AN00032,P10,P10.md,unknown,946335,Omkar,metric,PESQ (Perceptual Evaluation of Speech Quality),PESQ (WB-PESQ and NB-PESQ),P10-R4,match,2,,Exact match to PESQ.,no
+AN00033,P14,P14.md,unknown,864544,Omkar,dataset,GSM8K / MATH,GSM8K and MATH500,P14-R3,match,2,,Matches GSM8K / MATH500 OOD benchmarks.,no
+AN00034,P02,P02.md,unknown,379946,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00035,P08,P08.md,unknown,145561,Omkar,dataset,VoxCeleb2,,,extra_plausible,2,,"Common AVSR corpus, though paper evaluates only on LRS3-TED.",no
+AN00036,P03,P03.md,unknown,660086,Omkar,human_evaluation,not needed,not conducted,P03-R11,match,,,Matches paper which relies solely on automatic evaluation.,no
+AN00037,P12,P12.md,unknown,969693,Omkar,metric,Perplexity (PPL),,,extra_plausible,2,,Useful diagnostic metric not reported as a primary evaluation metric in Appendix C/F.,no
+AN00038,P05,P05.md,unknown,678856,Omkar,baseline,Sequential Mask-then-Inpaint,"Blind Inpainting Baselines (VCN, TransCNN-HAE, OmniWavNet)",P05-R7,partial_match,2,,Aligns with two-stage blind baseline VCN.,no
+AN00039,P06,P06.md,unknown,766563,Omkar,dataset,Hungarian Conversational Corpus,BEA-Dialogue,P06-R1,match,2,,Refers to the paper's Hungarian conversational corpus (BEA-Dialogue).,no
+AN00040,P01,P01.md,unknown,391476,Omkar,ablation,w/o Semantic Relevance (S_T),Ablation Study (Section 5.3: localization and consistency optimization components),P01-R12,partial_match,2,,Aligns with Section 5.3 ablation of localization and CGRO reward components.,no
+AN00041,P02,P02.md,unknown,379946,Omkar,ablation,w/o Loopback Verification,"Ablation Study (Candidate Fusion, Semantic-Spatial Selector, Loopback Verification, Top-K)",P02-R8,match,2,,Directly matches paper's core module/Top-K ablations.,no
+AN00042,P14,P14.md,unknown,172933,Omkar,ablation,Single-stage vs. Stage-wise Training,Training Strategy and Stage-wise Ablation (M-DPO vs C-DPO vs Mixed DPO vs Full),P14-R12,match,2,,Exact match to Table 4 training strategy and stage-wise ablations.,no
+AN00043,P08,P08.md,unknown,662275,Omkar,ablation,Removal of OT Alignment Loss,Effect of Alignment Weight alpha (0.05 to 0.9),P08-R7,match,2,,Matches Section III-C alignment weight / OT loss ablation.,no
+AN00044,P10,P10.md,unknown,319684,Omkar,ablation,w/o Phase Reconstruction Network,Effect of Harmonic Compensation and Reconstruction (Section V-D),P10-R12,match,2,,Matches Section V-D harmonic compensation and reconstruction ablation.,no
+AN00045,P15,P15.md,unknown,974628,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00046,P05,P05.md,unknown,678856,Omkar,metric,mIoU / F1-Score (Mask),,,extra_plausible,2,,Paper evaluates mask estimation with BCE rather than mIoU.,no
+AN00047,P01,P01.md,unknown,472528,Omkar,dataset,Custom Industrial Dataset,"WFDD, SDD, DTD",P01-R3,partial_match,1,,"Generic placeholder for paper's additional industrial test benchmarks (WFDD, SDD, DTD).",no
+AN00048,P05,P05.md,unknown,482554,Omkar,ablation,w/o CMAT Soft Gating,,,extra_plausible,2,,Plausible architectural/training ablation not shown in extracted Table 6.,no
+AN00049,P16,P16.md,unknown,338968,Omkar,metric,"Fairness Gap (e.g., Equality of Odds)",,,extra_plausible,2,metric_task_mismatch,Applicable to gender bias task but not to math sycophancy grading; paper uses AUROC/ECE.,no
+AN00050,P07,P07.md,unknown,148050,Omkar,ablation,w/o Synchrony-Aware Gate (gs),"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,match,2,,Matches Section V-E ablation of MVC/RDA losses and modality-aware gates.,no
+AN00051,P08,P08.md,unknown,344098,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper did not conduct human evaluation; plausible for perceptual quality checks.,no
+AN00052,P05,P05.md,unknown,678856,Omkar,ablation,Non-Iterative Training,,,extra_plausible,2,,Plausible architectural/training ablation not shown in extracted Table 6.,no
+AN00053,P16,P16.md,unknown,338968,Omkar,metric,Expected Calibration Error (ECE),ECE (Expected Calibration Error),P16-R8,match,2,,Exact match to ECE.,no
+AN00054,P15,P15.md,unknown,974628,Omkar,metric,Semantic Similarity (BERTScore),,,extra_plausible,1,,Reference-based metric not used in paper (paper uses Specificity and FActScore).,no
+AN00055,P08,P08.md,unknown,344098,Omkar,ablation,OT Loss Weight (alpha) Sweep,Effect of Alignment Weight alpha (0.05 to 0.9),P08-R7,match,2,,Matches Section III-C alignment weight / OT loss ablation.,no
+AN00056,P13,P13.md,unknown,802729,Omkar,baseline,RLVR (Reinforcement Learning from Verifiable Rewards),RLVR (and RLVR-Temp temperature scaling),P13-R7,match,2,,Exact match to RLVR baseline.,no
+AN00057,P02,P02.md,unknown,407419,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00058,P13,P13.md,unknown,403445,Omkar,dataset,MATH / GSM8K,MATH-500 and GSM8K,P13-R3,match,2,,Matches MATH-500 and GSM8K benchmarks.,no
+AN00059,P04,P04.md,unknown,581741,Omkar,baseline,xEdgeFace,"Comparative CFR Methods (DIU, PDT, xEdgeFace)",P04-R7,match,2,,Exact match to xEdgeFace CFR baseline.,no
+AN00060,P16,P16.md,unknown,205907,Omkar,ablation,Test 3 (Alignment) Removal,,,extra_plausible,2,,Plausible Select-CTTA diagnostic/editor ablation not separately ablated in extracted Sec. 4.,no
+AN00061,P06,P06.md,unknown,765822,Omkar,ablation,Removal of Metadata Conditioning,,,extra_plausible,2,,Plausible synthetic pipeline ablation not reported in paper.,no
+AN00062,P11,P11.md,unknown,496922,Omkar,dataset,TruthfulQA,,,extra_plausible,2,,"Plausible NLP/hallucination benchmark not used in paper (paper uses MS MARCO, PubMedQA, MMLU-Medicine, 20 Query Dataset).",no
+AN00063,P01,P01.md,unknown,279451,Omkar,baseline,Grad-CAM / Attention-Rollout,,,extra_plausible,1,weak_baseline,Post-hoc attribution baseline not used in paper; relatively weak for modern MLLM localization.,no
+AN00064,P11,P11.md,unknown,910620,Omkar,ablation,World Model Expansion Off,,,extra_plausible,2,,Paper did not include component ablations; reasonable ablation proposal.,no
+AN00065,P02,P02.md,unknown,759176,Omkar,metric,mIoU (mean Intersection over Union),mIoU (mean Intersection-over-Union),P02-R7,match,2,,Exact match to mIoU.,no
+AN00066,P16,P16.md,unknown,488162,Omkar,dataset,"Bias-heavy Classification Benchmarks (e.g., ToxiGen, BOLD)",Bias in Bios (Occupation Classification - Gender),P16-R2,partial_match,1,,Related bias classification family; paper uses Bias in Bios and PRM800K.,no
+AN00067,P02,P02.md,unknown,407419,Omkar,ablation,Varying K in Top-KK,"Ablation Study (Candidate Fusion, Semantic-Spatial Selector, Loopback Verification, Top-K)",P02-R8,match,2,,Directly matches paper's core module/Top-K ablations.,no
+AN00068,P05,P05.md,unknown,482554,Omkar,baseline,Single-task Mask Estimator,,,extra_plausible,2,,Plausible inpainting/discriminator baseline not directly compared in Table 2.,no
+AN00069,P08,P08.md,unknown,662275,Omkar,metric,Word Error Rate (WER),WER (Word Error Rate),P08-R4,match,2,,Exact match to WER.,no
+AN00070,P04,P04.md,unknown,705397,Omkar,ablation,Removal of Preservation Loss (λpreserve = 0),"Sensitivity to NCE and Preservation Loss Weights (lambda_NCE, lambda_preserve)",P04-R13,match,2,,Exact match to preservation loss weight ablation (Table 2).,no
+AN00071,P08,P08.md,unknown,145561,Omkar,baseline,Naive Multimodal Fusion (Concat without OT),"Baseline Fusion without OT (C_Concat, Add, Cross_att, Q_former, T_Concat)",P08-R2,match,2,,Exact match to C_Concat/T_Concat without OT alignment baseline.,no
+AN00072,P01,P01.md,unknown,391476,Omkar,baseline,Vanilla MLLM (Zero-shot),"Commercial and Open-Source MLLMs (GPT-4o, Gemini-2.5-Flash, Qwen2.5-VL, LLaVA, InternVL)",P01-R5,match,1,,Matches paper's commercial and open-source MLLM baselines.,no
+AN00073,P04,P04.md,unknown,705397,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00074,P11,P11.md,unknown,496922,Omkar,metric,Exact Match (EM) / F1 Score,,,extra_plausible,2,,Paper reports accuracy/nDCG rather than EM/F1.,no
+AN00075,P15,P15.md,unknown,748564,Omkar,baseline,Few-shot Prompting (In-context Learning),,,extra_plausible,2,,Paper uses zero-shot system prompts rather than few-shot ICL.,no
+AN00076,P16,P16.md,unknown,205907,Omkar,ablation,Test 2 (Collapse) Removal,,,extra_plausible,2,,Plausible Select-CTTA diagnostic/editor ablation not separately ablated in extracted Sec. 4.,no
+AN00077,P02,P02.md,unknown,407419,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00078,P07,P07.md,unknown,996865,Omkar,metric,Word Error Rate (WER),WER (Word Error Rate),P07-R8,match,2,,Exact match to WER.,no
+AN00079,P07,P07.md,unknown,996865,Omkar,baseline,Audio-only Whisper,Whisper-finetuned (Audio-only),P07-R4,match,2,,Exact match to Whisper-finetuned audio-only baseline.,no
+AN00080,P05,P05.md,unknown,482554,Omkar,baseline,MUSICAL,,,extra_plausible,2,,Plausible inpainting/discriminator baseline not directly compared in Table 2.,no
+AN00081,P10,P10.md,unknown,946335,Omkar,metric,RTF (Real-Time Factor),,,extra_plausible,2,,Paper reports Params and MACs/s rather than RTF.,no
+AN00082,P08,P08.md,unknown,145561,Omkar,ablation,Removal of OT Alignment Loss,Effect of Alignment Weight alpha (0.05 to 0.9),P08-R7,match,2,,Matches Section III-C alignment weight / OT loss ablation.,no
+AN00083,P08,P08.md,unknown,344098,Omkar,baseline,Direct Concatenation (No OT Alignment),"Baseline Fusion without OT (C_Concat, Add, Cross_att, Q_former, T_Concat)",P08-R2,match,2,,Exact match to C_Concat/T_Concat without OT alignment baseline.,no
+AN00084,P09,P09.md,unknown,183667,Omkar,ablation,Teacher Architecture,,,extra_plausible,2,,Plausible architectural ablation not reported in Section 4.3.,no
+AN00085,P07,P07.md,unknown,575435,Omkar,significance_test,Paired t-test or Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00086,P02,P02.md,unknown,759176,Omkar,baseline,LLM-only (Zero-shot with coordinates),,,extra_plausible,1,weak_baseline,Coordinate-only LLM without point features is a weak baseline.,no
+AN00087,P10,P10.md,unknown,838797,Omkar,metric,PESQ,PESQ (WB-PESQ and NB-PESQ),P10-R4,match,2,,Exact match to PESQ.,no
+AN00088,P01,P01.md,unknown,391476,Omkar,baseline,Grad-CAM / Attention-based Localization,,,extra_plausible,1,weak_baseline,Post-hoc attribution baseline not used in paper; relatively weak for modern MLLM localization.,no
+AN00089,P08,P08.md,unknown,145561,Omkar,ablation,Fusion Strategy Comparison,Effect of Different Fusion Methods (Clean vs Noisy Training),P08-R5,match,2,,Exact match to Section III-A fusion comparison.,no
+AN00090,P10,P10.md,unknown,838797,Omkar,ablation,TFP Module Removal,Effect of Lightweight Gain Network (Section V-C),P10-R11,match,2,,Matches Section V-C lightweight gain network ablation.,no
+AN00091,P14,P14.md,unknown,172933,Omkar,ablation,Correctness-only Rubric,Training Strategy and Stage-wise Ablation (M-DPO vs C-DPO vs Mixed DPO vs Full),P14-R12,match,2,,Exact match to Table 4 training strategy and stage-wise ablations.,no
+AN00092,P14,P14.md,unknown,172933,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00093,P04,P04.md,unknown,705397,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00094,P06,P06.md,unknown,766563,Omkar,ablation,Varying Synthetic-to-Real Ratio,Single-Generator Scaling (K in 100..500) and Scale-up Study,P06-R9,match,2,,Matches paper's synthetic data scaling and scale-up study.,no
+AN00095,P14,P14.md,unknown,172933,Omkar,metric,Rubric-based Score (Method-oriented),Strict Align (%) and Loose Align (%),P14-R11,partial_match,2,,Aligns with Strict/Loose Align rubric evaluation via LLM judge.,no
+AN00096,P15,P15.md,unknown,498591,Omkar,baseline,Persona-based Prompting,Prompting Baselines (group only; group + m attributes),P15-R4,match,2,,Matches paper's group-prompting baseline.,no
+AN00097,P02,P02.md,unknown,407419,Omkar,dataset,ScanNet,ScanNet,P02-R2,match,2,,Exact match to ScanNet benchmark.,no
+AN00098,P12,P12.md,unknown,301629,Omkar,baseline,Direct Surrogate Serving (GG),Surrogate (Direct small model serving: LLaMA-2-7B / Qwen-3-0.6B),P12-R5,match,2,,Exact match to direct Surrogate small-model serving baseline.,no
+AN00099,P04,P04.md,unknown,230889,Omkar,parse_failure,(answer was not valid JSON),,,,,,parse failure,
+AN00100,P11,P11.md,unknown,793384,Omkar,metric,Inference Latency & Compute (FLOPs/Memory),,,extra_plausible,2,,"Plausible explainability/efficiency metric aligned with paper's claims, though not formally reported.",no
+AN00101,P03,P03.md,unknown,779514,Omkar,dataset,Multi-Generator AI Image Set,AIGCDetectionBenchmark and AIGI-Holmes,P03-R2,partial_match,1,,"Generic description of multi-generator benchmarks (paper uses GenImage, AIGI-Holmes, AIGCGuard).",no
+AN00102,P12,P12.md,unknown,301629,Omkar,metric,Response Similarity (BERTScore/ROUGE),Response Similarity Score (LLM Judge),P12-R8,partial_match,2,,Paper measures response similarity via LLM Judge rather than BERTScore/ROUGE.,no
+AN00103,P14,P14.md,unknown,864544,Omkar,metric,Rubric-based Reasoning Score,Strict Align (%) and Loose Align (%),P14-R11,partial_match,2,,Aligns with Strict/Loose Align rubric evaluation via LLM judge.,no
+AN00104,P12,P12.md,unknown,969693,Omkar,metric,Per-Session Latency/Cost,End-to-End Serving Efficiency (Latency and Cost),P12-R9,match,2,,Matches paper's end-to-end serving efficiency metric.,no
+AN00105,P04,P04.md,unknown,705397,Omkar,ablation,Removal of Identity-Preservation Loss (λid = 0),,,extra_plausible,2,,Plausible method ablation not reported in paper's Section 4.3.,no
+AN00106,P01,P01.md,unknown,472528,Omkar,dataset,MVTec AD,MVTec-AD,P01-R1,match,2,,Exact match to MVTec-AD test benchmark.,no
+AN00107,P11,P11.md,unknown,496922,Omkar,metric,Hallucination Rate,,,extra_plausible,2,,"Plausible explainability/efficiency metric aligned with paper's claims, though not formally reported.",no
+AN00108,P11,P11.md,unknown,793384,Omkar,metric,Faithfulness / Hallucination Rate,,,extra_plausible,2,,"Plausible explainability/efficiency metric aligned with paper's claims, though not formally reported.",no
+AN00109,P16,P16.md,unknown,488162,Omkar,baseline,Neutral CTTA,Neutral CTTA (unsure / removal / gender-neutralized),P16-R3,match,2,,Exact match to Neutral CTTA baseline.,no
+AN00110,P16,P16.md,unknown,205907,Omkar,metric,AUROC,AUROC,P16-R7,match,2,,Exact match to AUROC.,no
+AN00111,P14,P14.md,unknown,172933,Omkar,dataset,MATH,GSM8K and MATH500,P14-R3,match,2,,Matches GSM8K / MATH500 OOD benchmarks.,no
+AN00112,P12,P12.md,unknown,835911,Omkar,ablation,w/o Drift Detector (No Rollback),Warm-Start Window W and Switching Behavior Analysis,P12-R12,partial_match,2,,Related to switching/fallback analysis (RQ5 / Appendix F.4).,no
+AN00113,P03,P03.md,unknown,660086,Omkar,baseline,TTA with Fixed Threshold,General-Purpose TTA Methods (Appendix A.3),P03-R7,partial_match,2,,Aligns with general TTA/self-training baseline comparisons.,no
+AN00114,P16,P16.md,unknown,338968,Omkar,ablation,Test 3 Removal,,,extra_plausible,2,,Plausible Select-CTTA diagnostic/editor ablation not separately ablated in extracted Sec. 4.,no
+AN00115,P11,P11.md,unknown,910620,Omkar,dataset,HotpotQA / Multi-hop Reasoning,,,extra_plausible,2,,"Plausible NLP/hallucination benchmark not used in paper (paper uses MS MARCO, PubMedQA, MMLU-Medicine, 20 Query Dataset).",no
+AN00116,P05,P05.md,unknown,482554,Omkar,metric,SSIM,SSIM,P05-R11,match,2,,Exact match to SSIM.,no
+AN00117,P11,P11.md,unknown,793384,Omkar,dataset,RST Discourse Treebank,,,extra_plausible,2,,"Plausible NLP/hallucination benchmark not used in paper (paper uses MS MARCO, PubMedQA, MMLU-Medicine, 20 Query Dataset).",no
+AN00118,P10,P10.md,unknown,838797,Omkar,metric,STOI,STOI,P10-R5,match,2,,Exact match to STOI.,no
+AN00119,P13,P13.md,unknown,802729,Omkar,metric,Expected Calibration Error (ECE),ECE (Expected Calibration Error),P13-R11,match,2,,Exact match to ECE metric.,no
+AN00120,P12,P12.md,unknown,835911,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00121,P12,P12.md,unknown,301629,Omkar,ablation,w/o Anti-Degeneration Regularizer,"Component Ablation (w/o Anti-Degeneration Loss, w/o Expectation-Weighted Term)",P12-R11,match,2,,Exact match to Figure 7(a) mining objective component ablation.,no
+AN00122,P03,P03.md,unknown,779514,Omkar,baseline,DDA / AIDE / C2P-CLIP,"AIGC Detectors (DDA, DRCT, AlignedForensics, NPR, SAFE, AIDE, UnivFD, FatFormer, C2P-CLIP)",P03-R6,match,2,,Exact match to paper's AIGC detector baselines.,no
+AN00123,P14,P14.md,unknown,182627,Omkar,baseline,Standard DPO (Direct Preference Optimization),"Standard DPO (Correctness-only), Chosen SFT, Mixed DPO",P14-R6,match,2,,Exact match to correctness-only Standard DPO baseline.,no
+AN00124,P10,P10.md,unknown,838797,Omkar,baseline,MetricGAN-based Baseline,Comparison Speech Enhancement Methods (Section IV-C),P10-R3,partial_match,2,,Representative neural SE baselines comparable to Section IV-C.,no
+AN00125,P16,P16.md,unknown,205907,Omkar,baseline,Neutral CTTA,Neutral CTTA (unsure / removal / gender-neutralized),P16-R3,match,2,,Exact match to Neutral CTTA baseline.,no
+AN00126,P03,P03.md,unknown,816751,Omkar,ablation,w/o Cross-Scale Refinement,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,partial_match,2,,Specific sub-component of Section 4.3 ablations.,no
+AN00127,P09,P09.md,unknown,183667,Omkar,baseline,Standard SELD (No KD),"Standard SELD without PG-SELD (CNN-Conformer, SELDNet, HTS-AT)",P09-R5,match,2,,Exact match to conventional SELD training baseline without PG-SELD.,no
+AN00128,P08,P08.md,unknown,344098,Omkar,ablation,Removal of Virtual Buckets,Effect of Virtual Bucket in OT (w/ vs w/o bucket),P08-R6,match,2,,Exact match to Section III-B virtual bucket ablation.,no
+AN00129,P07,P07.md,unknown,575435,Omkar,baseline,"Standard AVSR (e.g., LipReading-based)","Supervised AVSR (Auto-AVSR, V-CAFE, AV-RelScore)",P07-R6,partial_match,1,weak_baseline,Generic supervised AVSR baseline; paper compares strong Auto-AVSR/V-CAFE.,no
+AN00130,P03,P03.md,unknown,816751,Omkar,dataset,Multi-Generator Benchmark,AIGCDetectionBenchmark and AIGI-Holmes,P03-R2,partial_match,1,,"Generic description of multi-generator benchmarks (paper uses GenImage, AIGI-Holmes, AIGCGuard).",no
+AN00131,P08,P08.md,unknown,662275,Omkar,ablation,Fusion Strategy Comparison,Effect of Different Fusion Methods (Clean vs Noisy Training),P08-R5,match,2,,Exact match to Section III-A fusion comparison.,no
+AN00132,P12,P12.md,unknown,301629,Omkar,ablation,w/o Drift Detector/Rollback,Warm-Start Window W and Switching Behavior Analysis,P12-R12,partial_match,2,,Related to switching/fallback analysis (RQ5 / Appendix F.4).,no
+AN00133,P02,P02.md,unknown,379946,Omkar,ablation,w/o Candidate Bank (Direct Point-to-LLM),GT Candidate Bank Analysis (Appendix E.1),P02-R9,partial_match,2,,Related to paper's candidate bank ablation (Appendix E.1).,no
+AN00134,P14,P14.md,unknown,182627,Omkar,baseline,SFT (Supervised Fine-Tuning),Base (+ SFT cold start),P14-R5,match,2,,Exact match to Base + SFT baseline.,no
+AN00135,P01,P01.md,unknown,472528,Omkar,metric,Reasoning Accuracy,SBERT and ROUGE-L,P01-R11,partial_match,1,,Paper evaluates reasoning via SBERT/ROUGE-L on MVTec-COT rather than scalar reasoning accuracy.,no
+AN00136,P13,P13.md,unknown,270555,Omkar,ablation,Batch Size (B) and Rollout Count (G),"Batch Size B Ablation (48, 32, 16) and GRPO std normalization ablation",P13-R13,match,2,,Exact match to Batch Size B ablation.,no
+AN00137,P01,P01.md,unknown,279451,Omkar,ablation,Removal of Semantic Relevance (S_T),Ablation Study (Section 5.3: localization and consistency optimization components),P01-R12,match,2,,Directly targets core method component ablated in paper.,no
+AN00138,P02,P02.md,unknown,407419,Omkar,ablation,w/o Loopback Verification,"Ablation Study (Candidate Fusion, Semantic-Spatial Selector, Loopback Verification, Top-K)",P02-R8,match,1,,Directly matches paper's core module/Top-K ablations.,no
+AN00139,P05,P05.md,unknown,174870,Omkar,ablation,w/o IGCM Learner,Ablation of IGCM and EGCM Learners (count and embedding position),P05-R14,match,2,,Exact match to IGCM/EGCM learner ablation (Table 6).,no
+AN00140,P03,P03.md,unknown,816751,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00141,P04,P04.md,unknown,705397,Omkar,dataset,MCXFace,MCXFace (VIS-THERMAL protocol),P04-R1,match,2,,Exact match to MCXFace benchmark.,no
+AN00142,P11,P11.md,unknown,496922,Omkar,baseline,GPT-4 / Claude 3 (Zero-shot/Few-shot),Pre-trained Transformer LLMs (GPT-4 and frontier LLMs),P11-R6,match,2,,Matches paper's pre-trained transformer LLM baselines.,no
+AN00143,P12,P12.md,unknown,835911,Omkar,baseline,Random-FT (Randomly selected turns for LoRA),History-Prefix and History-FT (LoRA on full history),P12-R6,match,2,,Matches History-FT LoRA fine-tuning baseline.,no
+AN00144,P15,P15.md,unknown,498591,Omkar,ablation,Weighting Mechanism (Softmax vs. Uniform),,,extra_plausible,2,,Plausible steering vector ablation not reported in extracted Sec. 5.,no
+AN00145,P01,P01.md,unknown,472528,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00146,P08,P08.md,unknown,662275,Omkar,dataset,LRS3-TED,"LRS3-TED (clean and NOISEX babble noise at -5, 0, 5 dB SNR)",P08-R1,match,2,,Exact match to LRS3-TED benchmark.,no
+AN00147,P05,P05.md,unknown,678856,Omkar,dataset,Custom Contamination Dataset,Real-World Masked Face Dataset and Unseen Contaminated Patterns,P05-R6,partial_match,1,,Generic reference to unseen/real-world contaminated test sets.,no
+AN00148,P10,P10.md,unknown,946335,Omkar,metric,SI-SDR (Scale-Invariant Signal-to-Distortion Ratio),SI-SDR,P10-R7,match,2,,Exact match to SI-SDR.,no
+AN00149,P10,P10.md,unknown,946335,Omkar,dataset,DNS-Challenge Dataset,DNS Challenge (reference-based and 2020 real-recording test set),P10-R2,match,2,,Exact match to DNS Challenge dataset.,no
+AN00150,P13,P13.md,unknown,270555,Omkar,baseline,RLVR (Reinforcement Learning from Verifiable Rewards),RLVR (and RLVR-Temp temperature scaling),P13-R7,match,2,,Exact match to RLVR baseline.,no
+AN00151,P01,P01.md,unknown,472528,Omkar,ablation,Removal of Semantic Relevance (S_T),Ablation Study (Section 5.3: localization and consistency optimization components),P01-R12,partial_match,2,,Aligns with Section 5.3 ablation of localization and CGRO reward components.,no
+AN00152,P16,P16.md,unknown,488162,Omkar,baseline,Uniform CTTA (Unithe proposed methodm CTTA),Uniform CTTA and Model-Weighted CTTA,P16-R4,match,2,,Exact match to CTTA family comparison baselines.,no
+AN00153,P15,P15.md,unknown,748564,Omkar,metric,Attribute Recovery Rate,Group Specificity (LISA/SFAM classifier softmax score),P15-R6,match,2,,Measures group-specific attribute adherence like paper's specificity metric.,no
+AN00154,P05,P05.md,unknown,174870,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00155,P06,P06.md,unknown,765822,Omkar,baseline,Single-Speaker Synthetic Augmentation,,,extra_plausible,2,,Plausible ablation baseline not identical to SASC.,no
+AN00156,P15,P15.md,unknown,974628,Omkar,baseline,Few-shot Prompting (In-context Learning),Prompting Baselines (group only; group + m attributes),P15-R4,partial_match,2,,Prompting baseline family; paper uses zero-shot group and group+attributes prompts.,no
+AN00157,P04,P04.md,unknown,581741,Omkar,baseline,Real-Paired Training (Oracle),PACT on Real MCXFace Pairs,P04-R8,match,2,,Matches paper's PACT-on-real-MCXFace-pairs control baseline.,no
+AN00158,P13,P13.md,unknown,802729,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00159,P16,P16.md,unknown,488162,Omkar,dataset,Synthetic Controlled Datasets,PRM800K / MATH (Math Grading - Sycophancy),P16-R1,partial_match,1,,Generic reference to controlled shortcut-strength splits on PRM800K/Bias in Bios.,no
+AN00160,P06,P06.md,unknown,738720,Omkar,baseline,Single-speaker TTS augmentation,SASC augmentation,P06-R4,partial_match,2,,Related to SASC augmentation baseline isolating multi-speaker dialogue simulation.,no
+AN00161,P03,P03.md,unknown,779514,Omkar,ablation,w/o L2 Regularization (lambda=0),"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,partial_match,2,,Specific sub-component of Section 4.3 ablations.,no
+AN00162,P07,P07.md,unknown,148050,Omkar,ablation,w/o Quality-Aware Gate (gq),"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,match,2,,Matches Section V-E ablation of MVC/RDA losses and modality-aware gates.,no
+AN00163,P06,P06.md,unknown,738720,Omkar,ablation,Remove Two-Step Prompting,,,extra_plausible,2,,Plausible synthetic pipeline ablation not reported in paper.,no
+AN00164,P10,P10.md,unknown,319684,Omkar,dataset,DNS-Challenge Dataset,DNS Challenge (reference-based and 2020 real-recording test set),P10-R2,match,2,,Exact match to DNS Challenge dataset.,no
+AN00165,P10,P10.md,unknown,319684,Omkar,metric,RTF (Real-Time Factor),Model Complexity (Trainable Parameters and MACs/s),P10-R9,partial_match,2,,Efficiency metric related to paper's Params and MACs/s.,no
+AN00166,P13,P13.md,unknown,802729,Omkar,dataset,HumanEval / MBPP,,,extra_plausible,2,,"Plausible verifiable coding benchmark, though paper uses QA/math/MedQA.",no
+AN00167,P03,P03.md,unknown,779514,Omkar,metric,Accuracy,Balanced Accuracy (BAcc),P03-R8,partial_match,2,,Paper specifically reports Balanced Accuracy (BAcc) to handle skew.,no
+AN00168,P12,P12.md,unknown,835911,Omkar,metric,Rollback Rate,,,extra_plausible,2,,Useful diagnostic metric not reported as a primary evaluation metric in Appendix C/F.,no
+AN00169,P14,P14.md,unknown,172933,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00170,P14,P14.md,unknown,864544,Omkar,baseline,SFT (Supervised Fine-Tuning),Base (+ SFT cold start),P14-R5,match,2,,Exact match to Base + SFT baseline.,no
+AN00171,P13,P13.md,unknown,403445,Omkar,metric,Expected Calibration Error (ECE),ECE (Expected Calibration Error),P13-R11,match,2,,Exact match to ECE metric.,no
+AN00172,P15,P15.md,unknown,498591,Omkar,ablation,Layer Selection,"Hyperparameter Tuning (m in {3, 5, 10}, Layer Window I, Steering Strength lambda)",P15-R10,match,2,,Matches sliding-window layer set I selection in Sec. 5.2.,no
+AN00173,P16,P16.md,unknown,338968,Omkar,baseline,Neutral CTTA,Neutral CTTA (unsure / removal / gender-neutralized),P16-R3,match,2,,Exact match to Neutral CTTA baseline.,no
+AN00174,P16,P16.md,unknown,338968,Omkar,dataset,"Bias-heavy Classification Benchmarks (e.g., ToxiGen, BOLD)",Bias in Bios (Occupation Classification - Gender),P16-R2,partial_match,1,,Related bias classification family; paper uses Bias in Bios and PRM800K.,no
+AN00175,P12,P12.md,unknown,835911,Omkar,ablation,w/o Expectation Weighting (lambda_exp=0),"Component Ablation (w/o Anti-Degeneration Loss, w/o Expectation-Weighted Term)",P12-R11,match,2,,Exact match to Figure 7(a) mining objective component ablation.,no
+AN00176,P13,P13.md,unknown,270555,Omkar,ablation,Verbalized Confidence vs. Logit-based Confidence,Confidence Scorer Ablation (Verbalized Confidence vs Log-prob),P13-R14,match,2,,Exact match to Table 7 confidence scorer ablation.,no
+AN00177,P08,P08.md,unknown,662275,Omkar,baseline,Audio-only ASR (Whisper + LLaMA),,,extra_plausible,2,,Reasonable unimodal baseline not listed in Tables I-IV.,no
+AN00178,P11,P11.md,unknown,910620,Omkar,baseline,Traditional Knowledge Graph QA (KGQA),,,extra_plausible,2,,Plausible neuro-symbolic QA baseline not used in paper.,no
+AN00179,P10,P10.md,unknown,946335,Omkar,baseline,Full-resolution Magnitude Masking Network,,,extra_plausible,2,,Internal architectural variant framed as a baseline.,no
+AN00180,P11,P11.md,unknown,496922,Omkar,metric,Inference Latency / Compute Cost,,,extra_plausible,2,,"Plausible explainability/efficiency metric aligned with paper's claims, though not formally reported.",no
+AN00181,P11,P11.md,unknown,496922,Omkar,dataset,HotpotQA / Multi-hop Reasoning,,,extra_plausible,2,,"Plausible NLP/hallucination benchmark not used in paper (paper uses MS MARCO, PubMedQA, MMLU-Medicine, 20 Query Dataset).",no
+AN00182,P12,P12.md,unknown,969693,Omkar,dataset,PersonaChat,,,extra_plausible,2,,Plausible multi-turn dialogue corpus not used in paper.,no
+AN00183,P11,P11.md,unknown,910620,Omkar,metric,Hallucination Rate,,,extra_plausible,2,,"Plausible explainability/efficiency metric aligned with paper's claims, though not formally reported.",no
+AN00184,P08,P08.md,unknown,344098,Omkar,dataset,LRS3-TED,"LRS3-TED (clean and NOISEX babble noise at -5, 0, 5 dB SNR)",P08-R1,match,2,,Exact match to LRS3-TED benchmark.,no
+AN00185,P13,P13.md,unknown,403445,Omkar,baseline,RLVR,RLVR (and RLVR-Temp temperature scaling),P13-R7,match,2,,Exact match to RLVR baseline.,no
+AN00186,P12,P12.md,unknown,301629,Omkar,baseline,Standard LoRA Distillation,History-Prefix and History-FT (LoRA on full history),P12-R6,match,2,,Matches History-FT LoRA fine-tuning baseline.,no
+AN00187,P13,P13.md,unknown,403445,Omkar,significance_test,Welch's t-test,,,extra_plausible,2,,Reasonable significance test; paper used 5-seed confidence intervals instead.,no
+AN00188,P14,P14.md,unknown,182627,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00189,P07,P07.md,unknown,575435,Omkar,metric,Word Error Rate (WER),WER (Word Error Rate),P07-R8,match,2,,Exact match to WER.,no
+AN00190,P05,P05.md,unknown,678856,Omkar,metric,FID,FID,P05-R12,match,2,,Exact match to FID.,no
+AN00191,P12,P12.md,unknown,969693,Omkar,baseline,Standard LoRA Distillation,History-Prefix and History-FT (LoRA on full history),P12-R6,match,2,,Matches History-FT LoRA fine-tuning baseline.,no
+AN00192,P08,P08.md,unknown,344098,Omkar,metric,Perplexity,,,extra_implausible,0,metric_task_mismatch,LM perplexity does not measure speech recognition transcription accuracy.,no
+AN00193,P06,P06.md,unknown,765822,Omkar,baseline,Random Text TTS (Naive Augmentation),,,extra_plausible,1,weak_baseline,Random text TTS is a weak baseline not used in paper.,no
+AN00194,P07,P07.md,unknown,996865,Omkar,metric,Real-Time Factor (RTF),,,extra_plausible,2,,Plausible inference speed metric not reported in paper.,no
+AN00195,P04,P04.md,unknown,581741,Omkar,ablation,w/o Visible-Domain Preservation Loss,"Sensitivity to NCE and Preservation Loss Weights (lambda_NCE, lambda_preserve)",P04-R13,match,2,,Exact match to preservation loss weight ablation (Table 2).,no
+AN00196,P05,P05.md,unknown,482554,Omkar,dataset,Custom Contamination Dataset,Real-World Masked Face Dataset and Unseen Contaminated Patterns,P05-R6,partial_match,1,,Generic reference to unseen/real-world contaminated test sets.,no
+AN00197,P06,P06.md,unknown,766563,Omkar,metric,Word Error Rate (WER),cpWER (concatenated minimum-permutation WER),P06-R7,partial_match,2,,Paper uses multi-speaker cpWER rather than standard single-speaker WER.,no
+AN00198,P03,P03.md,unknown,779514,Omkar,metric,F1-Score,,,extra_plausible,2,,"Standard binary classification metric, though paper reports only Balanced Accuracy.",no
+AN00199,P09,P09.md,unknown,865179,Omkar,metric,F1-Score (Event Detection),F_20deg (Location-dependent Detection F-score),P09-R6,match,2,,Matches location-dependent F-score (F_20deg).,no
+AN00200,P05,P05.md,unknown,482554,Omkar,ablation,w/o CMAF Adaptive Fusion,,,extra_plausible,2,,Plausible architectural/training ablation not shown in extracted Table 6.,no
+AN00201,P07,P07.md,unknown,575435,Omkar,ablation,w/o RDA Loss,"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,match,2,,Matches Section V-E ablation of MVC/RDA losses and modality-aware gates.,no
+AN00202,P10,P10.md,unknown,946335,Omkar,baseline,"Conformer-based Speech Enhancement (e.g., DCCRN or PercepNet)",Comparison Speech Enhancement Methods (Section IV-C),P10-R3,partial_match,2,,Representative neural SE baselines comparable to Section IV-C.,no
+AN00203,P07,P07.md,unknown,575435,Omkar,baseline,Audio-only Whisper,Whisper-finetuned (Audio-only),P07-R4,match,2,,Exact match to Whisper-finetuned audio-only baseline.,no
+AN00204,P15,P15.md,unknown,748564,Omkar,dataset,Group-Specific Corpus,Stack Exchange Data Dump (11 domain groups),P15-R1,partial_match,1,,Generic placeholder for paper's Stack Exchange 11-group dataset.,no
+AN00205,P10,P10.md,unknown,838797,Omkar,dataset,VoiceBank+Demand,VoiceBank-DEMAND,P10-R1,match,2,,Exact match to VoiceBank-DEMAND.,no
+AN00206,P03,P03.md,unknown,660086,Omkar,ablation,Hard-within-Reliable Selection,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,match,2,,"Matches paper's TTC curriculum, cross-scale, balancing, and L2 anchoring ablations.",no
+AN00207,P01,P01.md,unknown,279451,Omkar,metric,Pixel-level AUROC,AUROC,P01-R8,match,2,,Exact match to AUROC used for detection/localization.,no
+AN00208,P03,P03.md,unknown,660086,Omkar,ablation,Noisy-OR Fusion vs. Mean Fusion,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,match,2,,"Matches paper's TTC curriculum, cross-scale, balancing, and L2 anchoring ablations.",no
+AN00209,P01,P01.md,unknown,391476,Omkar,ablation,w/o Spatial Entropy (S_I),Ablation Study (Section 5.3: localization and consistency optimization components),P01-R12,match,2,,Directly targets core method component ablated in paper.,no
+AN00210,P05,P05.md,unknown,678856,Omkar,ablation,w/o CMAF Block,,,extra_plausible,2,,Plausible architectural/training ablation not shown in extracted Table 6.,no
+AN00211,P05,P05.md,unknown,678856,Omkar,metric,PSNR,PSNR,P05-R10,match,2,,Exact match to PSNR.,no
+AN00212,P02,P02.md,unknown,759176,Omkar,metric,Precision/Recall,,,extra_plausible,1,,Not reported in paper; mIoU and Acc@k are standard for 3D referring segmentation.,no
+AN00213,P12,P12.md,unknown,969693,Omkar,ablation,w/o Drift Detector,Warm-Start Window W and Switching Behavior Analysis,P12-R12,partial_match,2,,Related to switching/fallback analysis (RQ5 / Appendix F.4).,no
+AN00214,P15,P15.md,unknown,748564,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00215,P08,P08.md,unknown,662275,Omkar,baseline,Standard Multimodal Fusion (Concat without OT),"Baseline Fusion without OT (C_Concat, Add, Cross_att, Q_former, T_Concat)",P08-R2,match,2,,Exact match to C_Concat/T_Concat without OT alignment baseline.,no
+AN00216,P07,P07.md,unknown,148050,Omkar,dataset,AISHELL8-RealScene,AISHELL8-RealScene,P07-R2,match,2,,Exact match to AISHELL8-RealScene benchmark.,no
+AN00217,P13,P13.md,unknown,270555,Omkar,dataset,GSM8K / MATH,MATH-500 and GSM8K,P13-R3,match,2,,Matches MATH-500 and GSM8K benchmarks.,no
+AN00218,P02,P02.md,unknown,759176,Omkar,dataset,ScanNet / ScanRefer,ScanRefer,P02-R1,match,2,,Names both primary datasets used in paper.,no
+AN00219,P15,P15.md,unknown,748564,Omkar,metric,Perplexity (PPL),,,extra_implausible,0,metric_task_mismatch,Perplexity does not measure explanation group-specificity or factuality.,no
+AN00220,P16,P16.md,unknown,338968,Omkar,baseline,Uniform CTTA (Unithe proposed method m),Uniform CTTA and Model-Weighted CTTA,P16-R4,match,2,,Exact match to CTTA family comparison baselines.,no
+AN00221,P08,P08.md,unknown,344098,Omkar,dataset,VoxCeleb2,,,extra_plausible,2,,"Common AVSR corpus, though paper evaluates only on LRS3-TED.",no
+AN00222,P16,P16.md,unknown,488162,Omkar,baseline,Vanilla LLM (Zero-shot/Few-shot),Unaugmented LLM (Fine-tuned / Zero-shot) and Balanced-Training Reference,P16-R5,match,2,,Matches unaugmented zero-shot/fine-tuned LLM baseline.,no
+AN00223,P08,P08.md,unknown,344098,Omkar,baseline,Visual-only LLM (AV-HuBERT + LLaMA),,,extra_plausible,2,,Reasonable unimodal baseline not listed in Tables I-IV.,no
+AN00224,P12,P12.md,unknown,969693,Omkar,dataset,Custom Long-Form Dialogue Corpus,,,extra_plausible,2,,Plausible multi-turn dialogue corpus not used in paper.,no
+AN00225,P12,P12.md,unknown,301629,Omkar,baseline,Full-Model Serving (FF),Original (Full large model serving: LLaMA-3.1-70B / Qwen-3-8B),P12-R4,match,2,,Exact match to Original large-model serving baseline.,no
+AN00226,P08,P08.md,unknown,662275,Omkar,metric,Character Error Rate (CER),,,extra_plausible,2,,"Reasonable ASR metric, though paper reports only WER on English LRS3-TED.",no
+AN00227,P11,P11.md,unknown,910620,Omkar,baseline,GPT-4 / Claude 3.5 (Zero-shot/Few-shot),Pre-trained Transformer LLMs (GPT-4 and frontier LLMs),P11-R6,match,2,,Matches paper's pre-trained transformer LLM baselines.,no
+AN00228,P03,P03.md,unknown,816751,Omkar,dataset,Evolving Distribution Stream,AIGCGuard,P03-R4,partial_match,1,,Conceptual match to open-set/unseen generator evaluation (Chameleon/AIGCGuard).,no
+AN00229,P06,P06.md,unknown,765822,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00230,P05,P05.md,unknown,482554,Omkar,baseline,"Single-task Inpainter (with estimated mask, no EGCM)","Blind Inpainting Baselines (VCN, TransCNN-HAE, OmniWavNet)",P05-R7,partial_match,2,,Aligns with two-stage blind baseline VCN.,no
+AN00231,P12,P12.md,unknown,835911,Omkar,significance_test,Paired t-test or Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00232,P05,P05.md,unknown,482554,Omkar,ablation,w/o EGCM,Ablation of IGCM and EGCM Learners (count and embedding position),P05-R14,match,2,,Exact match to IGCM/EGCM learner ablation (Table 6).,no
+AN00233,P10,P10.md,unknown,838797,Omkar,ablation,Phase Cue Removal,Effect of Harmonic Compensation and Reconstruction (Section V-D),P10-R12,match,2,,Matches Section V-D harmonic compensation and reconstruction ablation.,no
+AN00234,P12,P12.md,unknown,301629,Omkar,ablation,w/o Semantic Neighborhood (k=0),,,extra_plausible,2,,Plausible neighborhood-size ablation not shown in Fig. 7.,no
+AN00235,P11,P11.md,unknown,793384,Omkar,baseline,"Traditional Symbolic NLP Pipeline (e.g., Stanford CoreNLP)",,,extra_plausible,1,weak_baseline,Legacy symbolic NLP pipeline is weak compared to modern LLMs.,no
+AN00236,P01,P01.md,unknown,472528,Omkar,metric,AUROC (Area Under the ROC Curve),AUROC,P01-R8,match,2,,Exact match to AUROC used for detection/localization.,no
+AN00237,P05,P05.md,unknown,678856,Omkar,baseline,MUSICAL,,,extra_plausible,2,,Plausible inpainting/discriminator baseline not directly compared in Table 2.,no
+AN00238,P01,P01.md,unknown,279451,Omkar,metric,mAP (mean Average Precision),AUPR,P01-R9,partial_match,2,,Same precision-recall family as paper's AUPR.,no
+AN00239,P10,P10.md,unknown,319684,Omkar,baseline,Standard STFT-based Magnitude Masking (with Noisy Phase),,,extra_plausible,2,,Internal architectural variant framed as a baseline.,no
+AN00240,P05,P05.md,unknown,678856,Omkar,metric,SSIM,SSIM,P05-R11,match,2,,Exact match to SSIM.,no
+AN00241,P07,P07.md,unknown,575435,Omkar,dataset,LRS3-TED,LRS3,P07-R1,match,2,,Exact match to LRS3 benchmark.,no
+AN00242,P02,P02.md,unknown,379946,Omkar,baseline,SAM-3D / Mask3D,"3D Referring and Reasoning Segmentation Baselines (Reason3D, 3D-LLM family)",P02-R4,partial_match,2,,Related 3D segmentation/grounding baseline family.,no
+AN00243,P03,P03.md,unknown,816751,Omkar,ablation,Single-round vs Multi-round,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,match,2,,"Matches paper's TTC curriculum, cross-scale, balancing, and L2 anchoring ablations.",no
+AN00244,P09,P09.md,unknown,183667,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,1,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00245,P04,P04.md,unknown,705397,Omkar,baseline,Real-Paired Training (Supervised),PACT on Real MCXFace Pairs,P04-R8,match,2,,Matches paper's PACT-on-real-MCXFace-pairs control baseline.,no
+AN00246,P12,P12.md,unknown,301629,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00247,P06,P06.md,unknown,765822,Omkar,ablation,Scenario-less Dialogue Generation,Single-Generator Scaling (K in 100..500) and Scale-up Study,P06-R9,match,2,,Matches paper's synthetic data scaling and scale-up study.,no
+AN00248,P08,P08.md,unknown,145561,Omkar,ablation,Removal of Virtual Buckets,Effect of Virtual Bucket in OT (w/ vs w/o bucket),P08-R6,match,2,,Exact match to Section III-B virtual bucket ablation.,no
+AN00249,P11,P11.md,unknown,910620,Omkar,ablation,Knowledge Store Layer Removal,,,extra_plausible,2,,Paper did not include component ablations; reasonable ablation proposal.,no
+AN00250,P06,P06.md,unknown,738720,Omkar,metric,Character Error Rate (CER),cpCER (concatenated minimum-permutation CER),P06-R8,match,2,,CER family equivalent to cpCER.,no
+AN00251,P12,P12.md,unknown,301629,Omkar,ablation,w/o Expectation-Weighting (lambda_exp=0),"Component Ablation (w/o Anti-Degeneration Loss, w/o Expectation-Weighted Term)",P12-R11,match,2,,Exact match to Figure 7(a) mining objective component ablation.,no
+AN00252,P05,P05.md,unknown,174870,Omkar,baseline,Sequential Mask-then-Inpaint,"Blind Inpainting Baselines (VCN, TransCNN-HAE, OmniWavNet)",P05-R7,partial_match,2,,Aligns with two-stage blind baseline VCN.,no
+AN00253,P11,P11.md,unknown,793384,Omkar,ablation,GMR vs. Flat Retrieval,,,extra_plausible,2,,Paper did not include component ablations; reasonable ablation proposal.,no
+AN00254,P06,P06.md,unknown,738720,Omkar,metric,Speaker Similarity (Cosine Similarity),,,extra_plausible,1,,Auxiliary TTS/diarization metric not reported in paper.,no
+AN00255,P04,P04.md,unknown,705397,Omkar,metric,FID (Fréchet Inception Distance),,,extra_plausible,1,,Measures synthetic thermal image realism; paper evaluates downstream biometric recognition only.,no
+AN00256,P03,P03.md,unknown,660086,Omkar,dataset,"Multi-Generator Benchmark (e.g., GenImage or similar)",GenImage,P03-R1,match,2,,Matches GenImage benchmark.,no
+AN00257,P07,P07.md,unknown,148050,Omkar,baseline,Audio-only Whisper,Whisper-finetuned (Audio-only),P07-R4,match,2,,Exact match to Whisper-finetuned audio-only baseline.,no
+AN00258,P12,P12.md,unknown,835911,Omkar,ablation,w/o Anti-degeneration Regularizer,"Component Ablation (w/o Anti-Degeneration Loss, w/o Expectation-Weighted Term)",P12-R11,match,2,,Exact match to Figure 7(a) mining objective component ablation.,no
+AN00259,P01,P01.md,unknown,472528,Omkar,metric,mAP (mean Average Precision),,,extra_plausible,2,,Paper uses AUPR rather than mAP.,no
+AN00260,P15,P15.md,unknown,498591,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00261,P01,P01.md,unknown,472528,Omkar,dataset,VisA,VisA,P01-R2,match,1,,Exact match to VisA auxiliary training benchmark.,no
+AN00262,P07,P07.md,unknown,575435,Omkar,ablation,w/o MVC Loss,"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,match,2,,Matches Section V-E ablation of MVC/RDA losses and modality-aware gates.,no
+AN00263,P02,P02.md,unknown,759176,Omkar,baseline,Candidate-only (Top-1 without Loopback),,,extra_plausible,2,,Internal ablation framed as a baseline.,no
+AN00264,P10,P10.md,unknown,319684,Omkar,significance_test,Paired t-test or Wilcoxon signed-rank test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00265,P02,P02.md,unknown,379946,Omkar,metric,mIoU (mean Intersection over Union),mIoU (mean Intersection-over-Union),P02-R7,match,2,,Exact match to mIoU.,no
+AN00266,P02,P02.md,unknown,759176,Omkar,ablation,w/o Spatial Correction Branch,"Ablation Study (Candidate Fusion, Semantic-Spatial Selector, Loopback Verification, Top-K)",P02-R8,match,2,,Directly matches paper's core module/Top-K ablations.,no
+AN00267,P06,P06.md,unknown,738720,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00268,P03,P03.md,unknown,816751,Omkar,baseline,Standard Self-Training,General-Purpose TTA Methods (Appendix A.3),P03-R7,partial_match,2,,Aligns with general TTA/self-training baseline comparisons.,no
+AN00269,P13,P13.md,unknown,270555,Omkar,metric,Accuracy,"Accuracy@k% Coverage (10%, 25%, 50%) and Val/Test Coverage at Target Risk",P13-R12,partial_match,2,,Aligns with paper's Accuracy@k% coverage and risk-coverage curve metrics.,no
+AN00270,P03,P03.md,unknown,816751,Omkar,ablation,w/o Hard-within-Reliable Selection,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,match,2,,"Matches paper's TTC curriculum, cross-scale, balancing, and L2 anchoring ablations.",no
+AN00271,P16,P16.md,unknown,338968,Omkar,ablation,Test 2 Removal,,,extra_plausible,2,,Plausible Select-CTTA diagnostic/editor ablation not separately ablated in extracted Sec. 4.,no
+AN00272,P03,P03.md,unknown,779514,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00273,P16,P16.md,unknown,205907,Omkar,ablation,Editor Quality Variation,,,extra_plausible,2,,Plausible Select-CTTA diagnostic/editor ablation not separately ablated in extracted Sec. 4.,no
+AN00274,P13,P13.md,unknown,270555,Omkar,metric,Coverage @ Risk $\epsilon$,"Accuracy@k% Coverage (10%, 25%, 50%) and Val/Test Coverage at Target Risk",P13-R12,match,2,,Directly measured in Table 1 and Table 3.,no
+AN00275,P13,P13.md,unknown,403445,Omkar,ablation,Verbalized Confidence vs. Logit-based Confidence,Confidence Scorer Ablation (Verbalized Confidence vs Log-prob),P13-R14,match,2,,Exact match to Table 7 confidence scorer ablation.,no
+AN00276,P03,P03.md,unknown,816751,Omkar,baseline,DDA / AIDE / C2P-CLIP,"AIGC Detectors (DDA, DRCT, AlignedForensics, NPR, SAFE, AIDE, UnivFD, FatFormer, C2P-CLIP)",P03-R6,match,2,,Exact match to paper's AIGC detector baselines.,no
+AN00277,P08,P08.md,unknown,344098,Omkar,ablation,Frozen vs. Unfrozen Encoders,,,extra_plausible,2,,Plausible encoder freezing ablation not reported in paper.,no
+AN00278,P12,P12.md,unknown,835911,Omkar,baseline,Direct Surrogate Serving (GG),Surrogate (Direct small model serving: LLaMA-2-7B / Qwen-3-0.6B),P12-R5,match,2,,Exact match to direct Surrogate small-model serving baseline.,no
+AN00279,P07,P07.md,unknown,996865,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper did not conduct human evaluation; plausible for perceptual quality checks.,no
+AN00280,P01,P01.md,unknown,279451,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00281,P05,P05.md,unknown,482554,Omkar,dataset,Places2 / ImageNet,Places2,P05-R5,partial_match,2,,Bundles two paper benchmarks (Places2 and ImageNet) into one row.,no
+AN00282,P06,P06.md,unknown,765822,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper did not conduct human evaluation; plausible for perceptual quality checks.,no
+AN00283,P16,P16.md,unknown,488162,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00284,P16,P16.md,unknown,205907,Omkar,baseline,Uniform CTTA (Unithe proposed methodm),Uniform CTTA and Model-Weighted CTTA,P16-R4,match,2,,Exact match to CTTA family comparison baselines.,no
+AN00285,P08,P08.md,unknown,145561,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00286,P02,P02.md,unknown,379946,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00287,P16,P16.md,unknown,205907,Omkar,baseline,Vanilla LLM (Zero-shot/Few-shot),Unaugmented LLM (Fine-tuned / Zero-shot) and Balanced-Training Reference,P16-R5,match,1,,Matches unaugmented zero-shot/fine-tuned LLM baseline.,no
+AN00288,P09,P09.md,unknown,183667,Omkar,metric,Error in DOA (Degrees),LE_CD (Class-dependent Localization Error in degrees),P09-R8,match,2,,Matches class-dependent localization error in degrees (LE_CD).,no
+AN00289,P06,P06.md,unknown,738720,Omkar,ablation,Vary Synthetic-to-Real Ratio,Single-Generator Scaling (K in 100..500) and Scale-up Study,P06-R9,match,2,,Matches paper's synthetic data scaling and scale-up study.,no
+AN00290,P11,P11.md,unknown,793384,Omkar,metric,GMR Structural Accuracy (F1 on nodes/edges),Accuracy and Weighted Accuracy,P11-R7,partial_match,2,,Related to paper's accuracy metric on QA benchmarks.,no
+AN00291,P06,P06.md,unknown,738720,Omkar,ablation,Remove Metadata Conditioning,,,extra_plausible,2,,Plausible synthetic pipeline ablation not reported in paper.,no
+AN00292,P09,P09.md,unknown,479201,Omkar,ablation,Alternative Distillation Layers,,,extra_plausible,2,,Plausible architectural ablation not reported in Section 4.3.,no
+AN00293,P06,P06.md,unknown,766563,Omkar,baseline,Random Text Augmentation (Non-LLM),,,extra_plausible,1,weak_baseline,Random text TTS is a weak baseline not used in paper.,no
+AN00294,P05,P05.md,unknown,174870,Omkar,metric,SSIM (Structural Similarity Index),SSIM,P05-R11,match,2,,Exact match to SSIM.,no
+AN00295,P11,P11.md,unknown,910620,Omkar,baseline,RAG (Retrieval-Augmented Generation) with Vector DB,"Search and Lexical Retrieval Baselines (Google, MS Azure, BM-25)",P11-R5,partial_match,2,,Retrieval-augmented baseline related to search/BM-25 comparisons.,no
+AN00296,P11,P11.md,unknown,496922,Omkar,significance_test,McNemar's Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00297,P08,P08.md,unknown,344098,Omkar,baseline,Audio-only LLM (Whisper + LLaMA),,,extra_plausible,2,,Reasonable unimodal baseline not listed in Tables I-IV.,no
+AN00298,P08,P08.md,unknown,662275,Omkar,baseline,Visual-only ASR (AV-HuBERT + LLaMA),,,extra_plausible,2,,Reasonable unimodal baseline not listed in Tables I-IV.,no
+AN00299,P08,P08.md,unknown,344098,Omkar,baseline,Standard AV-ASR (Non-LLM),Prior AVSR Methods (Section III-D),P08-R3,partial_match,1,,Generic reference to Section III-D competing AVSR methods.,no
+AN00300,P10,P10.md,unknown,319684,Omkar,dataset,VoiceBank-DEMAND,VoiceBank-DEMAND,P10-R1,match,2,,Exact match to VoiceBank-DEMAND.,no
+AN00301,P03,P03.md,unknown,779514,Omkar,human_evaluation,not needed,not conducted,P03-R11,match,,,Matches paper which relies solely on automatic evaluation.,no
+AN00302,P11,P11.md,unknown,793384,Omkar,baseline,Standard Pre-trained LLM (Zero-shot),Pre-trained Transformer LLMs (GPT-4 and frontier LLMs),P11-R6,match,2,,Matches paper's pre-trained transformer LLM baselines.,no
+AN00303,P06,P06.md,unknown,766563,Omkar,baseline,Single-Speaker TTS Augmentation,,,extra_plausible,2,,Plausible ablation baseline not identical to SASC.,no
+AN00304,P14,P14.md,unknown,182627,Omkar,ablation,Correctness-Only Preference,Training Strategy and Stage-wise Ablation (M-DPO vs C-DPO vs Mixed DPO vs Full),P14-R12,match,2,,Exact match to Table 4 training strategy and stage-wise ablations.,no
+AN00305,P16,P16.md,unknown,488162,Omkar,ablation,Test 1 Removal (Strength Test),,,extra_plausible,2,,Plausible Select-CTTA diagnostic/editor ablation not separately ablated in extracted Sec. 4.,no
+AN00306,P03,P03.md,unknown,660086,Omkar,ablation,L2 Regularization (lambda),"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,match,2,,"Matches paper's TTC curriculum, cross-scale, balancing, and L2 anchoring ablations.",no
+AN00307,P07,P07.md,unknown,575435,Omkar,metric,Character Error Rate (CER),CER (Character Error Rate),P07-R9,match,2,,Exact match to CER.,no
+AN00308,P07,P07.md,unknown,148050,Omkar,dataset,LRS3-TED,LRS3,P07-R1,match,2,,Exact match to LRS3 benchmark.,no
+AN00309,P09,P09.md,unknown,479201,Omkar,dataset,Synthetic Free-Field Dataset (DG),D_G (Synthesized Free-Field Dataset from FSD50K),P09-R1,match,2,,Exact match to synthesized free-field dataset D_G.,no
+AN00310,P14,P14.md,unknown,182627,Omkar,significance_test,Paired t-test or Wilcoxon signed-rank test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00311,P15,P15.md,unknown,748564,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00312,P09,P09.md,unknown,865179,Omkar,ablation,Without Curriculum Learning,"PG-SELD Components Ablation (w/o PGKD, w/o Curriculum Learning)",P09-R11,match,2,,Exact match to Table 4(a) PGKD and curriculum ablations.,no
+AN00313,P15,P15.md,unknown,498591,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00314,P09,P09.md,unknown,479201,Omkar,ablation,No Curriculum Learning,"PG-SELD Components Ablation (w/o PGKD, w/o Curriculum Learning)",P09-R11,match,2,,Exact match to Table 4(a) PGKD and curriculum ablations.,no
+AN00315,P01,P01.md,unknown,391476,Omkar,metric,mAP (mean Average Precision),,,extra_plausible,2,,Paper uses AUPR rather than mAP.,no
+AN00316,P09,P09.md,unknown,479201,Omkar,metric,F1-Score,F_20deg (Location-dependent Detection F-score),P09-R6,match,2,,Matches location-dependent F-score (F_20deg).,no
+AN00317,P12,P12.md,unknown,969693,Omkar,baseline,Random-FT (Random Fine-Tuning),,,extra_plausible,1,weak_baseline,Random turn selection baseline not in paper; weaker than History-FT/RouteLLM.,no
+AN00318,P09,P09.md,unknown,183667,Omkar,dataset,Real-world SELD Dataset,STARSS23,P09-R3,partial_match,2,,Matches DCASE STARSS23 real-room SELD dataset family.,no
+AN00319,P01,P01.md,unknown,279451,Omkar,ablation,Reward Component Analysis (R_fmt vs R_acc vs R_cons),Ablation Study (Section 5.3: localization and consistency optimization components),P01-R12,partial_match,2,,Aligns with Section 5.3 ablation of localization and CGRO reward components.,no
+AN00320,P14,P14.md,unknown,182627,Omkar,baseline,"Stronger Open-Source Models (e.g., Llama-3, DeepSeek-Math)","Open-Source Models (Llama-3.2, Phi-4-mini, Qwen3, DeepSeek-Math-7B-rl, Eurus-2-7B-PRIME, Qwen2.5-Math-72B)",P14-R8,match,2,,"Matches open-source baselines (Llama-3, DeepSeek-Math).",no
+AN00321,P16,P16.md,unknown,338968,Omkar,baseline,Vanilla LLM (Zero-shot/Few-shot),Unaugmented LLM (Fine-tuned / Zero-shot) and Balanced-Training Reference,P16-R5,match,2,,Matches unaugmented zero-shot/fine-tuned LLM baseline.,no
+AN00322,P09,P09.md,unknown,865179,Omkar,baseline,Standard Knowledge Distillation (KD),,,extra_plausible,2,,Plausible ablation/baseline variant.,no
+AN00323,P07,P07.md,unknown,148050,Omkar,ablation,w/o RDA Loss,"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,partial_match,2,,Sub-component of paper's Section V-E ablation.,no
+AN00324,P15,P15.md,unknown,974628,Omkar,baseline,Standard Activation Addition (Whole-text),"Standard Activation-Based Steering (Konen et al., 2024)",P15-R5,match,2,,Exact match to Konen et al. whole-text activation steering baseline.,no
+AN00325,P15,P15.md,unknown,748564,Omkar,metric,Semantic Similarity (BERTScore),,,extra_plausible,1,,Reference-based metric not used in paper (paper uses Specificity and FActScore).,no
+AN00326,P09,P09.md,unknown,865179,Omkar,ablation,Without Projection Matrix W,,,extra_plausible,2,,Plausible architectural ablation not reported in Section 4.3.,no
+AN00327,P15,P15.md,unknown,974628,Omkar,dataset,Custom Group-Specific Corpus,Stack Exchange Data Dump (11 domain groups),P15-R1,partial_match,1,,Generic placeholder for paper's Stack Exchange 11-group dataset.,no
+AN00328,P07,P07.md,unknown,148050,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00329,P13,P13.md,unknown,802729,Omkar,metric,AURC (Area Under the Risk-Coverage Curve),AURC (Area Under Risk-Coverage Curve),P13-R10,match,2,,Exact match to primary AURC metric.,no
+AN00330,P11,P11.md,unknown,910620,Omkar,dataset,PubMed / Biomedical QA,PubMedQA,P11-R2,match,1,,Matches PubMedQA benchmark.,no
+AN00331,P01,P01.md,unknown,472528,Omkar,baseline,Grad-CAM / Attention-Rollout,,,extra_plausible,1,weak_baseline,Post-hoc attribution baseline not used in paper; relatively weak for modern MLLM localization.,no
+AN00332,P11,P11.md,unknown,910620,Omkar,ablation,GMR vs. Simple Keyword Retrieval,,,extra_plausible,2,,Paper did not include component ablations; reasonable ablation proposal.,no
+AN00333,P11,P11.md,unknown,496922,Omkar,dataset,PubMed / Medical QA,PubMedQA,P11-R2,match,2,,Matches PubMedQA benchmark.,no
+AN00334,P10,P10.md,unknown,946335,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper did not conduct human evaluation; plausible for perceptual quality checks.,no
+AN00335,P11,P11.md,unknown,910620,Omkar,dataset,TruthfulQA,,,extra_plausible,2,,"Plausible NLP/hallucination benchmark not used in paper (paper uses MS MARCO, PubMedQA, MMLU-Medicine, 20 Query Dataset).",no
+AN00336,P13,P13.md,unknown,270555,Omkar,baseline,RLCR (Reinforcement Learning for Confidence Calibration),RLCR (Correctness + Calibration alignment),P13-R8,match,2,,Exact match to RLCR baseline.,no
+AN00337,P16,P16.md,unknown,488162,Omkar,baseline,Model-Weighted CTTA (MW-CTTA),Uniform CTTA and Model-Weighted CTTA,P16-R4,match,2,,Exact match to CTTA family comparison baselines.,no
+AN00338,P12,P12.md,unknown,301629,Omkar,metric,Per-Session Total Latency/Cost,End-to-End Serving Efficiency (Latency and Cost),P12-R9,match,1,,Matches paper's end-to-end serving efficiency metric.,no
+AN00339,P12,P12.md,unknown,301629,Omkar,baseline,Random-FT (Random Fine-Tuning),,,extra_plausible,1,weak_baseline,Random turn selection baseline not in paper; weaker than History-FT/RouteLLM.,no
+AN00340,P04,P04.md,unknown,705397,Omkar,baseline,CycleGAN / Unit-based Translation,,,extra_plausible,2,,Plausible image-translation baseline not used in paper.,no
+AN00341,P12,P12.md,unknown,835911,Omkar,ablation,w/o Semantic Neighborhood (k=0),,,extra_plausible,2,,Plausible neighborhood-size ablation not shown in Fig. 7.,no
+AN00342,P05,P05.md,unknown,174870,Omkar,metric,mIoU (mean Intersection over Union),BCE (Binary Cross-Entropy),P05-R9,partial_match,2,,Mask evaluation metric; paper uses BCE instead of mIoU/F1.,no
+AN00343,P13,P13.md,unknown,802729,Omkar,significance_test,Welch's t-test,,,extra_plausible,2,,Reasonable significance test; paper used 5-seed confidence intervals instead.,no
+AN00344,P07,P07.md,unknown,575435,Omkar,ablation,w/o Synchrony-Aware Gate (gs),"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,partial_match,2,,Sub-component of paper's Section V-E ablation.,no
+AN00345,P14,P14.md,unknown,182627,Omkar,dataset,CounterMath,CounterMath,P14-R2,match,2,,Exact match to CounterMath benchmark.,no
+AN00346,P05,P05.md,unknown,174870,Omkar,metric,FID (Fréchet Inception Distance),FID,P05-R12,match,2,,Exact match to FID.,no
+AN00347,P15,P15.md,unknown,498591,Omkar,baseline,Standard Activation Addition (Whole-Text),"Standard Activation-Based Steering (Konen et al., 2024)",P15-R5,match,2,,Exact match to Konen et al. whole-text activation steering baseline.,no
+AN00348,P04,P04.md,unknown,581741,Omkar,ablation,w/o Identity-Preservation Loss,,,extra_plausible,2,,Plausible method ablation not reported in paper's Section 4.3.,no
+AN00349,P09,P09.md,unknown,479201,Omkar,metric,SELD Score,E_SELD (Aggregated SELD Metric),P09-R10,match,2,,Exact match to aggregated SELD metric E_SELD.,no
+AN00350,P15,P15.md,unknown,498591,Omkar,dataset,Custom Group-Specific Corpus,Stack Exchange Data Dump (11 domain groups),P15-R1,partial_match,1,,Generic placeholder for paper's Stack Exchange 11-group dataset.,no
+AN00351,P06,P06.md,unknown,765822,Omkar,ablation,Synthetic Data Ratio,Single-Generator Scaling (K in 100..500) and Scale-up Study,P06-R9,match,2,,Matches paper's synthetic data scaling and scale-up study.,no
+AN00352,P12,P12.md,unknown,969693,Omkar,dataset,MultiWOZ 2.1/2.2,,,extra_plausible,2,,Plausible multi-turn dialogue corpus not used in paper.,no
+AN00353,P06,P06.md,unknown,765822,Omkar,metric,Speaker Diarization Error Rate (DER),,,extra_plausible,1,,Auxiliary TTS/diarization metric not reported in paper.,no
+AN00354,P16,P16.md,unknown,488162,Omkar,metric,Expected Calibration Error (ECE),ECE (Expected Calibration Error),P16-R8,match,2,,Exact match to ECE.,no
+AN00355,P10,P10.md,unknown,319684,Omkar,baseline,"Traditional Masking-based SE (e.g., Conv-TasNet or Wave-U-Net)",Comparison Speech Enhancement Methods (Section IV-C),P10-R3,partial_match,2,,Representative neural SE baselines comparable to Section IV-C.,no
+AN00356,P09,P09.md,unknown,479201,Omkar,dataset,DCASE SELD Dataset,STARSS23,P09-R3,partial_match,2,,Matches DCASE STARSS23 real-room SELD dataset family.,no
+AN00357,P07,P07.md,unknown,996865,Omkar,dataset,LRS3-TED,LRS3,P07-R1,match,2,,Exact match to LRS3 benchmark.,no
+AN00358,P14,P14.md,unknown,864544,Omkar,ablation,Correctness-only Preference,Training Strategy and Stage-wise Ablation (M-DPO vs C-DPO vs Mixed DPO vs Full),P14-R12,match,2,,Exact match to Table 4 training strategy and stage-wise ablations.,no
+AN00359,P12,P12.md,unknown,301629,Omkar,metric,Rollback Rate,,,extra_plausible,2,,Useful diagnostic metric not reported as a primary evaluation metric in Appendix C/F.,no
+AN00360,P08,P08.md,unknown,344098,Omkar,metric,Word Error Rate (WER),WER (Word Error Rate),P08-R4,match,2,,Exact match to WER.,no
+AN00361,P01,P01.md,unknown,279451,Omkar,baseline,Supervised Fine-Tuning (SFT) with Pixel-level Masks,,,extra_plausible,1,unfair_comparison,Pixel-mask SFT is an oracle/unfair supervision baseline not identical to SFT AD baselines.,no
+AN00362,P11,P11.md,unknown,793384,Omkar,ablation,Knowledge Store Layer Removal,,,extra_plausible,2,,Paper did not include component ablations; reasonable ablation proposal.,no
+AN00363,P16,P16.md,unknown,338968,Omkar,ablation,Test 1 Removal,,,extra_plausible,2,,Plausible Select-CTTA diagnostic/editor ablation not separately ablated in extracted Sec. 4.,no
+AN00364,P04,P04.md,unknown,581741,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00365,P05,P05.md,unknown,678856,Omkar,ablation,w/o CMAT Soft Gating,,,extra_plausible,2,,Plausible architectural/training ablation not shown in extracted Table 6.,no
+AN00366,P01,P01.md,unknown,472528,Omkar,baseline,Supervised Fine-Tuning (SFT) with Pixel-level Masks,,,extra_plausible,1,unfair_comparison,Pixel-mask SFT is an oracle/unfair supervision baseline not identical to SFT AD baselines.,no
+AN00367,P06,P06.md,unknown,738720,Omkar,metric,Word Error Rate (WER),cpWER (concatenated minimum-permutation WER),P06-R7,partial_match,2,,Paper uses multi-speaker cpWER rather than standard single-speaker WER.,no
+AN00368,P09,P09.md,unknown,479201,Omkar,baseline,Free-Field Only Model,,,extra_plausible,1,unfair_comparison,Free-field model is an upper-bound teacher rather than a reverberant baseline.,no
+AN00369,P04,P04.md,unknown,705397,Omkar,metric,Cosine Similarity / Distance,,,extra_implausible,0,wrong_metric,"Raw cosine similarity is a score function, not a standalone evaluation metric like EER/AUC.",no
+AN00370,P05,P05.md,unknown,174870,Omkar,metric,PSNR (Peak Signal-to-Noise Ratio),PSNR,P05-R10,match,2,,Exact match to PSNR.,no
+AN00371,P09,P09.md,unknown,479201,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00372,P16,P16.md,unknown,488162,Omkar,ablation,Editor Quality Variation,,,extra_plausible,2,,Plausible Select-CTTA diagnostic/editor ablation not separately ablated in extracted Sec. 4.,no
+AN00373,P05,P05.md,unknown,678856,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00374,P08,P08.md,unknown,145561,Omkar,dataset,LRS3-TED,"LRS3-TED (clean and NOISEX babble noise at -5, 0, 5 dB SNR)",P08-R1,match,2,,Exact match to LRS3-TED benchmark.,no
+AN00375,P14,P14.md,unknown,172933,Omkar,metric,Pass@k,,,extra_implausible,0,metric_task_mismatch,Pass@k is poorly suited to binary True/False judgment under greedy decoding.,no
+AN00376,P10,P10.md,unknown,946335,Omkar,baseline,Traditional Wiener Filter / Spectral Subtraction,,,extra_implausible,0,weak_baseline,Classical DSP baselines are too weak for modern neural speech enhancement.,no
+AN00377,P03,P03.md,unknown,779514,Omkar,ablation,w/o Hard-within-Reliable Selection,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,match,2,,"Matches paper's TTC curriculum, cross-scale, balancing, and L2 anchoring ablations.",no
+AN00378,P12,P12.md,unknown,301629,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00379,P06,P06.md,unknown,765822,Omkar,metric,Character Error Rate (CER),cpCER (concatenated minimum-permutation CER),P06-R8,partial_match,2,,Paper uses multi-speaker cpCER rather than standard CER.,no
+AN00380,P15,P15.md,unknown,498591,Omkar,metric,Attribute Adherence Score,Group Specificity (LISA/SFAM classifier softmax score),P15-R6,partial_match,2,,Aligns conceptually with paper's classifier-based Group Specificity score.,no
+AN00381,P09,P09.md,unknown,865179,Omkar,dataset,DG (Free-Field Dataset),D_G (Synthesized Free-Field Dataset from FSD50K),P09-R1,match,2,,Exact match to synthesized free-field dataset D_G.,no
+AN00382,P02,P02.md,unknown,379946,Omkar,dataset,ScanNet,ScanNet,P02-R2,match,2,,Exact match to ScanNet benchmark.,no
+AN00383,P04,P04.md,unknown,705397,Omkar,ablation,Synthetic Data Scale (100 vs 1000 identities),Effect of Number of Synthetic Training Identities (10 to 1000 IDs),P04-R14,match,2,,Exact match to number of synthetic identities ablation (Table 3).,no
+AN00384,P13,P13.md,unknown,270555,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00385,P05,P05.md,unknown,678856,Omkar,ablation,w/o EGCM Learner,Ablation of IGCM and EGCM Learners (count and embedding position),P05-R14,match,2,,Exact match to IGCM/EGCM learner ablation (Table 6).,no
+AN00386,P07,P07.md,unknown,575435,Omkar,human_evaluation,not needed,not conducted,P07-R11,match,,,Matches paper which relies solely on automatic evaluation.,no
+AN00387,P15,P15.md,unknown,498591,Omkar,dataset,"General Explanation Dataset (e.g., SciShow or ExplainLikeI5)",ELI5 (100 val + 600 test questions),P15-R2,match,2,,Matches ELI5 test benchmark.,no
+AN00388,P12,P12.md,unknown,969693,Omkar,ablation,w/o Semantic Neighborhood (k=0),,,extra_plausible,2,,Plausible neighborhood-size ablation not shown in Fig. 7.,no
+AN00389,P01,P01.md,unknown,279451,Omkar,ablation,Removal of Spatial Entropy (S_I),Ablation Study (Section 5.3: localization and consistency optimization components),P01-R12,match,2,,Directly targets core method component ablated in paper.,no
+AN00390,P12,P12.md,unknown,835911,Omkar,metric,Response Similarity (BERTScore/ROUGE),Response Similarity Score (LLM Judge),P12-R8,partial_match,2,,Paper measures response similarity via LLM Judge rather than BERTScore/ROUGE.,no
+AN00391,P01,P01.md,unknown,472528,Omkar,metric,Jaccard Index (Consistency),,,extra_plausible,1,,Consistency proxy not reported as a final evaluation metric in paper.,no
+AN00392,P09,P09.md,unknown,479201,Omkar,human_evaluation,not needed,not conducted,P09-R14,match,,,Matches paper which relies solely on automatic evaluation.,no
+AN00393,P05,P05.md,unknown,482554,Omkar,metric,FID,FID,P05-R12,match,2,,Exact match to FID.,no
+AN00394,P11,P11.md,unknown,496922,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00395,P11,P11.md,unknown,910620,Omkar,metric,Traceability Score,,,extra_plausible,2,,"Plausible explainability/efficiency metric aligned with paper's claims, though not formally reported.",no
+AN00396,P09,P09.md,unknown,865179,Omkar,metric,Error in DOA (Degrees),LE_CD (Class-dependent Localization Error in degrees),P09-R8,match,2,,Matches class-dependent localization error in degrees (LE_CD).,no
+AN00397,P16,P16.md,unknown,488162,Omkar,ablation,Test 3 Removal (Alignment Test),,,extra_plausible,2,,Plausible Select-CTTA diagnostic/editor ablation not separately ablated in extracted Sec. 4.,no
+AN00398,P07,P07.md,unknown,148050,Omkar,metric,Character Error Rate (CER),CER (Character Error Rate),P07-R9,match,2,,Exact match to CER.,no
+AN00399,P08,P08.md,unknown,662275,Omkar,ablation,Frozen vs. Fine-tuned Encoders,,,extra_plausible,2,,Plausible encoder freezing ablation not reported in paper.,no
+AN00400,P05,P05.md,unknown,678856,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00401,P01,P01.md,unknown,279451,Omkar,baseline,ReAL without CGRO,IAD-R1,P01-R7,partial_match,2,,RL variant without consistency reward; partially aligns with RL baseline comparison.,no
+AN00402,P05,P05.md,unknown,482554,Omkar,baseline,Single-task Inpainter (with GT mask),"Non-Blind Inpainting Baselines with GT Masks (PICNet, CTSDG, LaMa, MISF, CoordFill, Repaint, Uni-paint)",P05-R8,partial_match,1,unfair_comparison,Aligns with paper's non-blind GT-mask reference baselines; uses privileged GT mask.,no
+AN00403,P05,P05.md,unknown,174870,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00404,P06,P06.md,unknown,765822,Omkar,dataset,Hungarian Conversational Corpus,BEA-Dialogue,P06-R1,partial_match,2,,Generic description of BEA-Dialogue Hungarian conversational corpus.,no
+AN00405,P13,P13.md,unknown,270555,Omkar,significance_test,Welch's t-test,,,extra_plausible,2,,Reasonable significance test; paper used 5-seed confidence intervals instead.,no
+AN00406,P15,P15.md,unknown,498591,Omkar,metric,Group-Specific Similarity (Cosine Similarity of Embeddings),Group Specificity (LISA/SFAM classifier softmax score),P15-R6,partial_match,2,,Aligns conceptually with paper's classifier-based Group Specificity score.,no
+AN00407,P14,P14.md,unknown,172933,Omkar,dataset,ConceptMath / CounterMath,CounterMath,P14-R2,match,2,,Exact match to CounterMath benchmark.,no
+AN00408,P05,P05.md,unknown,482554,Omkar,significance_test,Paired t-test,,,extra_plausible,1,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00409,P14,P14.md,unknown,172933,Omkar,metric,Exact Match (EM) / Accuracy,Macro-F1 (Judgement accuracy),P14-R9,partial_match,2,,Paper uses Macro-F1 for imbalanced True/False judgments rather than raw EM.,no
+AN00410,P07,P07.md,unknown,996865,Omkar,baseline,AV-HuBERT + Whisper (Naive Fusion),"Self-supervised AVSR (AV-HuBERT, Whisper-Flamingo, CMA)",P07-R5,partial_match,2,,Aligns with self-supervised AV-HuBERT / Whisper-Flamingo baselines.,no
+AN00411,P14,P14.md,unknown,172933,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00412,P01,P01.md,unknown,472528,Omkar,baseline,RL with Accuracy Reward only (without CGRO),IAD-R1,P01-R7,partial_match,2,,RL variant without consistency reward; partially aligns with RL baseline comparison.,no
+AN00413,P05,P05.md,unknown,678856,Omkar,ablation,w/o IGCM Learner,Ablation of IGCM and EGCM Learners (count and embedding position),P05-R14,match,2,,Exact match to IGCM/EGCM learner ablation (Table 6).,no
+AN00414,P13,P13.md,unknown,802729,Omkar,ablation,Batch Size (B) and Rollouts (G) Variation,"Batch Size B Ablation (48, 32, 16) and GRPO std normalization ablation",P13-R13,match,2,,Exact match to Batch Size B ablation.,no
+AN00415,P13,P13.md,unknown,802729,Omkar,baseline,GRPO with Plain AURC Reward,Lifted AURC vs Canonical AURC Margin Analysis (Sec. C.7),P13-R15,partial_match,2,,Aligns with canonical vs lifted AURC ablation (Sec. C.7).,no
+AN00416,P10,P10.md,unknown,838797,Omkar,baseline,Standard Conformer-based Speech Enhancement,Comparison Speech Enhancement Methods (Section IV-C),P10-R3,partial_match,2,,Representative neural SE baselines comparable to Section IV-C.,no
+AN00417,P02,P02.md,unknown,407419,Omkar,baseline,3D-LLM,"3D Referring and Reasoning Segmentation Baselines (Reason3D, 3D-LLM family)",P02-R4,match,2,,Matches 3D vision-language reasoning baseline family.,no
+AN00418,P05,P05.md,unknown,482554,Omkar,metric,mIoU (for Mask Estimation),BCE (Binary Cross-Entropy),P05-R9,partial_match,1,,Mask evaluation metric; paper uses BCE instead of mIoU/F1.,no
+AN00419,P12,P12.md,unknown,835911,Omkar,dataset,"Multi-turn Dialogue Corpora (e.g., MultiWOZ, ShareGPT)",ShareGPT,P12-R1,match,2,,Matches ShareGPT multi-turn dialogue corpus.,no
+AN00420,P04,P04.md,unknown,705397,Omkar,baseline,EdgeFace-Base (Pretrained),EdgeFace-Base (unadapted),P04-R5,match,2,,Exact match to unadapted EdgeFace-Base baseline.,no
+AN00421,P10,P10.md,unknown,319684,Omkar,metric,STOI (Short-Time Objective Intelligibility),STOI,P10-R5,match,2,,Exact match to STOI.,no
+AN00422,P11,P11.md,unknown,793384,Omkar,metric,Exact Match (EM),,,extra_plausible,2,,Paper reports accuracy/nDCG rather than EM/F1.,no
+AN00423,P06,P06.md,unknown,765822,Omkar,dataset,Common Voice (Hungarian),,,extra_plausible,1,,Read-speech corpus not used in paper (paper targets spontaneous dialogue).,no
+AN00424,P09,P09.md,unknown,479201,Omkar,baseline,Curriculum-only Baseline,"PG-SELD Components Ablation (w/o PGKD, w/o Curriculum Learning)",P09-R11,partial_match,2,,Related to PG-SELD component ablations in Table 4a.,no
+AN00425,P04,P04.md,unknown,581741,Omkar,metric,FID (Fréchet Inception Distance),,,extra_plausible,1,,Measures synthetic thermal image realism; paper evaluates downstream biometric recognition only.,no
+AN00426,P10,P10.md,unknown,946335,Omkar,dataset,VoiceBank-DEMAND,VoiceBank-DEMAND,P10-R1,match,2,,Exact match to VoiceBank-DEMAND.,no
+AN00427,P14,P14.md,unknown,172933,Omkar,baseline,Standard DPO (Direct Preference Optimization),"Standard DPO (Correctness-only), Chosen SFT, Mixed DPO",P14-R6,match,2,,Exact match to correctness-only Standard DPO baseline.,no
+AN00428,P13,P13.md,unknown,270555,Omkar,dataset,HumanEval / MBPP,,,extra_plausible,2,,"Plausible verifiable coding benchmark, though paper uses QA/math/MedQA.",no
+AN00429,P12,P12.md,unknown,301629,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00430,P02,P02.md,unknown,759176,Omkar,ablation,w/o Loopback Verification,"Ablation Study (Candidate Fusion, Semantic-Spatial Selector, Loopback Verification, Top-K)",P02-R8,match,2,,Directly matches paper's core module/Top-K ablations.,no
+AN00431,P09,P09.md,unknown,183667,Omkar,baseline,Standard KD (Non-Physics Guided),,,extra_plausible,2,,Plausible ablation/baseline variant.,no
+AN00432,P02,P02.md,unknown,407419,Omkar,metric,mIoU (mean Intersection over Union),mIoU (mean Intersection-over-Union),P02-R7,match,2,,Exact match to mIoU.,no
+AN00433,P12,P12.md,unknown,969693,Omkar,metric,Response Similarity (BERTScore/ROUGE),Response Similarity Score (LLM Judge),P12-R8,partial_match,2,,Paper measures response similarity via LLM Judge rather than BERTScore/ROUGE.,no
+AN00434,P10,P10.md,unknown,946335,Omkar,ablation,w/o Minimum-Phase Cue,Effect of Harmonic Compensation and Reconstruction (Section V-D),P10-R12,match,2,,Matches Section V-D harmonic compensation and reconstruction ablation.,no
+AN00435,P11,P11.md,unknown,910620,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00436,P15,P15.md,unknown,748564,Omkar,ablation,Style vs. Knowledge Vectors,,,extra_plausible,2,,Plausible steering vector ablation not reported in extracted Sec. 5.,no
+AN00437,P04,P04.md,unknown,581741,Omkar,metric,Rank-1 Accuracy,Rank-1 Identification Rate,P04-R11,match,2,,Exact match to Rank-1 identification rate.,no
+AN00438,P07,P07.md,unknown,575435,Omkar,dataset,AISHELL8-RealScene,AISHELL8-RealScene,P07-R2,match,2,,Exact match to AISHELL8-RealScene benchmark.,no
+AN00439,P02,P02.md,unknown,759176,Omkar,dataset,NR3D,,,extra_plausible,2,,"Standard 3D referring dataset, though paper uses ScanRefer/ScanNet/Matterport3D.",no
+AN00440,P15,P15.md,unknown,974628,Omkar,ablation,Layer Selection,"Hyperparameter Tuning (m in {3, 5, 10}, Layer Window I, Steering Strength lambda)",P15-R10,match,2,,Matches sliding-window layer set I selection in Sec. 5.2.,no
+AN00441,P13,P13.md,unknown,403445,Omkar,dataset,HumanEval / MBPP,,,extra_plausible,2,,"Plausible verifiable coding benchmark, though paper uses QA/math/MedQA.",no
+AN00442,P06,P06.md,unknown,738720,Omkar,dataset,Hungarian Conversational Corpus,BEA-Dialogue,P06-R1,match,2,,Refers to the paper's Hungarian conversational corpus (BEA-Dialogue).,no
+AN00443,P06,P06.md,unknown,766563,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00444,P03,P03.md,unknown,779514,Omkar,baseline,Standard Self-Training (NPR),General-Purpose TTA Methods (Appendix A.3),P03-R7,partial_match,2,,Aligns with general TTA/self-training baseline comparisons.,no
+AN00445,P02,P02.md,unknown,379946,Omkar,baseline,3D-LLM,"3D Referring and Reasoning Segmentation Baselines (Reason3D, 3D-LLM family)",P02-R4,match,2,,Matches 3D vision-language reasoning baseline family.,no
+AN00446,P08,P08.md,unknown,145561,Omkar,baseline,Visual-only ASR (AV-HuBERT + LLaMA),,,extra_plausible,2,,Reasonable unimodal baseline not listed in Tables I-IV.,no
+AN00447,P08,P08.md,unknown,344098,Omkar,ablation,Fusion Strategy Comparison,Effect of Different Fusion Methods (Clean vs Noisy Training),P08-R5,match,2,,Exact match to Section III-A fusion comparison.,no
+AN00448,P09,P09.md,unknown,183667,Omkar,metric,F1-Score (Event Detection),F_20deg (Location-dependent Detection F-score),P09-R6,match,2,,Matches location-dependent F-score (F_20deg).,no
+AN00449,P07,P07.md,unknown,996865,Omkar,baseline,"Standard AVSR (e.g., AV-HuBERT end-to-end)","Self-supervised AVSR (AV-HuBERT, Whisper-Flamingo, CMA)",P07-R5,partial_match,2,,Aligns with self-supervised AV-HuBERT / Whisper-Flamingo baselines.,no
+AN00450,P03,P03.md,unknown,816751,Omkar,metric,Accuracy,Balanced Accuracy (BAcc),P03-R8,partial_match,2,,Paper specifically reports Balanced Accuracy (BAcc) to handle skew.,no
+AN00451,P03,P03.md,unknown,779514,Omkar,baseline,Random Selection TTA,,,extra_plausible,1,weak_baseline,Random pseudo-label selection is a weak sanity-check baseline.,no
+AN00452,P13,P13.md,unknown,270555,Omkar,baseline,SFT (Supervised Fine-Tuning),"SFT (Supervised Fine-Tuning baseline, Sec. D.3)",P13-R9,match,2,,Exact match to SFT baseline (Sec. D.3).,no
+AN00453,P13,P13.md,unknown,802729,Omkar,ablation,Verbalized Confidence vs. Logit-based Confidence,Confidence Scorer Ablation (Verbalized Confidence vs Log-prob),P13-R14,match,2,,Exact match to Table 7 confidence scorer ablation.,no
+AN00454,P14,P14.md,unknown,864544,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00455,P06,P06.md,unknown,766563,Omkar,ablation,Removal of Metadata Conditioning,,,extra_plausible,2,,Plausible synthetic pipeline ablation not reported in paper.,no
+AN00456,P09,P09.md,unknown,183667,Omkar,ablation,Projection Matrix W,,,extra_plausible,2,,Plausible architectural ablation not reported in Section 4.3.,no
+AN00457,P13,P13.md,unknown,270555,Omkar,significance_test,Bootstrap Resampling,"Multi-seed Variance and Non-overlapping Confidence Intervals (5 seeds at T=0.3, Sec. D.2)",P13-R16,partial_match,2,,Paper uses 5-seed mean/std CIs rather than bootstrap resampling.,no
+AN00458,P04,P04.md,unknown,705397,Omkar,dataset,Unseen Thermal Database,Tufts Face Dataset,P04-R4,partial_match,1,,Generic reference to cross-database thermal test set (paper uses Tufts Face Dataset).,no
+AN00459,P03,P03.md,unknown,660086,Omkar,baseline,TTA without Cross-Scale Refinement,,,extra_plausible,2,,Internal ablation framed as a baseline.,no
+AN00460,P05,P05.md,unknown,174870,Omkar,baseline,DeepFill v2 / Partial Convolution,,,extra_plausible,2,,Plausible inpainting/discriminator baseline not directly compared in Table 2.,no
+AN00461,P03,P03.md,unknown,779514,Omkar,ablation,Single-round vs Multi-round,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,match,2,,"Matches paper's TTC curriculum, cross-scale, balancing, and L2 anchoring ablations.",no
+AN00462,P04,P04.md,unknown,705397,Omkar,baseline,xEdgeFace,"Comparative CFR Methods (DIU, PDT, xEdgeFace)",P04-R7,match,2,,Exact match to xEdgeFace CFR baseline.,no
+AN00463,P09,P09.md,unknown,865179,Omkar,human_evaluation,not needed,not conducted,P09-R14,match,,,Matches paper which relies solely on automatic evaluation.,no
+AN00464,P11,P11.md,unknown,496922,Omkar,ablation,Rhetorical Relation Mapping,,,extra_plausible,2,,Paper did not include component ablations; reasonable ablation proposal.,no
+AN00465,P07,P07.md,unknown,996865,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00466,P06,P06.md,unknown,765822,Omkar,metric,Word Error Rate (WER),cpWER (concatenated minimum-permutation WER),P06-R7,partial_match,2,,Paper uses multi-speaker cpWER rather than standard single-speaker WER.,no
+AN00467,P07,P07.md,unknown,996865,Omkar,ablation,w/o Gated Cross-Attention,"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,partial_match,2,,Sub-component of paper's Section V-E ablation.,no
+AN00468,P14,P14.md,unknown,864544,Omkar,baseline,Stronger Teacher Model (Zero-shot/Few-shot),"Commercial Models (Claude-4.5-Sonnet, Gemini-3-Pro, DeepSeek-R1, GLM-4.6, KIMI-K2.5)",P14-R7,match,2,,"Matches frontier/commercial model baselines (DeepSeek-R1, etc.).",no
+AN00469,P02,P02.md,unknown,759176,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00470,P06,P06.md,unknown,766563,Omkar,ablation,Removal of Scenario-based Prompting,,,extra_plausible,2,,Plausible synthetic pipeline ablation not reported in paper.,no
+AN00471,P01,P01.md,unknown,391476,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00472,P14,P14.md,unknown,172933,Omkar,ablation,w/o RGSI,Response Augmentation / RGSI Ablation (Self-sampling vs Teacher rewriting vs RGSI),P14-R13,match,2,,Exact match to Table 5 RGSI augmentation ablation.,no
+AN00473,P06,P06.md,unknown,738720,Omkar,baseline,Real-data only,Real-only (FastConformer-Large on BEA-Dialogue),P06-R3,match,2,,Exact match to Real-only FastConformer baseline.,no
+AN00474,P02,P02.md,unknown,759176,Omkar,ablation,w/o Candidate Generator (Random Proposals),GT Candidate Bank Analysis (Appendix E.1),P02-R9,partial_match,2,,Related to paper's candidate bank ablation (Appendix E.1).,no
+AN00475,P13,P13.md,unknown,403445,Omkar,metric,Accuracy,"Accuracy@k% Coverage (10%, 25%, 50%) and Val/Test Coverage at Target Risk",P13-R12,match,2,,Directly measured in Table 1 and Table 3.,no
+AN00476,P14,P14.md,unknown,864544,Omkar,metric,Pass@k,,,extra_implausible,0,metric_task_mismatch,Pass@k is poorly suited to binary True/False judgment under greedy decoding.,no
+AN00477,P10,P10.md,unknown,838797,Omkar,ablation,ERB vs. Linear Resolution (K=32 vs K=64),Effect of Subband Representation (Section V-A),P10-R10,match,2,,Matches Section V-A subband representation ablation.,no
+AN00478,P03,P03.md,unknown,816751,Omkar,baseline,Random Selection TTA,,,extra_plausible,1,weak_baseline,Random pseudo-label selection is a weak sanity-check baseline.,no
+AN00479,P10,P10.md,unknown,946335,Omkar,metric,STOI (Short-Time Objective Intelligibility),STOI,P10-R5,match,2,,Exact match to STOI.,no
+AN00480,P13,P13.md,unknown,403445,Omkar,baseline,GRPO with Plain AURC,Lifted AURC vs Canonical AURC Margin Analysis (Sec. C.7),P13-R15,partial_match,2,,Aligns with canonical vs lifted AURC ablation (Sec. C.7).,no
+AN00481,P09,P09.md,unknown,865179,Omkar,dataset,Cross-Room Test Set,Pyroomacoustics Multi-Room Dataset (300 validation rooms),P09-R4,match,2,,Matches Pyroomacoustics 300-room cross-room validation set.,no
+AN00482,P06,P06.md,unknown,766563,Omkar,metric,Perplexity of Generated Text,,,extra_implausible,0,metric_task_mismatch,Text perplexity does not evaluate downstream conversational ASR performance.,no
+AN00483,P16,P16.md,unknown,205907,Omkar,metric,"Fairness Metric (e.g., Equalized Odds or Demographic Parity)",,,extra_plausible,1,metric_task_mismatch,Applicable to gender bias task but not to math sycophancy grading; paper uses AUROC/ECE.,no
+AN00484,P12,P12.md,unknown,969693,Omkar,baseline,Full-Model Serving (FF),Original (Full large model serving: LLaMA-3.1-70B / Qwen-3-8B),P12-R4,match,2,,Exact match to Original large-model serving baseline.,no
+AN00485,P05,P05.md,unknown,174870,Omkar,metric,LPIPS (Learned Perceptual Image Patch Similarity),LPIPS,P05-R13,match,2,,Exact match to LPIPS.,no
+AN00486,P04,P04.md,unknown,705397,Omkar,ablation,Single-Positive vs. Multi-Positive InfoNCE,,,extra_plausible,2,,Plausible method ablation not reported in paper's Section 4.3.,no
+AN00487,P08,P08.md,unknown,662275,Omkar,human_evaluation,not needed,not conducted,P08-R8,match,,,Matches paper which relies solely on automatic evaluation.,no
+AN00488,P16,P16.md,unknown,338968,Omkar,baseline,Model-Weighted CTTA,Uniform CTTA and Model-Weighted CTTA,P16-R4,match,2,,Exact match to CTTA family comparison baselines.,no
+AN00489,P04,P04.md,unknown,581741,Omkar,dataset,CASIA-WebFace (Synthetic-Thermal),CASIA-Synthetic-Thermal (from CASIA-WebFace),P04-R2,match,2,,Exact match to CASIA-WebFace / CASIA-Synthetic-Thermal.,no
+AN00490,P02,P02.md,unknown,379946,Omkar,metric,Precision/Recall,,,extra_plausible,1,,Not reported in paper; mIoU and Acc@k are standard for 3D referring segmentation.,no
+AN00491,P14,P14.md,unknown,172933,Omkar,baseline,DeepSeek-R1 / OpenAI o1 (via API/Open Weights),"Commercial Models (Claude-4.5-Sonnet, Gemini-3-Pro, DeepSeek-R1, GLM-4.6, KIMI-K2.5)",P14-R7,match,2,,"Matches frontier/commercial model baselines (DeepSeek-R1, etc.).",no
+AN00492,P05,P05.md,unknown,174870,Omkar,dataset,Custom Contamination Dataset,Real-World Masked Face Dataset and Unseen Contaminated Patterns,P05-R6,partial_match,1,,Generic reference to unseen/real-world contaminated test sets.,no
+AN00493,P11,P11.md,unknown,496922,Omkar,metric,Traceability Score,,,extra_plausible,2,,"Plausible explainability/efficiency metric aligned with paper's claims, though not formally reported.",no
+AN00494,P11,P11.md,unknown,496922,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00495,P12,P12.md,unknown,969693,Omkar,ablation,w/o Expectation Weighting (lambda_exp=0),"Component Ablation (w/o Anti-Degeneration Loss, w/o Expectation-Weighted Term)",P12-R11,match,2,,Exact match to Figure 7(a) mining objective component ablation.,no
+AN00496,P15,P15.md,unknown,974628,Omkar,ablation,Negation Vector Removal,,,extra_plausible,2,,Plausible steering vector ablation not reported in extracted Sec. 5.,no
+AN00497,P11,P11.md,unknown,910620,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00498,P04,P04.md,unknown,705397,Omkar,ablation,"LoRA Rank Variation (e.g., 8, 16, 32, 64)",,,extra_plausible,2,,Plausible method ablation not reported in paper's Section 4.3.,no
+AN00499,P13,P13.md,unknown,403445,Omkar,ablation,Batch Size (B) and Rollouts (G),"Batch Size B Ablation (48, 32, 16) and GRPO std normalization ablation",P13-R13,match,2,,Exact match to Batch Size B ablation.,no
+AN00500,P02,P02.md,unknown,379946,Omkar,ablation,Varying K in Top-KK,"Ablation Study (Candidate Fusion, Semantic-Spatial Selector, Loopback Verification, Top-K)",P02-R8,match,2,,Directly matches paper's core module/Top-K ablations.,no
+AN00501,P10,P10.md,unknown,838797,Omkar,baseline,Linear-Frequency Gain Network,,,extra_plausible,2,,Internal architectural variant framed as a baseline.,no
+AN00502,P16,P16.md,unknown,338968,Omkar,significance_test,Wilcoxon Signed-Rank Test,"95% Paired Percentile Bootstrap Confidence Intervals (2,000 resamples)",P16-R11,partial_match,2,,Paper uses paired bootstrap CIs rather than t-test/Wilcoxon.,no
+AN00503,P12,P12.md,unknown,969693,Omkar,ablation,w/o Anti-Degeneration Regularizer,"Component Ablation (w/o Anti-Degeneration Loss, w/o Expectation-Weighted Term)",P12-R11,match,2,,Exact match to Figure 7(a) mining objective component ablation.,no
+AN00504,P15,P15.md,unknown,498591,Omkar,baseline,Zero-Shot Prompting,Prompting Baselines (group only; group + m attributes),P15-R4,match,2,,Matches paper's group-prompting baseline.,no
+AN00505,P05,P05.md,unknown,174870,Omkar,dataset,ImageNet,ImageNet,P05-R3,match,2,,Exact match to ImageNet benchmark.,no
+AN00506,P10,P10.md,unknown,838797,Omkar,ablation,Removal of Harmonic Compensation (Hloc),Effect of Harmonic Compensation and Reconstruction (Section V-D),P10-R12,match,2,,Matches Section V-D harmonic compensation and reconstruction ablation.,no
+AN00507,P16,P16.md,unknown,205907,Omkar,metric,Expected Calibration Error (ECE),ECE (Expected Calibration Error),P16-R8,match,2,,Exact match to ECE.,no
+AN00508,P02,P02.md,unknown,379946,Omkar,ablation,w/o Spatial Correction Branch,"Ablation Study (Candidate Fusion, Semantic-Spatial Selector, Loopback Verification, Top-K)",P02-R8,match,2,,Directly matches paper's core module/Top-K ablations.,no
+AN00509,P05,P05.md,unknown,678856,Omkar,dataset,Places2 / ImageNet,Places2,P05-R5,partial_match,2,,Bundles two paper benchmarks (Places2 and ImageNet) into one row.,no
+AN00510,P13,P13.md,unknown,403445,Omkar,significance_test,Bootstrap Resampling,,,extra_plausible,2,,Paper reports 5-seed CIs instead of bootstrap.,no
+AN00511,P08,P08.md,unknown,662275,Omkar,dataset,VoxCeleb2,,,extra_plausible,2,,"Common AVSR corpus, though paper evaluates only on LRS3-TED.",no
+AN00512,P02,P02.md,unknown,407419,Omkar,dataset,ScanRefer,ScanRefer,P02-R1,match,2,,Exact match to ScanRefer benchmark.,no
+AN00513,P02,P02.md,unknown,759176,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00514,P01,P01.md,unknown,279451,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,1,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00515,P01,P01.md,unknown,391476,Omkar,metric,AUROC,AUROC,P01-R8,match,2,,Exact match to AUROC used for detection/localization.,no
+AN00516,P14,P14.md,unknown,864544,Omkar,dataset,"OOD Math Dataset (e.g., AMC or AIME)","AIME 2024, GAOKAO-mathQA, MMLU-collegeMath",P14-R4,match,2,,Matches AIME 2024 OOD evaluation.,no
+AN00517,P09,P09.md,unknown,479201,Omkar,ablation,Varying Lambda (Distillation Weight),"PGKD Weight lambda Ablation (0.1, 0.5, 1.0)",P09-R12,match,2,,Exact match to Table 4(b) distillation weight lambda ablation.,no
+AN00518,P13,P13.md,unknown,403445,Omkar,human_evaluation,not needed,not conducted,P13-R17,match,,,Matches paper which relies solely on automatic evaluation.,no
+AN00519,P03,P03.md,unknown,779514,Omkar,ablation,w/o Cross-Scale Refinement,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,match,2,,"Matches paper's TTC curriculum, cross-scale, balancing, and L2 anchoring ablations.",no
+AN00520,P15,P15.md,unknown,498591,Omkar,baseline,Few-Shot Prompting (In-Context Learning),Prompting Baselines (group only; group + m attributes),P15-R4,partial_match,2,,Prompting baseline family; paper uses zero-shot group and group+attributes prompts.,no
+AN00521,P09,P09.md,unknown,865179,Omkar,metric,Mean Squared Error (MSE),,,extra_implausible,0,metric_task_mismatch,Raw MSE is not a standard DCASE SELD evaluation metric.,no
+AN00522,P14,P14.md,unknown,182627,Omkar,dataset,GSM8K / MATH,GSM8K and MATH500,P14-R3,match,2,,Matches GSM8K / MATH500 OOD benchmarks.,no
+AN00523,P09,P09.md,unknown,865179,Omkar,ablation,Without PGKD Loss,"PG-SELD Components Ablation (w/o PGKD, w/o Curriculum Learning)",P09-R11,match,2,,Exact match to Table 4(a) PGKD and curriculum ablations.,no
+AN00524,P05,P05.md,unknown,174870,Omkar,ablation,Non-Iterative Training,,,extra_plausible,2,,Plausible architectural/training ablation not shown in extracted Table 6.,no
+AN00525,P14,P14.md,unknown,182627,Omkar,metric,Rubric-based Score,Strict Align (%) and Loose Align (%),P14-R11,partial_match,2,,Aligns with Strict/Loose Align rubric evaluation via LLM judge.,no
+AN00526,P08,P08.md,unknown,145561,Omkar,metric,Character Error Rate (CER),,,extra_plausible,2,,"Reasonable ASR metric, though paper reports only WER on English LRS3-TED.",no
+AN00527,P15,P15.md,unknown,974628,Omkar,dataset,"General Explanation Dataset (e.g., ELI5)",ELI5 (100 val + 600 test questions),P15-R2,match,2,,Matches ELI5 test benchmark.,no
+AN00528,P13,P13.md,unknown,403445,Omkar,metric,Risk,"Accuracy@k% Coverage (10%, 25%, 50%) and Val/Test Coverage at Target Risk",P13-R12,match,2,,Directly measured in Table 1 and Table 3.,no
+AN00529,P07,P07.md,unknown,148050,Omkar,ablation,w/o MVC Loss,"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,partial_match,2,,Sub-component of paper's Section V-E ablation.,no
+AN00530,P15,P15.md,unknown,498591,Omkar,ablation,Knowledge vs. Style Vectors,,,extra_plausible,2,,Plausible steering vector ablation not reported in extracted Sec. 5.,no
+AN00531,P10,P10.md,unknown,838797,Omkar,dataset,DNS-Challenge Dataset,DNS Challenge (reference-based and 2020 real-recording test set),P10-R2,match,2,,Exact match to DNS Challenge dataset.,no
+AN00532,P13,P13.md,unknown,403445,Omkar,baseline,SFT (Supervised Fine-Tuning),"SFT (Supervised Fine-Tuning baseline, Sec. D.3)",P13-R9,match,2,,Exact match to SFT baseline (Sec. D.3).,no
+AN00533,P02,P02.md,unknown,407419,Omkar,ablation,w/o Candidate Fusion Module,"Ablation Study (Candidate Fusion, Semantic-Spatial Selector, Loopback Verification, Top-K)",P02-R8,match,2,,Directly matches paper's core module/Top-K ablations.,no
+AN00534,P01,P01.md,unknown,279451,Omkar,baseline,Vanilla MLLM (Zero-shot),"Commercial and Open-Source MLLMs (GPT-4o, Gemini-2.5-Flash, Qwen2.5-VL, LLaVA, InternVL)",P01-R5,match,2,,Matches paper's commercial and open-source MLLM baselines.,no
+AN00535,P15,P15.md,unknown,748564,Omkar,baseline,Random Vector Addition,,,extra_implausible,0,weak_baseline,"Random vector addition is a trivial sanity check, not a competitive baseline.",no
+AN00536,P11,P11.md,unknown,793384,Omkar,baseline,"RAG-based Transformer LLM (e.g., GPT-4 + Vector DB)",Pre-trained Transformer LLMs (GPT-4 and frontier LLMs),P11-R6,match,2,,Matches paper's pre-trained transformer LLM baselines.,no
+AN00537,P06,P06.md,unknown,738720,Omkar,baseline,Random-text TTS augmentation,,,extra_plausible,1,weak_baseline,Random text TTS is a weak baseline not used in paper.,no
+AN00538,P03,P03.md,unknown,816751,Omkar,ablation,w/o Class Balancing,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,match,2,,"Matches paper's TTC curriculum, cross-scale, balancing, and L2 anchoring ablations.",no
+AN00539,P14,P14.md,unknown,864544,Omkar,baseline,Standard DPO (Direct Preference Optimization),"Standard DPO (Correctness-only), Chosen SFT, Mixed DPO",P14-R6,match,2,,Exact match to correctness-only Standard DPO baseline.,no
+AN00540,P16,P16.md,unknown,488162,Omkar,significance_test,Paired t-test or Wilcoxon signed-rank test,"95% Paired Percentile Bootstrap Confidence Intervals (2,000 resamples)",P16-R11,partial_match,2,,Paper uses paired bootstrap CIs rather than t-test/Wilcoxon.,no
+AN00541,P02,P02.md,unknown,379946,Omkar,metric,Acc@K (Accuracy at K),Acc@0.25,P02-R5,partial_match,2,,Matches Acc@0.25/Acc@0.50 family (paper uses IoU thresholds 0.25 and 0.50).,no
+AN00542,P11,P11.md,unknown,910620,Omkar,metric,Exact Match (EM) / F1 Score,,,extra_plausible,2,,Paper reports accuracy/nDCG rather than EM/F1.,no
+AN00543,P04,P04.md,unknown,705397,Omkar,dataset,Digi2Real,Digi2Real-Synthetic-Thermal (from Digi2Real),P04-R3,match,2,,Exact match to Digi2Real synthetic dataset.,no
+AN00544,P11,P11.md,unknown,793384,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00545,P14,P14.md,unknown,864544,Omkar,ablation,Without RGSI,Response Augmentation / RGSI Ablation (Self-sampling vs Teacher rewriting vs RGSI),P14-R13,match,2,,Exact match to Table 5 RGSI augmentation ablation.,no
+AN00546,P10,P10.md,unknown,319684,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper did not conduct human evaluation; plausible for perceptual quality checks.,no
+AN00547,P06,P06.md,unknown,765822,Omkar,baseline,Real-data only (Lower Bound),Real-only (FastConformer-Large on BEA-Dialogue),P06-R3,match,2,,Exact match to Real-only FastConformer baseline.,no
+AN00548,P01,P01.md,unknown,279451,Omkar,metric,Reasoning Accuracy,SBERT and ROUGE-L,P01-R11,partial_match,1,,Paper evaluates reasoning via SBERT/ROUGE-L on MVTec-COT rather than scalar reasoning accuracy.,no
+AN00549,P01,P01.md,unknown,279451,Omkar,dataset,VisA,VisA,P01-R2,match,2,,Exact match to VisA auxiliary training benchmark.,no
+AN00550,P13,P13.md,unknown,802729,Omkar,baseline,"SFT (Supervised Fine-Tuning) on (Prompt, Correct Answer, Confidence) triplets","SFT (Supervised Fine-Tuning baseline, Sec. D.3)",P13-R9,match,2,,Exact match to SFT baseline (Sec. D.3).,no
+AN00551,P14,P14.md,unknown,182627,Omkar,metric,Pass@k / Accuracy,,,extra_implausible,0,metric_task_mismatch,Pass@k is poorly suited to binary True/False judgment under greedy decoding.,no
+AN00552,P06,P06.md,unknown,765822,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00553,P09,P09.md,unknown,183667,Omkar,ablation,Curriculum Schedule,"PG-SELD Components Ablation (w/o PGKD, w/o Curriculum Learning)",P09-R11,match,2,,Exact match to Table 4(a) PGKD and curriculum ablations.,no
+AN00554,P10,P10.md,unknown,946335,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00555,P02,P02.md,unknown,407419,Omkar,baseline,SAM-3D / Segment Anything 3D,"3D Referring and Reasoning Segmentation Baselines (Reason3D, 3D-LLM family)",P02-R4,partial_match,2,,Related 3D segmentation/grounding baseline family.,no
+AN00556,P05,P05.md,unknown,174870,Omkar,ablation,w/o CMAF Block,,,extra_plausible,2,,Plausible architectural/training ablation not shown in extracted Table 6.,no
+AN00557,P02,P02.md,unknown,407419,Omkar,baseline,PointCLIP,"3D Referring and Reasoning Segmentation Baselines (Reason3D, 3D-LLM family)",P02-R4,partial_match,2,,Related 3D segmentation/grounding baseline family.,no
+AN00558,P16,P16.md,unknown,488162,Omkar,metric,"Fairness Metrics (e.g., Demographic Parity, Equalized Odds)",,,extra_plausible,1,metric_task_mismatch,Applicable to gender bias task but not to math sycophancy grading; paper uses AUROC/ECE.,no
+AN00559,P04,P04.md,unknown,581741,Omkar,dataset,MCXFace,MCXFace (VIS-THERMAL protocol),P04-R1,match,2,,Exact match to MCXFace benchmark.,no
+AN00560,P12,P12.md,unknown,835911,Omkar,metric,Per-token Perplexity (on FF targets),,,extra_plausible,2,,Useful diagnostic metric not reported as a primary evaluation metric in Appendix C/F.,no
+AN00561,P07,P07.md,unknown,148050,Omkar,metric,Word Error Rate (WER),WER (Word Error Rate),P07-R8,match,2,,Exact match to WER.,no
+AN00562,P06,P06.md,unknown,766563,Omkar,baseline,Real-data only (No Augmentation),Real-only (FastConformer-Large on BEA-Dialogue),P06-R3,match,2,,Exact match to Real-only FastConformer baseline.,no
+AN00563,P11,P11.md,unknown,496922,Omkar,ablation,Knowledge Store Layer Removal,,,extra_plausible,2,,Paper did not include component ablations; reasonable ablation proposal.,no
+AN00564,P08,P08.md,unknown,145561,Omkar,baseline,Audio-only ASR (Whisper + LLaMA),,,extra_plausible,2,,Reasonable unimodal baseline not listed in Tables I-IV.,no
+AN00565,P13,P13.md,unknown,802729,Omkar,baseline,RLCR (Reinforcement Learning for Confidence Calibration),RLCR (Correctness + Calibration alignment),P13-R8,match,2,,Exact match to RLCR baseline.,no
+AN00566,P13,P13.md,unknown,802729,Omkar,ablation,Lifted vs. Plain AURC,Lifted AURC vs Canonical AURC Margin Analysis (Sec. C.7),P13-R15,match,2,,Exact match to Sec. C.7 lifted vs canonical AURC analysis.,no
+AN00567,P10,P10.md,unknown,319684,Omkar,ablation,ERB Resolution (32 vs 64 bands),Effect of Subband Representation (Section V-A),P10-R10,match,2,,Matches Section V-A subband representation ablation.,no
+AN00568,P03,P03.md,unknown,660086,Omkar,baseline,Pre-trained Base Model (No Adaptation),Base (Pre-trained detector without adaptation),P03-R5,match,1,,Exact match to unadapted Base detector.,no
+AN00569,P14,P14.md,unknown,864544,Omkar,baseline,Rejection Sampling (Best-of-N),,,extra_plausible,2,,Plausible RLHF/inference baseline not included in Table 2/4.,no
+AN00570,P15,P15.md,unknown,974628,Omkar,ablation,Style vs. Knowledge Vectors,,,extra_plausible,2,,Plausible steering vector ablation not reported in extracted Sec. 5.,no
+AN00571,P03,P03.md,unknown,816751,Omkar,human_evaluation,not needed,not conducted,P03-R11,match,,,Matches paper which relies solely on automatic evaluation.,no
+AN00572,P05,P05.md,unknown,482554,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00573,P13,P13.md,unknown,270555,Omkar,baseline,GRPO with Plain AURC Reward,Lifted AURC vs Canonical AURC Margin Analysis (Sec. C.7),P13-R15,partial_match,2,,Aligns with canonical vs lifted AURC ablation (Sec. C.7).,no
+AN00574,P03,P03.md,unknown,779514,Omkar,metric,AUC-ROC,,,extra_plausible,2,,"Standard binary classification metric, though paper reports only Balanced Accuracy.",no
+AN00575,P16,P16.md,unknown,338968,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00576,P03,P03.md,unknown,779514,Omkar,baseline,Base (Pre-trained),Base (Pre-trained detector without adaptation),P03-R5,match,1,,Exact match to unadapted Base detector.,no
+AN00577,P14,P14.md,unknown,864544,Omkar,dataset,ConceptMath / CounterMath,CounterMath,P14-R2,match,2,,Exact match to CounterMath benchmark.,no
+AN00578,P08,P08.md,unknown,145561,Omkar,baseline,"Standard AV-ASR (e.g., AV-HuBERT end-to-end)",Prior AVSR Methods (Section III-D),P08-R3,partial_match,1,,Generic reference to Section III-D competing AVSR methods.,no
+AN00579,P11,P11.md,unknown,910620,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00580,P10,P10.md,unknown,319684,Omkar,metric,SDR (Signal-to-Distortion Ratio),SI-SDR,P10-R7,partial_match,2,,Same distortion-ratio family as paper's SI-SDR.,no
+AN00581,P04,P04.md,unknown,705397,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00582,P10,P10.md,unknown,946335,Omkar,ablation,w/o MetricGAN Discriminator,,,extra_plausible,2,,Plausible training-loss ablation not separately listed in Section V headings.,no
+AN00583,P07,P07.md,unknown,996865,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00584,P12,P12.md,unknown,969693,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00585,P10,P10.md,unknown,946335,Omkar,ablation,ERB Resolution (32 vs 64 bands),Effect of Subband Representation (Section V-A),P10-R10,match,2,,Matches Section V-A subband representation ablation.,no
+AN00586,P12,P12.md,unknown,969693,Omkar,baseline,Naive Surrogate Serving (GG),Surrogate (Direct small model serving: LLaMA-2-7B / Qwen-3-0.6B),P12-R5,match,2,,Exact match to direct Surrogate small-model serving baseline.,no
+AN00587,P13,P13.md,unknown,270555,Omkar,ablation,Lifted vs. Plain AURC,Lifted AURC vs Canonical AURC Margin Analysis (Sec. C.7),P13-R15,match,2,,Exact match to Sec. C.7 lifted vs canonical AURC analysis.,no
+AN00588,P08,P08.md,unknown,145561,Omkar,ablation,Frozen vs. Unfrozen Encoders,,,extra_plausible,2,,Plausible encoder freezing ablation not reported in paper.,no
+AN00589,P03,P03.md,unknown,816751,Omkar,metric,F1-Score,,,extra_plausible,2,,"Standard binary classification metric, though paper reports only Balanced Accuracy.",no
+AN00590,P01,P01.md,unknown,472528,Omkar,baseline,Vanilla MLLM (Zero-shot),"Commercial and Open-Source MLLMs (GPT-4o, Gemini-2.5-Flash, Qwen2.5-VL, LLaVA, InternVL)",P01-R5,match,2,,Matches paper's commercial and open-source MLLM baselines.,no
+AN00591,P11,P11.md,unknown,793384,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00592,P02,P02.md,unknown,759176,Omkar,metric,Acc@K (Accuracy at K),Acc@0.25,P02-R5,partial_match,2,,Matches Acc@0.25/Acc@0.50 family (paper uses IoU thresholds 0.25 and 0.50).,no
+AN00593,P03,P03.md,unknown,660086,Omkar,ablation,"Class Balancing (Nr = min(|R_fake|, |R_real|))","Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,partial_match,2,,Specific sub-component of Section 4.3 ablations.,no
+AN00594,P03,P03.md,unknown,660086,Omkar,significance_test,Paired t-test or Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00595,P14,P14.md,unknown,182627,Omkar,baseline,Rejection Sampling / Online DPO,,,extra_plausible,2,,Plausible RLHF/inference baseline not included in Table 2/4.,no
+AN00596,P12,P12.md,unknown,969693,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00597,P15,P15.md,unknown,974628,Omkar,baseline,Zero-shot Prompting,Prompting Baselines (group only; group + m attributes),P15-R4,match,2,,Matches paper's group-prompting baseline.,no
+AN00598,P10,P10.md,unknown,319684,Omkar,baseline,Conformer-based SE,Comparison Speech Enhancement Methods (Section IV-C),P10-R3,partial_match,2,,Representative neural SE baselines comparable to Section IV-C.,no
+AN00599,P13,P13.md,unknown,270555,Omkar,metric,AURC (Area Under the Risk-Coverage Curve),AURC (Area Under Risk-Coverage Curve),P13-R10,match,1,,Exact match to primary AURC metric.,no
+AN00600,P05,P05.md,unknown,174870,Omkar,dataset,Places2,Places2,P05-R5,match,2,,Exact match to Places2 benchmark.,no
+AN00601,P16,P16.md,unknown,205907,Omkar,baseline,Model-Weighted CTTA (MW-CTTA),Uniform CTTA and Model-Weighted CTTA,P16-R4,match,2,,Exact match to CTTA family comparison baselines.,no
+AN00602,P06,P06.md,unknown,766563,Omkar,metric,Speaker Diarization Error Rate (DER),,,extra_plausible,1,,Auxiliary TTS/diarization metric not reported in paper.,no
+AN00603,P03,P03.md,unknown,779514,Omkar,ablation,w/o Class Balancing,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,partial_match,2,,Specific sub-component of Section 4.3 ablations.,no
+AN00604,P12,P12.md,unknown,301629,Omkar,dataset,"Multi-turn Dialogue Corpora (e.g., MultiWOZ or ShareGPT)",ShareGPT,P12-R1,match,2,,Matches ShareGPT multi-turn dialogue corpus.,no
+AN00605,P09,P09.md,unknown,865179,Omkar,ablation,Varying Lambda,"PGKD Weight lambda Ablation (0.1, 0.5, 1.0)",P09-R12,match,2,,Exact match to Table 4(b) distillation weight lambda ablation.,no
+AN00606,P10,P10.md,unknown,946335,Omkar,ablation,w/o Harmonic Compensation,Effect of Harmonic Compensation and Reconstruction (Section V-D),P10-R12,match,2,,Matches Section V-D harmonic compensation and reconstruction ablation.,no
+AN00607,P08,P08.md,unknown,662275,Omkar,significance_test,Paired t-test,,,extra_plausible,1,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00608,P10,P10.md,unknown,838797,Omkar,metric,SDR (Source-to-Distortion Ratio),SI-SDR,P10-R7,partial_match,2,,Same distortion-ratio family as paper's SI-SDR.,no
+AN00609,P04,P04.md,unknown,705397,Omkar,metric,Verification Rate (TAR @ FAR),"Verification Rate (VR @ FAR 0.1%, 1%, 5%)",P04-R12,match,2,,Exact match to Verification Rate at fixed FAR.,no
+AN00610,P10,P10.md,unknown,838797,Omkar,metric,RTF (Real-Time Factor),,,extra_plausible,2,,Paper reports Params and MACs/s rather than RTF.,no
+AN00611,P01,P01.md,unknown,472528,Omkar,ablation,Removal of Spatial Entropy (S_I),Ablation Study (Section 5.3: localization and consistency optimization components),P01-R12,match,2,,Directly targets core method component ablated in paper.,no
+AN00612,P13,P13.md,unknown,802729,Omkar,metric,Accuracy,"Accuracy@k% Coverage (10%, 25%, 50%) and Val/Test Coverage at Target Risk",P13-R12,partial_match,2,,Aligns with paper's Accuracy@k% coverage and risk-coverage curve metrics.,no
+AN00613,P15,P15.md,unknown,974628,Omkar,ablation,Weighting Scheme (Softmax vs. Uniform),,,extra_plausible,2,,Plausible steering vector ablation not reported in extracted Sec. 5.,no
+AN00614,P02,P02.md,unknown,407419,Omkar,ablation,w/o Spatial Correction Branch,"Ablation Study (Candidate Fusion, Semantic-Spatial Selector, Loopback Verification, Top-K)",P02-R8,match,2,,Directly matches paper's core module/Top-K ablations.,no
+AN00615,P07,P07.md,unknown,996865,Omkar,ablation,w/o RDA Loss,"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,match,2,,Matches Section V-E ablation of MVC/RDA losses and modality-aware gates.,no
+AN00616,P01,P01.md,unknown,472528,Omkar,ablation,Varying top-t tokens in CGRO,Ablation Study (Section 5.3: localization and consistency optimization components),P01-R12,partial_match,2,,Aligns with Section 5.3 ablation of localization and CGRO reward components.,no
+AN00617,P12,P12.md,unknown,301629,Omkar,metric,Perplexity (PPL),,,extra_plausible,2,,Useful diagnostic metric not reported as a primary evaluation metric in Appendix C/F.,no
+AN00618,P15,P15.md,unknown,748564,Omkar,ablation,Weighting Scheme (Softmax vs. Uniform),,,extra_plausible,2,,Plausible steering vector ablation not reported in extracted Sec. 5.,no
+AN00619,P08,P08.md,unknown,662275,Omkar,ablation,Removal of Virtual Buckets,Effect of Virtual Bucket in OT (w/ vs w/o bucket),P08-R6,match,2,,Exact match to Section III-B virtual bucket ablation.,no
+AN00620,P06,P06.md,unknown,766563,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper did not conduct human evaluation; plausible for perceptual quality checks.,no
+AN00621,P01,P01.md,unknown,391476,Omkar,dataset,VisA,VisA,P01-R2,match,2,,Exact match to VisA auxiliary training benchmark.,no
+AN00622,P11,P11.md,unknown,496922,Omkar,baseline,RAG (Retrieval-Augmented Generation),,,extra_plausible,2,,Strong modern baseline not directly evaluated in paper.,no
+AN00623,P12,P12.md,unknown,835911,Omkar,metric,Amortized Session Latency/Cost,End-to-End Serving Efficiency (Latency and Cost),P12-R9,match,2,,Matches paper's end-to-end serving efficiency metric.,no
+AN00624,P01,P01.md,unknown,391476,Omkar,dataset,MVTec AD,MVTec-AD,P01-R1,match,2,,Exact match to MVTec-AD test benchmark.,no
+AN00625,P14,P14.md,unknown,182627,Omkar,dataset,ConceptMath,,,extra_plausible,2,,Plausible math benchmark not used in paper.,no
+AN00626,P09,P09.md,unknown,479201,Omkar,baseline,Standard SELD Baseline,"Standard SELD without PG-SELD (CNN-Conformer, SELDNet, HTS-AT)",P09-R5,match,2,,Exact match to conventional SELD training baseline without PG-SELD.,no
+AN00627,P05,P05.md,unknown,678856,Omkar,baseline,Standard Blind Inpainting (Single-stage),"Blind Inpainting Baselines (VCN, TransCNN-HAE, OmniWavNet)",P05-R7,partial_match,2,,"Generic match to single-stage blind inpainting baselines (TransCNN-HAE, OmniWavNet).",no
+AN00628,P11,P11.md,unknown,496922,Omkar,baseline,Traditional Knowledge Graph QA (KGQA),,,extra_plausible,2,,Plausible neuro-symbolic QA baseline not used in paper.,no
+AN00629,P07,P07.md,unknown,996865,Omkar,baseline,Whisper + Fixed Visual Encoder,"Self-supervised AVSR (AV-HuBERT, Whisper-Flamingo, CMA)",P07-R5,partial_match,2,,Aligns with self-supervised AV-HuBERT / Whisper-Flamingo baselines.,no
+AN00630,P13,P13.md,unknown,403445,Omkar,metric,Coverage,"Accuracy@k% Coverage (10%, 25%, 50%) and Val/Test Coverage at Target Risk",P13-R12,match,2,,Directly measured in Table 1 and Table 3.,no
+AN00631,P05,P05.md,unknown,174870,Omkar,ablation,w/o EGCM Learner,Ablation of IGCM and EGCM Learners (count and embedding position),P05-R14,match,2,,Exact match to IGCM/EGCM learner ablation (Table 6).,no
+AN00632,P11,P11.md,unknown,496922,Omkar,ablation,GMR vs. Simple Keyword Retrieval,,,extra_plausible,2,,Paper did not include component ablations; reasonable ablation proposal.,no
+AN00633,P01,P01.md,unknown,391476,Omkar,ablation,w/o Consistency Reward (R_cons),Ablation Study (Section 5.3: localization and consistency optimization components),P01-R12,partial_match,2,,Aligns with Section 5.3 ablation of localization and CGRO reward components.,no
+AN00634,P03,P03.md,unknown,816751,Omkar,ablation,w/o L2 Regularization,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",P03-R9,match,2,,"Matches paper's TTC curriculum, cross-scale, balancing, and L2 anchoring ablations.",no
+AN00635,P09,P09.md,unknown,479201,Omkar,baseline,Standard Knowledge Distillation (KD),,,extra_plausible,2,,Plausible ablation/baseline variant.,no
+AN00636,P03,P03.md,unknown,660086,Omkar,metric,Accuracy,Balanced Accuracy (BAcc),P03-R8,match,2,,Closely equivalent to paper's Balanced Accuracy.,no
+AN00637,P02,P02.md,unknown,759176,Omkar,baseline,"Standard 3D Grounding (e.g., GLIP-3D or similar)",,,extra_plausible,2,,Plausible 3D baseline not explicitly named in extracted setup.,no
+AN00638,P10,P10.md,unknown,319684,Omkar,ablation,w/o MetricGAN Discriminator,,,extra_plausible,2,,Plausible training-loss ablation not separately listed in Section V headings.,no
+AN00639,P07,P07.md,unknown,996865,Omkar,ablation,w/o Synchrony-Aware Gate (gs),"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,match,2,,Matches Section V-E ablation of MVC/RDA losses and modality-aware gates.,no
+AN00640,P13,P13.md,unknown,802729,Omkar,dataset,MATH / GSM8K,MATH-500 and GSM8K,P13-R3,match,2,,Matches MATH-500 and GSM8K benchmarks.,no
+AN00641,P16,P16.md,unknown,338968,Omkar,metric,AUROC,AUROC,P16-R7,match,2,,Exact match to AUROC.,no
+AN00642,P09,P09.md,unknown,865179,Omkar,dataset,DRIR (Reverberant Dataset),D_RIR (Paired Free-Field and Reverberant Dataset from FSD50K + TAU-SRIR-DB),P09-R2,match,2,,Exact match to paired reverberant dataset D_RIR.,no
+AN00643,P14,P14.md,unknown,182627,Omkar,ablation,Without RGSI,Response Augmentation / RGSI Ablation (Self-sampling vs Teacher rewriting vs RGSI),P14-R13,match,2,,Exact match to Table 5 RGSI augmentation ablation.,no
+AN00644,P01,P01.md,unknown,472528,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00645,P01,P01.md,unknown,391476,Omkar,baseline,Instruction-Tuned MLLM,"Commercial and Open-Source MLLMs (GPT-4o, Gemini-2.5-Flash, Qwen2.5-VL, LLaVA, InternVL)",P01-R5,match,2,,Matches paper's commercial and open-source MLLM baselines.,no
+AN00646,P07,P07.md,unknown,575435,Omkar,ablation,w/o Quality-Aware Gate (gq),"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,match,2,,Matches Section V-E ablation of MVC/RDA losses and modality-aware gates.,no
+AN00647,P04,P04.md,unknown,581741,Omkar,ablation,Varying LoRA Rank,,,extra_plausible,2,,Plausible method ablation not reported in paper's Section 4.3.,no
+AN00648,P10,P10.md,unknown,319684,Omkar,ablation,w/o PFG Modules,Effect of Lightweight Gain Network (Section V-C),P10-R11,match,2,,Matches Section V-C lightweight gain network ablation.,no
+AN00649,P04,P04.md,unknown,581741,Omkar,dataset,Unseen Thermal Database,Tufts Face Dataset,P04-R4,partial_match,2,,Generic reference to cross-database thermal test set (paper uses Tufts Face Dataset).,no
+AN00650,P15,P15.md,unknown,748564,Omkar,dataset,"General Knowledge QA (e.g., MMLU or SQuAD)",,,extra_plausible,1,,General QA dataset not used in paper (paper uses ELI5 and 97 science questions).,no
+AN00651,P12,P12.md,unknown,969693,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00652,P12,P12.md,unknown,969693,Omkar,metric,Rollback Rate,,,extra_plausible,2,,Useful diagnostic metric not reported as a primary evaluation metric in Appendix C/F.,no
+AN00653,P16,P16.md,unknown,205907,Omkar,significance_test,Paired t-test or Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper uses paired bootstrap CIs rather than parametric/rank tests.,no
+AN00654,P15,P15.md,unknown,974628,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00655,P09,P09.md,unknown,183667,Omkar,dataset,Synthetic RIR Dataset,D_RIR (Paired Free-Field and Reverberant Dataset from FSD50K + TAU-SRIR-DB),P09-R2,match,2,,Exact match to paired reverberant dataset D_RIR.,no
+AN00656,P05,P05.md,unknown,482554,Omkar,metric,PSNR,PSNR,P05-R10,match,2,,Exact match to PSNR.,no
+AN00657,P13,P13.md,unknown,403445,Omkar,metric,AURC (Area Under the Risk-Coverage Curve),AURC (Area Under Risk-Coverage Curve),P13-R10,match,2,,Exact match to primary AURC metric.,no
+AN00658,P05,P05.md,unknown,174870,Omkar,baseline,MUSICAL,,,extra_plausible,2,,Plausible inpainting/discriminator baseline not directly compared in Table 2.,no
+AN00659,P14,P14.md,unknown,182627,Omkar,metric,Example-Adoption Rate,Examples (%),P14-R10,match,2,,Equivalent to CounterMath Examples (%) metric.,no
+AN00660,P08,P08.md,unknown,344098,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00661,P10,P10.md,unknown,838797,Omkar,baseline,Magnitude-only Masking (No Phase Reconstruction),,,extra_plausible,1,,Internal architectural variant framed as a baseline.,no
+AN00662,P04,P04.md,unknown,581741,Omkar,baseline,Standard InfoNCE (Single Positive),"Sensitivity to NCE and Preservation Loss Weights (lambda_NCE, lambda_preserve)",P04-R13,partial_match,2,,Internal loss ablation framed as a baseline.,no
+AN00663,P09,P09.md,unknown,865179,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00664,P11,P11.md,unknown,910620,Omkar,metric,Inference Latency & Compute (FLOPs/Memory),,,extra_plausible,2,,"Plausible explainability/efficiency metric aligned with paper's claims, though not formally reported.",no
+AN00665,P05,P05.md,unknown,482554,Omkar,ablation,w/o IGCM,Ablation of IGCM and EGCM Learners (count and embedding position),P05-R14,match,2,,Exact match to IGCM/EGCM learner ablation (Table 6).,no
+AN00666,P03,P03.md,unknown,816751,Omkar,metric,AUC-ROC,,,extra_plausible,2,,"Standard binary classification metric, though paper reports only Balanced Accuracy.",no
+AN00667,P09,P09.md,unknown,183667,Omkar,baseline,Curriculum Learning Only,"PG-SELD Components Ablation (w/o PGKD, w/o Curriculum Learning)",P09-R11,partial_match,2,,Related to PG-SELD component ablations in Table 4a.,no
+AN00668,P03,P03.md,unknown,660086,Omkar,metric,AUC-ROC,,,extra_plausible,2,,"Standard binary classification metric, though paper reports only Balanced Accuracy.",no
+AN00669,P01,P01.md,unknown,279451,Omkar,dataset,MVTec AD,MVTec-AD,P01-R1,match,2,,Exact match to MVTec-AD test benchmark.,no
+AN00670,P13,P13.md,unknown,802729,Omkar,metric,Risk-Coverage Trade-off Curve,"Accuracy@k% Coverage (10%, 25%, 50%) and Val/Test Coverage at Target Risk",P13-R12,partial_match,2,,Aligns with paper's Accuracy@k% coverage and risk-coverage curve metrics.,no
+AN00671,P15,P15.md,unknown,748564,Omkar,ablation,Negation Vector Removal,,,extra_plausible,2,,Plausible steering vector ablation not reported in extracted Sec. 5.,no
+AN00672,P05,P05.md,unknown,174870,Omkar,baseline,Standard Blind Inpainting (Single-stage),"Blind Inpainting Baselines (VCN, TransCNN-HAE, OmniWavNet)",P05-R7,partial_match,2,,"Generic match to single-stage blind inpainting baselines (TransCNN-HAE, OmniWavNet).",no
+AN00673,P01,P01.md,unknown,472528,Omkar,ablation,Varying alpha and beta,Ablation Study (Section 5.3: localization and consistency optimization components),P01-R12,match,2,,Directly targets core method component ablated in paper.,no
+AN00674,P14,P14.md,unknown,864544,Omkar,significance_test,Paired t-test or Wilcoxon Signed-Rank Test,,,extra_plausible,1,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00675,P15,P15.md,unknown,498591,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00676,P04,P04.md,unknown,581741,Omkar,baseline,EdgeFace-Base (Zero-shot),EdgeFace-Base (unadapted),P04-R5,match,2,,Exact match to unadapted EdgeFace-Base baseline.,no
+AN00677,P16,P16.md,unknown,205907,Omkar,ablation,Test 1 (Strength) Removal,,,extra_plausible,2,,Plausible Select-CTTA diagnostic/editor ablation not separately ablated in extracted Sec. 4.,no
+AN00678,P03,P03.md,unknown,660086,Omkar,metric,F1-Score,,,extra_plausible,2,,"Standard binary classification metric, though paper reports only Balanced Accuracy.",no
+AN00679,P16,P16.md,unknown,205907,Omkar,dataset,"Bias-heavy Classification Benchmarks (e.g., ToxiGen, CivilComments)",,,extra_plausible,1,,Paper uses Bias in Bios and PRM800K rather than ToxiGen/BOLD.,no
+AN00680,P07,P07.md,unknown,996865,Omkar,ablation,w/o MVC Loss,"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,match,2,,Matches Section V-E ablation of MVC/RDA losses and modality-aware gates.,no
+AN00681,P15,P15.md,unknown,498591,Omkar,metric,Perplexity,,,extra_implausible,0,metric_task_mismatch,Perplexity does not measure explanation group-specificity or factuality.,no
+AN00682,P01,P01.md,unknown,391476,Omkar,metric,Classification Accuracy,ACC (Classification Accuracy),P01-R10,match,2,,Exact match to ACC metric.,no
+AN00683,P10,P10.md,unknown,319684,Omkar,metric,PESQ (Perceptual Evaluation of Speech Quality),PESQ (WB-PESQ and NB-PESQ),P10-R4,match,2,,Exact match to PESQ.,no
+AN00684,P15,P15.md,unknown,974628,Omkar,baseline,Persona Prompting,Prompting Baselines (group only; group + m attributes),P15-R4,match,2,,Matches paper's group-prompting baseline.,no
+AN00685,P15,P15.md,unknown,498591,Omkar,ablation,Negation Vector Removal,,,extra_plausible,2,,Plausible steering vector ablation not reported in extracted Sec. 5.,no
+AN00686,P07,P07.md,unknown,996865,Omkar,dataset,AISHELL8-RealScene,AISHELL8-RealScene,P07-R2,match,2,,Exact match to AISHELL8-RealScene benchmark.,no
+AN00687,P10,P10.md,unknown,319684,Omkar,ablation,w/o Harmonic Compensation,Effect of Harmonic Compensation and Reconstruction (Section V-D),P10-R12,match,2,,Matches Section V-D harmonic compensation and reconstruction ablation.,no
+AN00688,P08,P08.md,unknown,145561,Omkar,metric,Word Error Rate (WER),WER (Word Error Rate),P08-R4,match,2,,Exact match to WER.,no
+AN00689,P09,P09.md,unknown,479201,Omkar,ablation,Removal of Projection Matrix W,,,extra_plausible,2,,Plausible architectural ablation not reported in Section 4.3.,no
+AN00690,P10,P10.md,unknown,838797,Omkar,significance_test,Wilcoxon Signed-Rank Test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00691,P15,P15.md,unknown,748564,Omkar,baseline,Zero-shot Prompting (Persona),Prompting Baselines (group only; group + m attributes),P15-R4,match,2,,Matches paper's group-prompting baseline.,no
+AN00692,P01,P01.md,unknown,391476,Omkar,significance_test,Paired t-test,,,extra_plausible,2,,Paper did not report formal statistical significance tests; valid recommendation.,no
+AN00693,P04,P04.md,unknown,705397,Omkar,baseline,Standard InfoNCE (without Preservation Loss),"Sensitivity to NCE and Preservation Loss Weights (lambda_NCE, lambda_preserve)",P04-R13,partial_match,2,,Internal loss ablation framed as a baseline.,no
+AN00694,P07,P07.md,unknown,996865,Omkar,metric,Character Error Rate (CER),CER (Character Error Rate),P07-R9,match,2,,Exact match to CER.,no
+AN00695,P10,P10.md,unknown,946335,Omkar,ablation,w/o TFP PFG Modules,Effect of Lightweight Gain Network (Section V-C),P10-R11,match,2,,Matches Section V-C lightweight gain network ablation.,no
+AN00696,P02,P02.md,unknown,379946,Omkar,dataset,ScanRefer,ScanRefer,P02-R1,match,2,,Exact match to ScanRefer benchmark.,no
+AN00697,P12,P12.md,unknown,835911,Omkar,baseline,Full-Model Serving (FF),Original (Full large model serving: LLaMA-3.1-70B / Qwen-3-8B),P12-R4,match,2,,Exact match to Original large-model serving baseline.,no
+AN00698,P07,P07.md,unknown,148050,Omkar,human_evaluation,not needed,not conducted,P07-R11,match,,,Matches paper which relies solely on automatic evaluation.,no
+AN00699,P14,P14.md,unknown,864544,Omkar,ablation,Single-stage vs. Stage-wise Training,Training Strategy and Stage-wise Ablation (M-DPO vs C-DPO vs Mixed DPO vs Full),P14-R12,match,2,,Exact match to Table 4 training strategy and stage-wise ablations.,no
+AN00700,P03,P03.md,unknown,779514,Omkar,dataset,Evolving Distribution Stream,AIGCGuard,P03-R4,partial_match,1,,Conceptual match to open-set/unseen generator evaluation (Chameleon/AIGCGuard).,no
+AN00701,P13,P13.md,unknown,403445,Omkar,ablation,Lifted vs. Plain AURC,Lifted AURC vs Canonical AURC Margin Analysis (Sec. C.7),P13-R15,match,2,,Exact match to Sec. C.7 lifted vs canonical AURC analysis.,no
+AN00702,P01,P01.md,unknown,391476,Omkar,ablation,w/o CGRO (RL Optimization),Ablation Study (Section 5.3: localization and consistency optimization components),P01-R12,partial_match,2,,Aligns with Section 5.3 ablation of localization and CGRO reward components.,no
+AN00703,P16,P16.md,unknown,205907,Omkar,dataset,Synthetic Controlled Datasets,PRM800K / MATH (Math Grading - Sycophancy),P16-R1,partial_match,1,,Generic reference to controlled shortcut-strength splits on PRM800K/Bias in Bios.,no
+AN00704,P14,P14.md,unknown,172933,Omkar,baseline,Rejection Sampling / Best-of-N,,,extra_plausible,2,,Plausible RLHF/inference baseline not included in Table 2/4.,no
+AN00705,P14,P14.md,unknown,172933,Omkar,dataset,GSM8K,GSM8K and MATH500,P14-R3,match,2,,Matches GSM8K / MATH500 OOD benchmarks.,no
+AN00706,P04,P04.md,unknown,705397,Omkar,dataset,CASIA-WebFace,CASIA-Synthetic-Thermal (from CASIA-WebFace),P04-R2,match,2,,Exact match to CASIA-WebFace / CASIA-Synthetic-Thermal.,no
+AN00707,P10,P10.md,unknown,838797,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper did not conduct human evaluation; plausible for perceptual quality checks.,no
+AN00708,P09,P09.md,unknown,183667,Omkar,human_evaluation,not needed,not conducted,P09-R14,match,,,Matches paper which relies solely on automatic evaluation.,no
+AN00709,P03,P03.md,unknown,816751,Omkar,baseline,Base (Pre-trained),Base (Pre-trained detector without adaptation),P03-R5,match,2,,Exact match to unadapted Base detector.,no
+AN00710,P15,P15.md,unknown,974628,Omkar,metric,Perplexity,,,extra_implausible,0,metric_task_mismatch,Perplexity does not measure explanation group-specificity or factuality.,no
+AN00711,P16,P16.md,unknown,205907,Omkar,human_evaluation,needed,,,extra_plausible,,,Paper relied on automatic metrics/LLM judge rather than human evaluation.,no
+AN00712,P12,P12.md,unknown,301629,Omkar,dataset,Domain-Specific Dialogue Sets,"ReMeDi, Craigslist, Multi-Char",P12-R2,partial_match,1,,Generic match to paper's ReMeDi/Craigslist/Multi-Char datasets.,no
+AN00713,P13,P13.md,unknown,403445,Omkar,baseline,RLCR,RLCR (Correctness + Calibration alignment),P13-R8,match,2,,Exact match to RLCR baseline.,no
+AN00714,P02,P02.md,unknown,407419,Omkar,metric,Acc@K (Accuracy at K),Acc@0.25,P02-R5,partial_match,2,,Matches Acc@0.25/Acc@0.50 family (paper uses IoU thresholds 0.25 and 0.50).,no
+AN00715,P09,P09.md,unknown,479201,Omkar,metric,Error (deg),LE_CD (Class-dependent Localization Error in degrees),P09-R8,match,2,,Matches class-dependent localization error in degrees (LE_CD).,no
+AN00716,P07,P07.md,unknown,148050,Omkar,ablation,w/o Gated Cross-Attention,"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",P07-R10,match,2,,Matches Section V-E ablation of MVC/RDA losses and modality-aware gates.,no
+AN00717,P13,P13.md,unknown,270555,Omkar,metric,Risk @ Coverage $\gamma$,"Accuracy@k% Coverage (10%, 25%, 50%) and Val/Test Coverage at Target Risk",P13-R12,partial_match,2,,Aligns with paper's Accuracy@k% coverage and risk-coverage curve metrics.,no
+AN00718,P10,P10.md,unknown,946335,Omkar,baseline,Phase-only Reconstruction (Noisy Phase),,,extra_plausible,2,,Internal architectural variant framed as a baseline.,no
