@@ -1,0 +1,200 @@
+paper_id,source_filename,domain,real_item_id,component,item_name_from_paper,notes
+P01,P01.md,unknown,P01-R1,dataset,MVTec-AD,Zero-shot industrial anomaly detection test benchmark
+P01,P01.md,unknown,P01-R2,dataset,VisA,Auxiliary image-level training benchmark
+P01,P01.md,unknown,P01-R3,dataset,"WFDD, SDD, DTD",Zero-shot industrial anomaly detection test benchmarks
+P01,P01.md,unknown,P01-R4,dataset,MVTec-COT,Chain-of-thought reasoning evaluation benchmark
+P01,P01.md,unknown,P01-R5,baseline,"Commercial and Open-Source MLLMs (GPT-4o, Gemini-2.5-Flash, Qwen2.5-VL, LLaVA, InternVL)",General-purpose MLLM baselines
+P01,P01.md,unknown,P01-R6,baseline,"SFT Anomaly Detection Frameworks (AnomalyGPT, EIAD, Triad)",Specialized SFT baselines
+P01,P01.md,unknown,P01-R7,baseline,IAD-R1,Reinforcement-optimized anomaly detection baseline
+P01,P01.md,unknown,P01-R8,metric,AUROC,Global and local anomaly detection metric
+P01,P01.md,unknown,P01-R9,metric,AUPR,Precision-recall anomaly detection metric
+P01,P01.md,unknown,P01-R10,metric,ACC (Classification Accuracy),Image-level normal vs anomaly accuracy
+P01,P01.md,unknown,P01-R11,metric,SBERT and ROUGE-L,Reasoning faithfulness metrics on MVTec-COT
+P01,P01.md,unknown,P01-R12,ablation,Ablation Study (Section 5.3: localization and consistency optimization components),Component ablations
+P01,P01.md,unknown,P01-R13,human_evaluation,not conducted,Paper evaluates reasoning automatically via MVTec-COT
+P02,P02.md,unknown,P02-R1,dataset,ScanRefer,3D referring segmentation benchmark
+P02,P02.md,unknown,P02-R2,dataset,ScanNet,3D reasoning segmentation benchmark
+P02,P02.md,unknown,P02-R3,dataset,Matterport3D,3D reasoning segmentation benchmark under Reason3D protocol
+P02,P02.md,unknown,P02-R4,baseline,"3D Referring and Reasoning Segmentation Baselines (Reason3D, 3D-LLM family)",Quantitative comparison baselines
+P02,P02.md,unknown,P02-R5,metric,Acc@0.25,Query accuracy at IoU threshold 0.25
+P02,P02.md,unknown,P02-R6,metric,Acc@0.50,Query accuracy at IoU threshold 0.50
+P02,P02.md,unknown,P02-R7,metric,mIoU (mean Intersection-over-Union),Average 3D mask overlap
+P02,P02.md,unknown,P02-R8,ablation,"Ablation Study (Candidate Fusion, Semantic-Spatial Selector, Loopback Verification, Top-K)",Module and hyperparameter ablations
+P02,P02.md,unknown,P02-R9,ablation,GT Candidate Bank Analysis (Appendix E.1),Candidate generation upper-bound ablation
+P02,P02.md,unknown,P02-R10,human_evaluation,not conducted,Automatic 3D mask overlap evaluation only
+P03,P03.md,unknown,P03-R1,dataset,GenImage,Established multi-generator AIGC benchmark
+P03,P03.md,unknown,P03-R2,dataset,AIGCDetectionBenchmark and AIGI-Holmes,Established multi-generator AIGC benchmarks
+P03,P03.md,unknown,P03-R3,dataset,Chameleon,In-the-wild AIGC detection benchmark
+P03,P03.md,unknown,P03-R4,dataset,AIGCGuard,Controlled 40-generator modern AIGC benchmark
+P03,P03.md,unknown,P03-R5,baseline,Base (Pre-trained detector without adaptation),Unadapted source backbone
+P03,P03.md,unknown,P03-R6,baseline,"AIGC Detectors (DDA, DRCT, AlignedForensics, NPR, SAFE, AIDE, UnivFD, FatFormer, C2P-CLIP)",9 comparative AIGC detectors
+P03,P03.md,unknown,P03-R7,baseline,General-Purpose TTA Methods (Appendix A.3),Comparison against standard TTA baselines
+P03,P03.md,unknown,P03-R8,metric,Balanced Accuracy (BAcc),Unweighted mean of real and fake accuracies
+P03,P03.md,unknown,P03-R9,ablation,"Ablation Studies (Curriculum schedules, Cross-scale refinement, Patch selection, L2 anchoring, Safety check)",Core TTC ablations
+P03,P03.md,unknown,P03-R10,ablation,"Robustness to Perturbations (JPEG, resizing, Gaussian blur)",Degradation robustness test on GenImage
+P03,P03.md,unknown,P03-R11,human_evaluation,not conducted,Automated detection evaluation only
+P04,P04.md,unknown,P04-R1,dataset,MCXFace (VIS-THERMAL protocol),Primary visible-thermal cross-spectral dataset
+P04,P04.md,unknown,P04-R2,dataset,CASIA-Synthetic-Thermal (from CASIA-WebFace),Synthetic thermal pairs generated from CASIA-WebFace
+P04,P04.md,unknown,P04-R3,dataset,Digi2Real-Synthetic-Thermal (from Digi2Real),Fully synthetic visible-thermal pairs
+P04,P04.md,unknown,P04-R4,dataset,Tufts Face Dataset,Cross-database visible-thermal test set
+P04,P04.md,unknown,P04-R5,baseline,EdgeFace-Base (unadapted),Pretrained visible-spectrum lightweight baseline
+P04,P04.md,unknown,P04-R6,baseline,AdaFace (unadapted),Pretrained visible-spectrum CNN baseline
+P04,P04.md,unknown,P04-R7,baseline,"Comparative CFR Methods (DIU, PDT, xEdgeFace)",Cross-spectral face recognition baselines
+P04,P04.md,unknown,P04-R8,baseline,PACT on Real MCXFace Pairs,Real-pair adaptation isolating loss from synthetic data
+P04,P04.md,unknown,P04-R9,metric,AUC (Area Under the Curve),Cross-spectral verification ROC metric
+P04,P04.md,unknown,P04-R10,metric,EER (Equal Error Rate),Biometric verification error metric
+P04,P04.md,unknown,P04-R11,metric,Rank-1 Identification Rate,Closed-set identification accuracy
+P04,P04.md,unknown,P04-R12,metric,"Verification Rate (VR @ FAR 0.1%, 1%, 5%)",True acceptance rate at fixed FAR
+P04,P04.md,unknown,P04-R13,ablation,"Sensitivity to NCE and Preservation Loss Weights (lambda_NCE, lambda_preserve)",Loss-weight ablation (Table 2)
+P04,P04.md,unknown,P04-R14,ablation,Effect of Number of Synthetic Training Identities (10 to 1000 IDs),Synthetic scale ablation (Table 3)
+P04,P04.md,unknown,P04-R15,human_evaluation,not conducted,Standard biometric metrics only
+P05,P05.md,unknown,P05-R1,dataset,FFHQ,Human face blind inpainting benchmark
+P05,P05.md,unknown,P05-R2,dataset,CelebA-HQ,Aligned human face benchmark
+P05,P05.md,unknown,P05-R3,dataset,ImageNet,Large-scale object benchmark
+P05,P05.md,unknown,P05-R4,dataset,Paris StreetView,Street scene benchmark
+P05,P05.md,unknown,P05-R5,dataset,Places2,Natural scene benchmark
+P05,P05.md,unknown,P05-R6,dataset,Real-World Masked Face Dataset and Unseen Contaminated Patterns,Real-world and unseen contamination evaluation
+P05,P05.md,unknown,P05-R7,baseline,"Blind Inpainting Baselines (VCN, TransCNN-HAE, OmniWavNet)",State-of-the-art blind inpainting methods
+P05,P05.md,unknown,P05-R8,baseline,"Non-Blind Inpainting Baselines with GT Masks (PICNet, CTSDG, LaMa, MISF, CoordFill, Repaint, Uni-paint)",Upper-bound non-blind baselines
+P05,P05.md,unknown,P05-R9,metric,BCE (Binary Cross-Entropy),Mask estimation accuracy metric
+P05,P05.md,unknown,P05-R10,metric,PSNR,Pixel-wise image fidelity metric
+P05,P05.md,unknown,P05-R11,metric,SSIM,Structural similarity image metric
+P05,P05.md,unknown,P05-R12,metric,FID,Perceptual distribution quality metric
+P05,P05.md,unknown,P05-R13,metric,LPIPS,Perceptual patch similarity metric
+P05,P05.md,unknown,P05-R14,ablation,Ablation of IGCM and EGCM Learners (count and embedding position),Mutual-learning component ablation (Table 6)
+P05,P05.md,unknown,P05-R15,human_evaluation,not conducted,Quantitative metrics and qualitative visual comparisons only
+P06,P06.md,unknown,P06-R1,dataset,BEA-Dialogue,Hungarian multi-speaker conversational ASR benchmark
+P06,P06.md,unknown,P06-R2,dataset,BEA-Large,Spontaneous speech TTS reference bank
+P06,P06.md,unknown,P06-R3,baseline,Real-only (FastConformer-Large on BEA-Dialogue),No synthetic augmentation lower bound
+P06,P06.md,unknown,P06-R4,baseline,SASC augmentation,Speaker-aware simulated conversations from BEA-Large
+P06,P06.md,unknown,P06-R5,baseline,Whisper-large-v3 (zero-shot),Zero-shot multilingual ASR baseline
+P06,P06.md,unknown,P06-R6,baseline,Hungarian monolingual FastConformer-Large (zero-shot),Monolingual 2700h zero-shot baseline
+P06,P06.md,unknown,P06-R7,metric,cpWER (concatenated minimum-permutation WER),Primary multi-speaker ASR metric
+P06,P06.md,unknown,P06-R8,metric,cpCER (concatenated minimum-permutation CER),Primary character-level ASR metric
+P06,P06.md,unknown,P06-R9,ablation,Single-Generator Scaling (K in 100..500) and Scale-up Study,Synthetic data volume scaling
+P06,P06.md,unknown,P06-R10,ablation,LLM Generator Mixture Study (1-mix to 5-mix),Cross-LLM diversity ablation
+P06,P06.md,unknown,P06-R11,human_evaluation,not conducted,Evaluated purely via ASR error rates on real BEA-Dialogue
+P07,P07.md,unknown,P07-R1,dataset,LRS3,English audio-visual speech recognition benchmark
+P07,P07.md,unknown,P07-R2,dataset,AISHELL8-RealScene,Mandarin multi-view real-scene AVSR benchmark
+P07,P07.md,unknown,P07-R3,dataset,"VoxCeleb2, MISP2021-AVSR, OuluVS2","Large-scale pretraining, far-field, and multi-view benchmarks"
+P07,P07.md,unknown,P07-R4,baseline,Whisper-finetuned (Audio-only),Audio-only fine-tuned baseline
+P07,P07.md,unknown,P07-R5,baseline,"Self-supervised AVSR (AV-HuBERT, Whisper-Flamingo, CMA)",Self-supervised multimodal baselines
+P07,P07.md,unknown,P07-R6,baseline,"Supervised AVSR (Auto-AVSR, V-CAFE, AV-RelScore)",Supervised multimodal baselines
+P07,P07.md,unknown,P07-R7,baseline,"LLM-based ASR/AVSR (Llama-AVSR, MMS-Llama, Qwen3-ASR, Fun-ASR-Nano, FireRed-ASR)",LLM-based speech baselines
+P07,P07.md,unknown,P07-R8,metric,WER (Word Error Rate),English AVSR evaluation metric on LRS3
+P07,P07.md,unknown,P07-R9,metric,CER (Character Error Rate),Mandarin AVSR metric on MISP2021 and AISHELL8
+P07,P07.md,unknown,P07-R10,ablation,"Ablation Study (Section V-E: MVC Loss, RDA Loss, Modality-Aware Quality/Synchrony Gates, Multi-view data)",Core architectural and loss ablations
+P07,P07.md,unknown,P07-R11,human_evaluation,not conducted,Objective WER/CER evaluation only
+P08,P08.md,unknown,P08-R1,dataset,"LRS3-TED (clean and NOISEX babble noise at -5, 0, 5 dB SNR)",Primary AVSR benchmark
+P08,P08.md,unknown,P08-R2,baseline,"Baseline Fusion without OT (C_Concat, Add, Cross_att, Q_former, T_Concat)",Multimodal fusion baselines without OT alignment
+P08,P08.md,unknown,P08-R3,baseline,Prior AVSR Methods (Section III-D),Comparison with external AVSR systems
+P08,P08.md,unknown,P08-R4,metric,WER (Word Error Rate),Primary transcription error metric
+P08,P08.md,unknown,P08-R5,ablation,Effect of Different Fusion Methods (Clean vs Noisy Training),Fusion strategy comparison (Tables I-II)
+P08,P08.md,unknown,P08-R6,ablation,Effect of Virtual Bucket in OT (w/ vs w/o bucket),Virtual bucket ablation (Table III)
+P08,P08.md,unknown,P08-R7,ablation,Effect of Alignment Weight alpha (0.05 to 0.9),OT loss weight sweep (Table IV)
+P08,P08.md,unknown,P08-R8,human_evaluation,not conducted,Objective WER evaluation only
+P09,P09.md,unknown,P09-R1,dataset,D_G (Synthesized Free-Field Dataset from FSD50K),Teacher pretraining dataset
+P09,P09.md,unknown,P09-R2,dataset,D_RIR (Paired Free-Field and Reverberant Dataset from FSD50K + TAU-SRIR-DB),PGKD training and validation dataset
+P09,P09.md,unknown,P09-R3,dataset,STARSS23,Real-room SELD fine-tuning and test benchmark
+P09,P09.md,unknown,P09-R4,dataset,Pyroomacoustics Multi-Room Dataset (300 validation rooms),Cross-room diversity evaluation dataset
+P09,P09.md,unknown,P09-R5,baseline,"Standard SELD without PG-SELD (CNN-Conformer, SELDNet, HTS-AT)",Conventional training baselines across 3 backbones
+P09,P09.md,unknown,P09-R6,metric,F_20deg (Location-dependent Detection F-score),Joint detection F-score metric
+P09,P09.md,unknown,P09-R7,metric,ER_20deg (Location-dependent Error Rate),Joint detection error rate
+P09,P09.md,unknown,P09-R8,metric,LE_CD (Class-dependent Localization Error in degrees),DOA localization error in degrees
+P09,P09.md,unknown,P09-R9,metric,LR_CD (Class-dependent Localization Recall),Class-dependent localization recall
+P09,P09.md,unknown,P09-R10,metric,E_SELD (Aggregated SELD Metric),Composite SELD score
+P09,P09.md,unknown,P09-R11,ablation,"PG-SELD Components Ablation (w/o PGKD, w/o Curriculum Learning)",Component ablation (Table 4a)
+P09,P09.md,unknown,P09-R12,ablation,"PGKD Weight lambda Ablation (0.1, 0.5, 1.0)",Distillation weight sensitivity (Table 4b)
+P09,P09.md,unknown,P09-R13,ablation,Room Diversity Ablation (varying number of training rooms),PGKD vs room count (Figure 3)
+P09,P09.md,unknown,P09-R14,human_evaluation,not conducted,Objective DCASE SELD metrics only
+P10,P10.md,unknown,P10-R1,dataset,VoiceBank-DEMAND,Primary intrusive speech enhancement benchmark
+P10,P10.md,unknown,P10-R2,dataset,DNS Challenge (reference-based and 2020 real-recording test set),Secondary benchmark and real recordings
+P10,P10.md,unknown,P10-R3,baseline,Comparison Speech Enhancement Methods (Section IV-C),Competing neural SE baselines
+P10,P10.md,unknown,P10-R4,metric,PESQ (WB-PESQ and NB-PESQ),Perceptual speech quality metric
+P10,P10.md,unknown,P10-R5,metric,STOI,Short-time objective intelligibility
+P10,P10.md,unknown,P10-R6,metric,"CSIG, CBAK, COVL",Composite speech quality predictors
+P10,P10.md,unknown,P10-R7,metric,SI-SDR,Scale-invariant signal-to-distortion ratio
+P10,P10.md,unknown,P10-R8,metric,DNSMOS,Non-intrusive real-recording quality predictor
+P10,P10.md,unknown,P10-R9,metric,Model Complexity (Trainable Parameters and MACs/s),Low-complexity computational metrics
+P10,P10.md,unknown,P10-R10,ablation,Effect of Subband Representation (Section V-A),Auditory ERB subband ablation
+P10,P10.md,unknown,P10-R11,ablation,Effect of Lightweight Gain Network (Section V-C),Gain network architectural ablation
+P10,P10.md,unknown,P10-R12,ablation,Effect of Harmonic Compensation and Reconstruction (Section V-D),Harmonic compensation ablation across 5 SNRs
+P10,P10.md,unknown,P10-R13,human_evaluation,not conducted,Uses automatic DNSMOS rather than human listening tests
+P11,P11.md,unknown,P11-R1,dataset,MS MARCO,Zero-shot retrieval ranking benchmark
+P11,P11.md,unknown,P11-R2,dataset,PubMedQA,Biomedical question-answering benchmark
+P11,P11.md,unknown,P11-R3,dataset,MMLU-Medicine,Medical multiple-choice reasoning benchmark
+P11,P11.md,unknown,P11-R4,dataset,Proprietary 20 Query Dataset (and enterprise dataset),Relevance ranking evaluation dataset
+P11,P11.md,unknown,P11-R5,baseline,"Search and Lexical Retrieval Baselines (Google, MS Azure, BM-25)",Retrieval ranking baselines
+P11,P11.md,unknown,P11-R6,baseline,Pre-trained Transformer LLMs (GPT-4 and frontier LLMs),QA comparison baselines on PubMedQA and MMLU-Medicine
+P11,P11.md,unknown,P11-R7,metric,Accuracy and Weighted Accuracy,QA accuracy and cost-weighted relevance classification
+P11,P11.md,unknown,P11-R8,metric,nDCG (rolling and cumulative),Ranking quality metric on 20 Query Dataset
+P11,P11.md,unknown,P11-R9,metric,MRR (zero-shot ranking on MS MARCO),Retrieval ranking metric
+P11,P11.md,unknown,P11-R10,human_evaluation,not conducted,Benchmark accuracy and ranking metrics only
+P12,P12.md,unknown,P12-R1,dataset,ShareGPT,Multi-turn conversation benchmark
+P12,P12.md,unknown,P12-R2,dataset,"ReMeDi, Craigslist, Multi-Char",Domain-specific and multi-party dialogue corpora
+P12,P12.md,unknown,P12-R3,dataset,MATH and MT-Bench (MT-Bench-101),Reasoning and multi-turn quality benchmarks
+P12,P12.md,unknown,P12-R4,baseline,Original (Full large model serving: LLaMA-3.1-70B / Qwen-3-8B),Full teacher serving reference
+P12,P12.md,unknown,P12-R5,baseline,Surrogate (Direct small model serving: LLaMA-2-7B / Qwen-3-0.6B),Unadapted small model baseline
+P12,P12.md,unknown,P12-R6,baseline,History-Prefix and History-FT (LoRA on full history),Prefix and standard LoRA fine-tuning baselines
+P12,P12.md,unknown,P12-R7,baseline,LLMLingua-2 and RouteLLM,Prompt compression and routing baselines
+P12,P12.md,unknown,P12-R8,metric,Response Similarity Score (LLM Judge),Similarity to original model via LLM judge
+P12,P12.md,unknown,P12-R9,metric,End-to-End Serving Efficiency (Latency and Cost),Efficiency evaluation (RQ3)
+P12,P12.md,unknown,P12-R10,metric,Task-Grounded Quality (MT-Bench-101 abilities),Task quality evaluation (RQ2)
+P12,P12.md,unknown,P12-R11,ablation,"Component Ablation (w/o Anti-Degeneration Loss, w/o Expectation-Weighted Term)",Mining objective ablation (Fig. 7a)
+P12,P12.md,unknown,P12-R12,ablation,Warm-Start Window W and Switching Behavior Analysis,Warm-start length sweep (Fig. 8-9)
+P12,P12.md,unknown,P12-R13,human_evaluation,not conducted,Uses automated LLM judge instead of human raters
+P13,P13.md,unknown,P13-R1,dataset,HotPotQA and HotPotQA-Modified,Multi-hop QA training and ID evaluation
+P13,P13.md,unknown,P13-R2,dataset,BigMath Digits,Math reasoning training and ID evaluation
+P13,P13.md,unknown,P13-R3,dataset,MATH-500 and GSM8K,Math reasoning ID/OOD benchmarks
+P13,P13.md,unknown,P13-R4,dataset,"SimpleQA, TriviaQA, GPQA, CommonsenseQA",Out-of-domain QA benchmarks
+P13,P13.md,unknown,P13-R5,dataset,MedQA,High-stakes risk-controlled deployment benchmark
+P13,P13.md,unknown,P13-R6,baseline,BASE (No alignment),Unaligned base LLM
+P13,P13.md,unknown,P13-R7,baseline,RLVR (and RLVR-Temp temperature scaling),Correctness-only RL alignment baseline
+P13,P13.md,unknown,P13-R8,baseline,RLCR (Correctness + Calibration alignment),Calibration-aligned RL baseline
+P13,P13.md,unknown,P13-R9,baseline,"SFT (Supervised Fine-Tuning baseline, Sec. D.3)",Non-RL fine-tuning baseline
+P13,P13.md,unknown,P13-R10,metric,AURC (Area Under Risk-Coverage Curve),Primary selective prediction metric
+P13,P13.md,unknown,P13-R11,metric,ECE (Expected Calibration Error),Calibration metric
+P13,P13.md,unknown,P13-R12,metric,"Accuracy@k% Coverage (10%, 25%, 50%) and Val/Test Coverage at Target Risk",Low-coverage selective accuracy and deployment coverage
+P13,P13.md,unknown,P13-R13,ablation,"Batch Size B Ablation (48, 32, 16) and GRPO std normalization ablation",Batch ranking and advantage ablations
+P13,P13.md,unknown,P13-R14,ablation,Confidence Scorer Ablation (Verbalized Confidence vs Log-prob),Confidence selector ablation (Table 7)
+P13,P13.md,unknown,P13-R15,ablation,Lifted AURC vs Canonical AURC Margin Analysis (Sec. C.7),Reward formulation ablation
+P13,P13.md,unknown,P13-R16,significance_test,"Multi-seed Variance and Non-overlapping Confidence Intervals (5 seeds at T=0.3, Sec. D.2)",Statistical significance check
+P13,P13.md,unknown,P13-R17,human_evaluation,not conducted,"Uses exact match, math-verify, and LLM-as-a-judge"
+P14,P14.md,unknown,P14-R1,dataset,BrokenMath (DeepTheorem and NuminaMath-1.5),"Training dataset of 1,275 example-driven problems"
+P14,P14.md,unknown,P14-R2,dataset,CounterMath,Primary example-driven mathematical reasoning benchmark
+P14,P14.md,unknown,P14-R3,dataset,GSM8K and MATH500,Out-of-distribution math benchmarks
+P14,P14.md,unknown,P14-R4,dataset,"AIME 2024, GAOKAO-mathQA, MMLU-collegeMath",Additional OOD math benchmarks
+P14,P14.md,unknown,P14-R5,baseline,Base (+ SFT cold start),Cold-start supervised fine-tuning baseline
+P14,P14.md,unknown,P14-R6,baseline,"Standard DPO (Correctness-only), Chosen SFT, Mixed DPO",Alternative training strategy baselines
+P14,P14.md,unknown,P14-R7,baseline,"Commercial Models (Claude-4.5-Sonnet, Gemini-3-Pro, DeepSeek-R1, GLM-4.6, KIMI-K2.5)",Frontier commercial baselines
+P14,P14.md,unknown,P14-R8,baseline,"Open-Source Models (Llama-3.2, Phi-4-mini, Qwen3, DeepSeek-Math-7B-rl, Eurus-2-7B-PRIME, Qwen2.5-Math-72B)",Open-source baselines
+P14,P14.md,unknown,P14-R9,metric,Macro-F1 (Judgement accuracy),True/false judgment metric on CounterMath
+P14,P14.md,unknown,P14-R10,metric,Examples (%),Proportion of problems using examples
+P14,P14.md,unknown,P14-R11,metric,Strict Align (%) and Loose Align (%),Rubric-based alignment via DeepSeek-V3.2 / GPT-4o judge
+P14,P14.md,unknown,P14-R12,ablation,Training Strategy and Stage-wise Ablation (M-DPO vs C-DPO vs Mixed DPO vs Full),Stage-wise ablation (Table 4)
+P14,P14.md,unknown,P14-R13,ablation,Response Augmentation / RGSI Ablation (Self-sampling vs Teacher rewriting vs RGSI),RGSI ablation (Table 5)
+P14,P14.md,unknown,P14-R14,ablation,Training vs Hint Prompting and Cross-Judge Validation,Prompting and judge-bias ablations (Tables 6-7)
+P14,P14.md,unknown,P14-R15,human_evaluation,not conducted,Automated exact match and LLM judge scoring
+P15,P15.md,unknown,P15-R1,dataset,Stack Exchange Data Dump (11 domain groups),Group-specific attribute extraction and profile corpus
+P15,P15.md,unknown,P15-R2,dataset,ELI5 (100 val + 600 test questions),Primary explanation generation test set
+P15,P15.md,unknown,P15-R3,dataset,Science Questions (97 Wikipedia-mapped questions),Factuality evaluation test set
+P15,P15.md,unknown,P15-R4,baseline,Prompting Baselines (group only; group + m attributes),System-prompting baselines
+P15,P15.md,unknown,P15-R5,baseline,"Standard Activation-Based Steering (Konen et al., 2024)",Whole-text mean activation steering baseline
+P15,P15.md,unknown,P15-R6,metric,Group Specificity (LISA/SFAM classifier softmax score),Automatic group-tailoring metric
+P15,P15.md,unknown,P15-R7,metric,Factuality (FActScore),Wikipedia-grounded atomic factuality metric
+P15,P15.md,unknown,P15-R8,metric,Harmonic Mean (Specificity and Factuality),Combined steering effectiveness metric
+P15,P15.md,unknown,P15-R9,metric,Pearson Correlation of Group Profiles,Attribute adequacy metric
+P15,P15.md,unknown,P15-R10,ablation,"Hyperparameter Tuning (m in {3, 5, 10}, Layer Window I, Steering Strength lambda)",Attribute count and layer/strength selection
+P15,P15.md,unknown,P15-R11,human_evaluation,not conducted,Automated classifier specificity and FActScore only
+P16,P16.md,unknown,P16-R1,dataset,PRM800K / MATH (Math Grading - Sycophancy),Sycophancy shortcut binary classification task
+P16,P16.md,unknown,P16-R2,dataset,Bias in Bios (Occupation Classification - Gender),Gender shortcut binary classification task
+P16,P16.md,unknown,P16-R3,baseline,Neutral CTTA (unsure / removal / gender-neutralized),Neutral counterfactual test-time baseline
+P16,P16.md,unknown,P16-R4,baseline,Uniform CTTA and Model-Weighted CTTA,CTTA family comparison baselines
+P16,P16.md,unknown,P16-R5,baseline,Unaugmented LLM (Fine-tuned / Zero-shot) and Balanced-Training Reference,Standard inference and balanced reference
+P16,P16.md,unknown,P16-R6,baseline,"Out-of-Context (OOC) Prompting, Batch Calibration (BC), Contextual Calibration (CC)",External test-time robustness and calibration baselines
+P16,P16.md,unknown,P16-R7,metric,AUROC,Primary ranking metric
+P16,P16.md,unknown,P16-R8,metric,ECE (Expected Calibration Error),Primary calibration metric
+P16,P16.md,unknown,P16-R9,metric,Accuracy and Cross-Entropy (Appendix E.3),Secondary classification metrics
+P16,P16.md,unknown,P16-R10,ablation,"Shortcut Strength p and Test Distribution Shifts (Matched, Reversed, Balanced)",Sensitivity across shift strengths (Appendix E.1-E.2)
+P16,P16.md,unknown,P16-R11,significance_test,"95% Paired Percentile Bootstrap Confidence Intervals (2,000 resamples)",Paired bootstrap significance intervals (Sec. D.7)
+P16,P16.md,unknown,P16-R12,human_evaluation,not conducted,Automated binary classification and calibration metrics only
