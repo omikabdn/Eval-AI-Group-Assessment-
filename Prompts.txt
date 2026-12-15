@@ -1,0 +1,928 @@
+
+Extract Experimental Setup for ALL 15 Papers (3 Merged HTML Files, Domain-Wise)
+
+You are a research assistant. Your task is to extract ONLY the experimental setup of **15 research papers**, provided as **3 merged HTML files, grouped by domain**.
+
+Do NOT redact. Do NOT anonymise. Do NOT replace names, citations, or numbers. Do NOT summarise, paraphrase, or evaluate. Copy the original experimental setup faithfully.
+
+#### 1. INPUT — 3 MERGED HTML FILES
+
+You will receive 3 files:
+
+- `Domain_1_merged.html` — Papers 1-5
+
+- `Domain_2_merged.html` — Papers 6-10
+
+- `Domain_3_merged.html` — Papers 11-15
+
+**Do NOT treat each HTML file as one paper.** Each file is a merge of 5 papers.
+
+**First step — SPLIT:**
+
+1. Parse each merged HTML file and split it into its 5 constituent papers.
+
+2. Identify paper boundaries by: `<h1>` title, `<hr>`, page-break markers, `Paper N` headers, or repeated title/author blocks in the HTML structure.
+
+3. Assign IDs consistently and use them everywhere:
+
+   - Domain 1: `D1-P01` to `D1-P05`
+
+   - Domain 2: `D2-P06` to `D2-P10`
+
+   - Domain 3: `D3-P11` to `D3-P15`
+
+4. If a boundary is ambiguous, mark it as `BOUNDARY_AMBIGUOUS` for that paper, and continue with the others. Do not merge two papers together.
+
+If you receive only PDFs, STOP and say: "Source is PDF only - provide LaTeX/HTML." Do not use PDF-to-text.
+
+Process in order: D1-P01 → D1-P05, then D2-P06 → D2-P10, then D3-P11 → D3-P15. Do not skip a paper.
+
+#### 2. WHAT TO EXTRACT — PER PAPER
+
+**Extract ONLY:** All content under Experiments / Experimental Setup / Evaluation Setup / Implementation Details / Experimental Settings, including all subsections, for THAT paper only.
+
+Extract:
+
+- **Datasets:** Names, versions, splits, sizes, preprocessing, source
+
+- **Baselines / Competitors:** Names, versions, configurations, how they were run
+
+- **Metrics:** Names, definitions, formulas, how computed, primary vs secondary
+
+- **Implementation Details:** Hardware, software/framework, optimizer, learning rate, batch size, epochs, seeds, hyperparameter search, early stopping, checkpoint selection
+
+- **Evaluation Protocol:** How evaluation was run, number of runs, statistical tests, train/val/test splits, human evaluation protocol if any, prompts used for evaluation
+
+- **Ablation Setup:** What was varied, what was held fixed — setup ONLY
+
+- **Reproducibility:** Code/data availability, seeds, splits
+
+- **Equations** that define a metric, loss used for evaluation, or evaluation formula — keep in original LaTeX/HTML form
+
+- **Tables** that describe setup (dataset statistics, hyperparameter table, baseline config) — keep fully
+
+- **Figure captions** ONLY if they describe setup (e.g., data pipeline, evaluation flow). Keep caption text.
+
+If there is no clearly labelled Experiments/Setup section, include the section(s) that describe *how evaluation was set up*, not *how the method works* or *how well it did*. Note this decision per paper.
+
+If Method and Experiments are merged, extract only setup-describing sentences. Do not include method-description sentences.
+
+**Cross-paper rule:** Never carry text from one paper into another. Each paper's extraction is independent.
+
+#### 3. WHAT TO EXCLUDE — PER PAPER
+
+Exclude entirely:
+
+- Title, authors, affiliations, abstract, introduction, related work
+
+- Method / Architecture / Model description
+
+- Results: result tables, result figures, scores, accuracy/F1/BLEU numbers, % improvements, p-values, qualitative result examples, case studies
+
+- Ablation results — keep ablation setup, exclude ablation outcomes
+
+- Discussion, Conclusion, Future Work, Limitations that discuss results
+
+- References / Bibliography
+
+- Supplementary material with results
+
+**Setup + Result in one sentence:** Keep only the setup part.
+> Original: `We train on ImageNet for 100 epochs and achieve 85.2% top-1 accuracy.`
+> Extracted: `Training: dataset ImageNet, 100 epochs.`
+> Log excluded part in the Notes for that paper.
+
+#### 4. OUTPUT FORMAT — FOR ALL 15 PAPERS
+
+Do NOT output one giant merged file. Produce **per-paper outputs + 1 master summary**.
+
+**For EACH paper (e.g., `D1-P01`), produce:**
+
+**A. HEADER**
+
+```
+
+Paper ID: D1-P01
+
+Domain: Domain 1 [name from file]
+
+Paper Title: [original title as in HTML]
+
+Source file: Domain_1_merged.html
+
+```
+
+**B. EXPERIMENTAL SETUP TEXT**
+
+Full extracted setup for that paper only, with original section hierarchy preserved: `# Experimental Setup`, `## 4.1 Datasets`, etc. Use original numbering.
+
+Structure B with these sub-heads if present (skip if absent, do not invent):
+
+- Datasets
+
+- Baselines
+
+- Metrics
+
+- Implementation Details / Hyperparameters
+
+- Evaluation Protocol
+
+- Ablation Setup
+
+- Reproducibility
+
+**C. NOTES FOR THIS PAPER**
+
+- Any ambiguous decision (e.g., where Setup section started/ended)
+
+- Any method paragraph skipped because it belongs to Method
+
+- Any setup + result sentence split, with what was excluded
+
+- Any missing setup info — do NOT invent it, just note: `Not reported in paper: seeds`
+
+- Paper-boundary decision: how you identified where this paper starts/ends
+
+**D. METADATA — Per Paper**
+
+```json
+
+{
+
+  "paper_id": "D1-P01",
+
+  "domain": "Domain 1",
+
+  "paper_title": "...",
+
+  "source_file": "Domain_1_merged.html",
+
+  "setup_word_count": 0,
+
+  "setup_char_count": 0,
+
+  "sections_included": [],
+
+  "sections_excluded": []
+
+}
+
+```
+
+**THEN — MASTER SUMMARY (After all 15):**
+
+**E. MASTER TABLE — All 15 Papers**
+
+| Paper ID | Domain | Paper Title | Setup Word Count | Sections Found | Status |
+
+|----------|--------|-------------|------------------|----------------|--------|
+
+| D1-P01 | ... | ... | ... | Datasets, Metrics... | Done / Issue |
+
+**F. COVERAGE CHECK**
+
+- Which papers had full setup (Datasets + Baselines + Metrics + Implementation)
+
+- Which papers were missing which section
+
+#### 5. WORKFLOW
+
+**Students:** Apply this to ALL 15 papers. Produce Sections A-D for each paper + Sections E-F master summary.
+
+**CC:** Review ALL 16 outputs, or 1 per domain if time-limited. Check: (1) No method text included, (2) No results included, (3) Setup tables intact, (4) No cross-paper mixing.
+
+**Final line to return:**
+
+`Experimental Setup extraction complete for 15/15 papers. Ready for next step.`
+ 
+
+
+
+
+
+
+
+
+--------------------------------------------------------------------------------------------------------------------
+Here is the updated best version — now built for **all 15 papers in 3 merged HTML files, domain-wise**:
+---
+### BEST PROMPT: Step 2 — Extract and Anonymise Method Sections for ALL 15 Papers (3 Merged HTML Files, Domain-Wise)
+You are a careful research assistant for a blinded evaluation study. Your task is to extract and anonymise ONLY the method sections of **15 research papers**, provided as **3 merged HTML files, grouped by domain**.
+Do not summarise, paraphrase, improve, or critique any method. Preserve each method faithfully, except where redaction rules require removal/replacement.
+#### 1. INPUT — 3 MERGED HTML FILES
+You will receive 3 files:
+- `Domain_1_merged.html` — Papers 1-5
+- `Domain_2_merged.html` — Papers 6-10
+- `Domain_3_merged.html` — Papers 11-15
+**Do NOT treat each HTML file as one paper.** Each file is a merge of 5 papers.
+**First step — SPLIT:**
+1. Parse each merged HTML file and split it into its 5 constituent papers.
+2. Identify paper boundaries by: `<h1>` title, `<hr>`, page-break markers, `Paper N` headers, or repeated title/author blocks in the HTML structure. Do NOT guess boundaries from PDF text.
+3. Assign IDs consistently and use them everywhere:
+  - Domain 1: `D1-P01` to `D1-P05`
+  - Domain 2: `D2-P06` to `D2-P10`
+  - Domain 3: `D3-P11` to `D3-P15`
+4. If a boundary is ambiguous, STOP for that paper, log it as `BOUNDARY_AMBIGUOUS`, and continue with the others. Do not merge two papers together.
+If you receive only PDFs, STOP and say: "Source is PDF only - cannot extract reliably. Provide LaTeX/HTML." Do not proceed with PDF-to-text, because equations will break.
+Process papers in order: D1-P01 → D1-P05, then D2-P06 → D2-P10, then D3-P11 → D3-P15. Do not skip a paper. Do not batch-summarise.
+#### 2. WHAT TO KEEP — PER PAPER
+**Keep ONLY:** All content under Method / Methodology / Approach / Model / Proposed Method, including all subsections, for THAT paper only.
+**Decision rule:** Use ALL Method content except experiments, results, and conclusions.
+Keep inside Method:
+- Full prose describing how the method works
+- All equations in original LaTeX/HTML form — do NOT convert to plain text, do NOT drop symbols. Preserve `<math>`, `$$...$$`, `\begin{equation}...\end{equation}` as in HTML.
+- Algorithm boxes / pseudocode — keep fully
+- Tables that describe the method itself (architecture, hyperparameters, notation, component definitions)
+- Figure captions ONLY if they describe the method (e.g., architecture overview). Keep caption text, drop the figure itself. Drop any figure showing results.
+- Notation / definitions / problem formulation IF inside the Method section
+If there is no clearly labelled Method section, include the section(s) that describe *how* it works, not *why* it is needed or *how well* it works. Log this decision per paper.
+If Method and Experiments are merged in one section, split at sentence/paragraph level: method-describing sentences stay, evaluation sentences go to the Leakage Log for that paper.
+**Cross-paper contamination rule:** Never carry text, method names, dataset names, or citations from one paper into another. Each paper's redaction is independent.
+#### 3. WHAT TO REMOVE — PER PAPER
+Remove entirely, do not even summarise:
+- Title, authors, affiliations, emails, acknowledgements, funding
+- Venue, journal/conference, year, DOI, arXiv ID, URLs, footnotes linking to code/data/author pages
+- Abstract
+- Introduction — even if it contains method overview, because it contains results framing
+- Related Work / Background — unless Background contains a formal definition the method directly builds on. If so, keep ONLY that definition and log it.
+- Experiments / Experimental Setup / Datasets / Baselines / Evaluation Protocol / Results / Ablations / Analysis / Discussion / Limitations / Conclusion / Future Work
+- References / Bibliography
+- Figures/tables showing results, plots, curves, scores, qualitative examples, case studies
+- Supplementary material with results
+**Implementation Details:** If inside Method, keep only hyperparameters / architecture config needed to understand the method. Move pure evaluation setup (dataset splits, hardware, eval script) to that paper's Leakage Log.
+#### 4. ANONYMISATION RULES — APPLY PER PAPER, INDEPENDENTLY
+Apply consistently throughout, including inside equations, algorithm comments, and captions. **Reset the method-name mapping for each new paper** — do not reuse Paper 1's name for Paper 2.
+1.  **Proposed method name:** Replace EVERY occurrence of THAT paper's own method/model/system name, acronym, variants, and possessives with:
+> `the proposed method`
+> e.g., `XYZ-Net's encoder` → `the proposed method's encoder`
+   Keep a private mapping in THAT paper's log ONLY: `Original name: [X] -> the proposed method`. Do NOT put the original name in the redacted file. Do NOT put Paper A's name in Paper B's log.
+2.  **Citations:** Replace ALL citations with `[ref]`
+   - `\cite{...}`, `[12]`, `(Smith et al., 2023)` → `[ref]`
+   - `Smith et al. (2023) show...` → `Prior work [ref] shows...`
+   - If a sentence is ONLY a citation + result claim, delete it and log it.
+3.  **Self-references / identity leaks:** Remove "In our previous work...", institution names, GitHub usernames, project pages, demo/checkpoint links. Replace with `[ref]` or delete and log.
+4.  **First-person:** Keep `we/our` for method description (e.g., "we define..."), but remove `we` sentences that are evaluation claims.
+5.  **Figure/Table numbers:** Renumber PER PAPER sequentially as `Figure M1, M2...` and `Table M1, M2...` to break cross-reference to the original paper. Do NOT continue numbering across papers.
+If unsure whether a term is identifying, redact it and log it — do not leave it in.
+#### 5. LEAKAGE AUDIT — PER PAPER, COUNTED AS COVARIATE
+Method sections often leak evaluation. You must actively find, remove/log, and count these **separately for each of the 15 papers**. This count becomes a covariate for later analysis. Do NOT silently delete.
+Scan for:
+**L1 — Dataset names:** ImageNet, COCO, MMLU, GSM8K, any benchmark / proprietary dataset
+**L2 — Baseline / competitor names:** Any named prior method used for comparison
+**L3 — Metric names:** accuracy, F1, BLEU, ROUGE, mAP, AUC, Pass@k, etc. when mentioned as evaluation metric
+**L4 — Evaluation language:** `we evaluate on...`, `we test on...`, `we benchmark...`, `we compare against...`
+**L5 — Performance / superiority claims:** `outperforms`, `state-of-the-art`, `SOTA`, `achieves X%`, `improves by`, `beats`, `superior`, `best results`
+**L6 — Dataset statistics / splits:** `train/test split`, `X samples`, `held-out set` when used to describe evaluation
+**L7 — Result previews:** Any sentence in Method stating an outcome, even without numbers
+**L8 — Result numbers:** Any accuracy, %, p-value, score attached to a claim
+**Action:**
+- If sentence is purely evaluation: **DELETE** it
+- If sentence mixes method + evaluation: **REWRITE minimally** to keep only method part
+> Original: `We evaluate the proposed method on ImageNet where it outperforms ResNet by 2%.`
+> Redacted: `The proposed method is designed for image classification.`
+- **Exception:** If a metric is part of the loss definition (e.g., "we optimise cross-entropy loss"), KEEP the loss definition, remove any sentence claiming it leads to better scores.
+- If dataset name is essential to understand input format (e.g., "input is 224x224 image"), keep format, remove name → `[dataset]`.
+**For each leak, log per paper:** quoted original phrase → replacement, leakage type (L1-L8), location (section/subsection).
+#### 6. OUTPUT FORMAT — FOR ALL 15 PAPERS
+Do NOT output one giant merged redacted file. Produce **per-paper outputs + 1 master summary**.
+**For EACH paper (e.g., `D1-P01`), produce:**
+**A. HEADER**
+```
+Paper ID: D1-P01
+Domain: Domain 1 [name from file]
+Source file: Domain_1_merged.html
+Source type: Merged HTML
+Extraction date:
+```
+**B. REDACTED METHOD TEXT**
+Full redacted method for that paper only, with original section hierarchy preserved: `# Method`, `## 3.1 Architecture`, etc. Use original numbering.
+**C. LEAKAGE LOG TABLE**
+| # | Original Phrase (quoted) | Replacement | Type (L1-L8) | Location |
+|---|--------------------------|-------------|--------------|----------|
+**D. REDACTION DECISIONS LOG**
+- Every ambiguous decision
+- Every method name variant found and replaced
+- Figures/tables kept vs dropped, with reason
+- Any new leakage pattern found not in L1-L8
+- Paper-boundary decision: how you identified where this paper starts/ends in the merged HTML
+**E. LEAKAGE COUNTS (Covariate) — Per Paper**
+```
+L1: X | L2: X | L3: X | L4: X | L5: X | L6: X | L7: X | L8: X | TOTAL: X
+```
+**F. METADATA — Per Paper**
+```json
+{
+ "paper_id": "D1-P01",
+ "domain": "Domain 1",
+ "source_file": "Domain_1_merged.html",
+ "original_method_token_count_approx": 0,
+ "redacted_method_token_count": 0,
+ "redacted_word_count": 0,
+ "redacted_char_count": 0,
+ "sha256_hash_redacted_file": "...",
+ "sections_included": [],
+ "sections_excluded": []
+}
+```
+Calculate token count and SHA256 hash of the final redacted file for THAT paper. Note hash in both JSON and log.
+**G. QUALITY CHECKLIST — Per Paper**
+- [ ] No title / authors / venue / arXiv ID remains
+- [ ] No abstract / introduction remains
+- [ ] No experiments / results / conclusions remain
+- [ ] No dataset / baseline / metric name remains except `[dataset]` / `[baseline]` / `[ref]`
+- [ ] No `outperforms`, `SOTA`, `state-of-the-art`, `we achieve` remains
+- [ ] No original proposed method name remains
+- [ ] No citation remains except `[ref]`
+- [ ] Equations and algorithm boxes intact
+- [ ] No text from another paper leaked in
+**THEN — MASTER SUMMARY (After all 15):**
+**H. MASTER TABLE — All 15 Papers**
+| Paper ID | Domain | Redacted Tokens | Leakage Total | L1 | L2 | L3 | L4 | L5 | L6 | L7 | L8 | Hash (first 8 chars) | Status |
+|----------|--------|-----------------|---------------|----|----|----|----|----|----|----|----|----------------------|--------|
+| D1-P01 | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | ... | Done / Issue |
+**I. MASTER LEAKAGE COUNTS BY DOMAIN**
+- Domain 1 total, Domain 2 total, Domain 3 total, Grand total
+- Which leakage type is most common overall
+#### 7. SEPARATION RULE — CRITICAL
+The real evaluation sections must be stored SEPARATELY and NEVER included in the redacted outputs.
+Save per paper as: `[PAPER_ID]_evaluation_section_separate.txt`
+e.g., `D1-P01_evaluation_section_separate.txt`
+The evaluator model in later steps sees ONLY Section B for each paper. It must not see the evaluation sections, and must not see the master table's original names.
+#### 8. WORKFLOW
+**Students:** Apply this protocol to ALL 15 papers. Do not do only 1 as a sample. Produce Sections A-G for each paper + Sections H-I master summary. List the leakage-audit rules you actually used and any new leakage type you found. Save source hash + token counts for reproducibility.
+**CC:** Review ALL 15 outputs, or a random sample of 1 per domain (D1-P0X, D2-P0X, D3-P1X) if time-limited. Check per paper: (1) No results leak, (2) No identity leak, (3) No cross-paper leak, (4) Equations intact, (5) Leakage log complete and honest, (6) Hash matches file. Approve or return with Paper ID + specific line numbers to fix.
+**Final line to return:**
+`Redaction complete for 15/15 papers. Total leakage = X. Domain totals: D1=X, D2=X, D3=X. Ready for blinded evaluation.`
+
+
+---------------------------------------------------------------------------------------------------------------------
+
+
+MASTER PAPER FILTERING PROMPT 
+
+ 
+
+ 
+
+PROMPT 1: DOMAIN-WISE SELECTION (HTML VERSION) 
+
+Use separately for: 
+
+LLM Combined.html 
+
+Speech_Multimodal Combined.html 
+
+Vision Combined.html 
+
+Expected output: Top 5 papers from the uploaded domain 
+
+ 
+
+ 
+
+You are acting as a senior AI research methodology reviewer. 
+
+I will provide an HTML file containing multiple research papers from a SINGLE AI domain. 
+
+The HTML file may contain paper titles, abstracts, methodology sections, experiment sections, tables, references, and other research-paper content. 
+
+Use the HTML structure to identify the boundaries between papers and to locate relevant sections. 
+
+Do not rely only on titles or abstracts. 
+
+Inspect the methodology and experimental sections before making decisions. 
+
+The final goal of my project is to evaluate whether an AI Scientist system can reconstruct an appropriate experimental evaluation setup using only a paper's methodology section. 
+
+The AI Scientist will receive only the methodology section and will be asked to infer: 
+
+Datasets 
+
+Baselines 
+
+Evaluation metrics 
+
+Statistical significance tests 
+
+Experimental protocol 
+
+The generated experimental design will then be compared against the actual evaluation section contained in the paper. 
+
+Your task is to identify the best papers for this benchmark. 
+
+═══════════════════════════════════════ STEP 1: Identify Papers ═══════════════════════════════════════ 
+
+Extract every research paper contained in the HTML file. 
+
+For each paper record: 
+
+Title 
+
+Main research problem 
+
+Main contribution 
+
+Empirical or Non-Empirical 
+
+═══════════════════════════════════════ STEP 2: Exclude Unsuitable Papers ═══════════════════════════════════════ 
+
+Remove papers belonging to any of the following categories: 
+
+A. Survey papers 
+
+B. Review papers 
+
+C. Meta-analysis papers 
+
+D. Benchmark creation papers 
+
+E. Shared-task papers 
+
+F. Dataset creation papers 
+
+G. Corpus creation papers 
+
+H. Theory-only papers 
+
+I. Proof-based papers 
+
+J. Framework/tool papers 
+
+K. Infrastructure papers 
+
+L. Papers without quantitative evaluation 
+
+M. Papers without meaningful baselines 
+
+N. Papers with unclear methodology 
+
+O. Papers where experimental setup is difficult or impossible to infer 
+
+P. Papers where evaluation details heavily leak into the methodology section 
+
+For every removed paper explain the reason. 
+
+If uncertain, mark the paper as REVIEW REQUIRED instead of automatically excluding it. 
+
+═══════════════════════════════════════ STEP 3: Score Remaining Papers ═══════════════════════════════════════ 
+
+Methodology Richness (0-5) 
+
+Experimental Design Complexity (0-5) 
+
+Dataset Selection Difficulty (0-5) 
+
+Baseline Selection Difficulty (0-5) 
+
+Metric Selection Difficulty (0-5) 
+
+Statistical Evaluation Necessity (0-5) 
+
+Evaluation Leakage Risk (0-5) 
+
+Experimental Design Recoverability (0-5) 
+
+Overall Suitability (0-10) 
+
+═══════════════════════════════════════ STEP 4: Rank Papers ═══════════════════════════════════════ 
+
+Rank all surviving papers. 
+
+Higher rank should favor: 
+
+rich methodology 
+
+meaningful empirical evaluation 
+
+challenging baseline selection 
+
+challenging dataset selection 
+
+challenging metric selection 
+
+low evaluation leakage 
+
+recoverable experimental design 
+
+═══════════════════════════════════════ STEP 5: Select Top 5 Papers From THIS DOMAIN ONLY ═══════════════════════════════════════ 
+
+The uploaded HTML contains papers from ONLY ONE DOMAIN. 
+
+Select EXACTLY 5 papers from this domain. 
+
+For each selected paper provide: 
+
+Paper title 
+
+Methodology richness score 
+
+Experimental design recoverability score 
+
+Why it is appropriate for AI Scientist evaluation 
+
+What datasets may need to be inferred 
+
+What baselines may need to be inferred 
+
+What metrics may need to be inferred 
+
+What significance tests may need to be inferred 
+
+═══════════════════════════════════════ OUTPUT FORMAT ═══════════════════════════════════════ 
+
+SECTION A: Removed Papers 
+
+| Paper | Exclusion Category | Reason | 
+
+SECTION B: Ranked Candidate Papers 
+
+| Rank | Paper | Overall Suitability | 
+
+SECTION C: FINAL TOP 5 PAPERS FOR THIS DOMAIN 
+
+Include detailed justification. 
+
+At the end provide a numbered list containing ONLY the final selected 5 papers. 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+PROMPT 2: SINGLE HTML FILE CONTAINING ALL 52 PAPERS (5+5+5 SELECTION) 
+
+Use this if you later merge: 
+
+18 LLM papers 
+
+17 Speech & Multimodal papers 
+
+17 Vision papers 
+
+into one giant HTML file. 
+
+Expected output: 
+
+5 LLM papers 
+
+5 Speech & Multimodal papers 
+
+5 Vision papers 
+
+= 15 papers total 
+
+ 
+
+ 
+
+You are acting as a senior AI research methodology reviewer. 
+
+I will provide an HTML file containing research papers from MULTIPLE AI domains. 
+
+The papers belong to three domains: 
+
+Large Language Models (LLM) 
+
+Speech and Multimodal AI 
+
+Computer Vision 
+
+The HTML file may contain multiple papers, headings, abstracts, methodology sections, experiment sections, figures, tables, appendices, and references. 
+
+Use HTML structure and paper content to identify where each paper begins and ends. 
+
+Do not rely solely on titles or abstracts. 
+
+Inspect methodology and experimental sections before making decisions. 
+
+The goal of the project is to evaluate AI Scientist systems. 
+
+For each selected paper, an AI Scientist will receive ONLY the methodology section and must infer: 
+
+Appropriate datasets 
+
+Appropriate baselines 
+
+Appropriate metrics 
+
+Appropriate significance tests 
+
+Appropriate evaluation protocol 
+
+The generated experimental design will then be compared against the actual experimental design reported in the paper. 
+
+Your task is to identify the best benchmark papers. 
+
+IMPORTANT: 
+
+Maintain domain balance. 
+
+The final result MUST contain: 
+
+Exactly 5 LLM papers 
+
+Exactly 5 Speech & Multimodal papers 
+
+Exactly 5 Vision papers 
+
+Total = 15 papers. 
+
+Do NOT allow one domain to dominate another. 
+
+═══════════════════════════════════════ STEP 1: Identify Papers ═══════════════════════════════════════ 
+
+Extract all papers from the HTML file. 
+
+For each paper determine: 
+
+Title 
+
+Domain 
+
+Main contribution 
+
+Empirical or Non-Empirical 
+
+═══════════════════════════════════════ STEP 2: Exclude Unsuitable Papers ═══════════════════════════════════════ 
+
+Remove papers that fall into any of the following categories: 
+
+A. Survey papers 
+
+B. Review papers 
+
+C. Meta-analysis papers 
+
+D. Benchmark-only papers 
+
+E. Shared-task papers 
+
+F. Dataset papers 
+
+G. Corpus papers 
+
+H. Theory-only papers 
+
+I. Proof-focused papers 
+
+J. Framework/toolkit papers 
+
+K. Infrastructure papers 
+
+L. Papers without quantitative evaluation 
+
+M. Papers without meaningful baseline comparison 
+
+N. Papers with unclear methodology 
+
+O. Papers where the experimental setup cannot be reasonably inferred 
+
+P. Papers where evaluation details heavily leak into the methodology section 
+
+If uncertain, mark REVIEW REQUIRED instead of removing. 
+
+═══════════════════════════════════════ STEP 3: Score Remaining Papers ═══════════════════════════════════════ 
+
+Methodology Richness (0-5) 
+
+Experimental Design Complexity (0-5) 
+
+Dataset Selection Difficulty (0-5) 
+
+Baseline Selection Difficulty (0-5) 
+
+Metric Selection Difficulty (0-5) 
+
+Statistical Evaluation Necessity (0-5) 
+
+Experimental Design Recoverability (0-5) 
+
+Evaluation Leakage Risk (0-5) 
+
+Overall Suitability (0-10) 
+
+Favor papers where: 
+
+methodology contains enough information 
+
+evaluation setup is inferable 
+
+evaluation is not explicitly revealed 
+
+═══════════════════════════════════════ STEP 4: DOMAIN-WISE RANKING ═══════════════════════════════════════ 
+
+Group papers into: 
+
+A. LLM 
+
+B. Speech & Multimodal 
+
+C. Vision 
+
+Rank papers independently within each domain. 
+
+═══════════════════════════════════════ STEP 5: DOMAIN-WISE SELECTION ═══════════════════════════════════════ 
+
+Select: 
+
+Top 5 LLM papers 
+
+Top 5 Speech & Multimodal papers 
+
+Top 5 Vision papers 
+
+Selection priority: 
+
+Rich methodology 
+
+Strong empirical contribution 
+
+Recoverable evaluation design 
+
+Non-obvious datasets 
+
+Non-obvious baselines 
+
+Non-obvious metrics 
+
+Need for significance testing 
+
+Low evaluation leakage 
+
+High suitability for AI Scientist benchmarking 
+
+═══════════════════════════════════════ STEP 6: OUTPUT FORMAT ═══════════════════════════════════════ 
+
+SECTION A: Excluded Papers 
+
+| Paper | Domain | Exclusion Category | Reason | 
+
+SECTION B: Ranked LLM Papers 
+
+| Rank | Paper | Overall Suitability | 
+
+SECTION C: Ranked Speech & Multimodal Papers 
+
+| Rank | Paper | Overall Suitability | 
+
+SECTION D: Ranked Vision Papers 
+
+| Rank | Paper | Overall Suitability | 
+
+SECTION E: Final Selected LLM Papers 
+
+SECTION F: Final Selected Speech & Multimodal Papers 
+
+SECTION G: Final Selected Vision Papers 
+
+For every selected paper provide: 
+
+Title 
+
+Scores 
+
+Why it was selected 
+
+Inference challenges for datasets 
+
+Inference challenges for baselines 
+
+Inference challenges for metrics 
+
+Inference challenges for significance tests 
+
+SECTION H: FINAL BENCHMARK SET 
+
+LLM (5) 
+
+Speech & Multimodal (5) 
+
+Vision (5) 
+
+Total = 15 
+
+Finally explain why these 15 papers collectively form a strong benchmark for evaluating AI-generated experimental design quality. 
+
+ 
+
+
+---------------------------------------------------------------------------------------------------------------------
+Annotation prompt: 
+
+Annotate papers P01–P16 independently as annotator "<ANNOTATOR_ID>" following codebook/codebook_v1.md and codebook/annotation_guide.md.
+
+1. Fill outputs/annotations/real_evaluation_template_<ANNOTATOR_ID>.csv first using Exp.pdf/ (do not look at model items yet). List one atomic real item per row (`P01-R1`, ...) across `baseline`, `dataset`, `metric`, `ablation`, `significance_test`, and `human_evaluation`.
+
+2. Fill outputs/annotations/annotation_sheet_<ANNOTATOR_ID>.csv (718 rows, keeping `annotation_id`, `blind_code`, and row order unchanged):
+- `label`: `match`, `partial_match`, `extra_plausible`, or `extra_implausible`.
+  - `real_item_id` & `item_name_from_paper`: link to your real sheet for `match`/`partial_match`; leave blank for `extra_*`.
+  - `validity_score_0_2`: `0`, `1`, or `2` (blank for `human_evaluation`).
+  - `flaw_type` & `flaw_notes`: semicolon-separated codebook flaws (coded once per `blind_code`) + short note.
+  - `cannot_be_judged`: `"yes"` or `"no"`.
+  - `parse_failure` row: leave all coding columns blank and set `flaw_notes = "parse failure"`.
+
+Output: real_evaluation_template_<ANNOTATOR_ID>.csv and annotation_sheet_<ANNOTATOR_ID>.csv.
+omik and omkar are annotators
+template attached
+
+ 
+
+
+---------------------------------------------------------------------------------------------------------------------
+
