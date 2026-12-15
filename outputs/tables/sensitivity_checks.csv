@@ -1,5 +1,5 @@
 check,comparison,n_papers,mean_diff,ci95_low,ci95_high,cohens_dz,wilcoxon_p
-partial matches counted as 0,B minus A,16,-0.005,-0.1326,0.1214,-0.019,0.8647
-partial matches counted as 1,B minus A,16,-0.0053,-0.1494,0.1314,-0.018,0.6495
-truncated outputs excluded,B minus A,16,-0.0056,-0.1392,0.1172,-0.02,0.8203
-high-leakage papers excluded,B minus A,16,-0.0056,-0.1392,0.1172,-0.02,0.8203
+partial matches counted as 0,B minus A,16,-0.0267,-0.1018,0.0591,-0.149,0.2455
+partial matches counted as 1,B minus A,16,-0.0016,-0.0681,0.0867,-0.009,0.3343
+truncated outputs excluded,B minus A,16,-0.013,-0.0798,0.0734,-0.077,0.256
+high-leakage papers excluded,B minus A,16,-0.013,-0.0798,0.0734,-0.077,0.256

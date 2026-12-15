@@ -1,7 +1,7 @@
 role,metric,comparison,n_papers,mean_diff,ci95_low,ci95_high,cohens_dz,wilcoxon_p,holm_p
-primary,F1,B minus A,16,-0.0056,-0.1392,0.1172,-0.02,0.8203,
-primary,Recall,B minus A,16,0.0052,-0.1095,0.1146,0.021,0.7765,
-secondary,F1,C minus A,16,0.0407,-0.0801,0.1642,0.155,0.4954,1.0
-secondary,F1,C minus B,16,0.0463,-0.0828,0.1893,0.161,0.7764,1.0
-secondary,Recall,C minus A,16,0.0417,-0.0677,0.1562,0.173,0.4424,1.0
-secondary,Recall,C minus B,16,0.0365,-0.0833,0.1616,0.143,0.7536,1.0
+primary,F1,B minus A,16,-0.013,-0.0798,0.0734,-0.077,0.256,
+primary,Recall,B minus A,16,-0.0194,-0.0833,0.0654,-0.123,0.0735,
+secondary,F1,C minus A,16,0.0266,-0.0354,0.1214,0.159,0.8613,1.0
+secondary,F1,C minus B,16,0.0396,-0.0137,0.0916,0.362,0.1754,0.5262
+secondary,Recall,C minus A,16,0.0481,-0.0219,0.1516,0.259,0.5076,1.0
+secondary,Recall,C minus B,16,0.0675,0.015,0.117,0.641,0.0408,0.1632

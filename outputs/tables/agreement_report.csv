@@ -1,8 +1,8 @@
 component,n_items,percent_agreement,cohen_kappa,gwet_ac1,krippendorff_alpha_validity
-ablation,173,1.0,,,
-baseline,171,1.0,,,
-dataset,100,1.0,,,
-human_evaluation,46,1.0,,,
-metric,156,1.0,,,
-parse_failure,2,1.0,,,
-significance_test,59,1.0,,,
+ablation,178,0.865,0.767,0.81,-0.017
+baseline,173,0.879,0.811,0.845,0.828
+dataset,102,0.912,0.847,0.876,0.745
+human_evaluation,47,0.936,0.843,0.92,
+metric,156,0.84,0.766,0.792,0.867
+parse_failure,1,1.0,,,
+significance_test,61,0.934,0.465,0.925,-0.052

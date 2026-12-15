@@ -1,2 +1,2 @@
 comparison,n_real_items,both_recovered,only_A,only_B,neither,p_exact
-A vs B,96,15,23,23,35,1.0
+A vs B,199,100,18,19,62,1.0
