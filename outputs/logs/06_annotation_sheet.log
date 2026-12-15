@@ -16,3 +16,6 @@
 2026-12-12 18:56:08,104 WARNING No /workspaces/Eval-AI-Group-Assessment-/data/papers_selected.csv - domains will show as 'unknown'. Fill them in later.
 2026-12-12 18:56:08,134 INFO Wrote 707 blind rows. Sheets for: Omik, Omkar
 2026-12-12 18:56:08,134 INFO Files are in /workspaces/Eval-AI-Group-Assessment-/outputs/annotations. Annotators should do the REAL template first (see the guide).
+2026-12-15 17:26:42,574 WARNING No C:\Users\ABERDEEN\Downloads\FInal RUn\Eval-AI-Group-Assessment--main\data\papers_selected.csv - domains will show as 'unknown'. Fill them in later.
+2026-12-15 17:26:42,771 INFO Wrote 699 blind rows. Sheets for: Omik, Omkar
+2026-12-15 17:26:42,772 INFO Files are in C:\Users\ABERDEEN\Downloads\FInal RUn\Eval-AI-Group-Assessment--main\outputs\annotations. Annotators should do the REAL template first (see the guide).

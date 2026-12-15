@@ -16,3 +16,6 @@
 2026-12-12 18:56:07,502 INFO Checked 96 answers: 92 fully valid, 0 repaired, 4 invalid, 0 cut off.
 2026-12-12 18:56:07,502 INFO Report: /workspaces/Eval-AI-Group-Assessment-/outputs/parsed/validation_report.csv
 2026-12-12 18:56:07,502 INFO Next: python src/06_build_annotation_sheet.py (after the full run) or review the pilot answers first.
+2026-12-15 17:26:42,203 INFO Checked 96 answers: 92 fully valid, 0 repaired, 4 invalid, 0 cut off.
+2026-12-15 17:26:42,203 INFO Report: C:\Users\ABERDEEN\Downloads\FInal RUn\Eval-AI-Group-Assessment--main\outputs\parsed\validation_report.csv
+2026-12-15 17:26:42,203 INFO Next: python src/06_build_annotation_sheet.py (after the full run) or review the pilot answers first.
