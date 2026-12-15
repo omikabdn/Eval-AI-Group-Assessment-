@@ -43,6 +43,10 @@ pip install -r requirements.txt
 
 python src/run_pipeline.py --full    (ensure all P01.md to P16.md) are present in the data/redacted methods before running (takes almost 10-15 mins to complete)
 
+
+If gold_annotations.csv , real_items_gold.csv , annotation_sheet_Omik.csv, annotation_sheet_Omkar.csv are just blank templates in the outputs/annotations  & outputs/gold.
+go to the Anno2COPY and Gold2COPY folder and copy those files from there to the outputs/annotations   outputs/gold
+
 python src/run_pipeline.py --analyze
 
 DONE , Outputs are stored in the Outputs folder
