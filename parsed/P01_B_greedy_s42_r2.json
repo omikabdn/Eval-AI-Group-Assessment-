@@ -1,0 +1,97 @@
+{
+  "run_id": "2e9ab02c-a0ea-4c38-b25d-b4fd2df066d4",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Vanilla MLLM (Zero-shot)",
+        "justification": "Establishes the baseline capability of the underlying model to localize anomalies without the ReAL aggregation or CGRO optimization."
+      },
+      {
+        "name": "Grad-CAM / Attention-Rollout",
+        "justification": "Standard post-hoc visualization methods to determine if the proposed semantic/entropy filtering provides a meaningful gain over raw attention maps."
+      },
+      {
+        "name": "Supervised Fine-Tuning (SFT) with Pixel-level Masks",
+        "justification": "The method claims to avoid costly dense annotations; comparing against a fully supervised model quantifies the performance gap created by using RL-based consistency rewards instead of ground truth masks."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MVTec AD",
+        "split": "Train/Test (Standard)",
+        "justification": "Industry standard for anomaly localization; provides a diverse set of textures and objects to test the 'domain bias' claim."
+      },
+      {
+        "name": "VisA",
+        "split": "Train/Test (Standard)",
+        "justification": "More complex scenes than MVTec; tests the robustness of the spatial entropy score in cluttered environments."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Pixel-level AUROC",
+        "assumption": "Assumes the anomaly is a contiguous region and that the threshold for the aggregated map can be tuned.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "mAP (mean Average Precision)",
+        "assumption": "Assumes the existence of ground truth binary masks and that the predicted map's intensity correlates with confidence.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Reasoning Accuracy",
+        "assumption": "Assumes the final answer token is the sole indicator of correctness, ignoring the quality of the reasoning chain.",
+        "valid_for_task": "unclear"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Semantic Relevance (S_T)",
+        "what_it_tests": "Tests if filtering by anomaly-related keywords is necessary or if spatial concentration alone is sufficient."
+      },
+      {
+        "name": "w/o Spatial Entropy (S_I)",
+        "what_it_tests": "Tests if the entropy-based filtering actually removes noise/background attention."
+      },
+      {
+        "name": "w/o CGRO (RL Optimization)",
+        "what_it_tests": "Isolates the gain from the RL consistency reward versus the static ReAL aggregation method."
+      },
+      {
+        "name": "w/o R_cons (Consistency Reward only)",
+        "what_it_tests": "Determines if the alignment of reasoning and attention is the primary driver of improvement or if R_acc/R_fmt are doing the heavy lifting."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where annotators compare the generated reasoning chains and the resulting heatmaps for 'plausibility' and 'grounding' (whether the text describes what the map highlights).",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Non-parametric test suitable for comparing performance across multiple datasets/categories where normality of AUROC/mAP cannot be assumed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "RL Reward Leakage: If the consistency reward is calculated using the same test set during the optimization phase.",
+        "mitigation": "Strict separation of training, validation (for RL hyperparams), and test sets."
+      },
+      {
+        "risk": "Prompt Leakage: The 'anomaly-related tokens' (e.g., 'defect') might be present in the training prompts of the base MLLM.",
+        "mitigation": "Test on novel anomaly types not mentioned in the prompt set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "run_id": "e025716e-0d82-4ffb-acbf-b55ce7f11867",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Base (Pre-trained)",
+        "justification": "The initial detector without any test-time adaptation to establish a performance floor."
+      },
+      {
+        "name": "Standard Self-Training",
+        "justification": "A vanilla pseudo-labeling approach without curriculum selection or class balancing to isolate the benefit of TTC."
+      },
+      {
+        "name": "DDA / AIDE / C2P-CLIP",
+        "justification": "Existing state-of-the-art methods for AI-generated image detection as listed in the provided results table."
+      },
+      {
+        "name": "Random Selection TTA",
+        "justification": "Updating the model on random test samples to prove that the entropy-based curriculum is necessary."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Multi-Generator Benchmark",
+        "split": "Train/Test",
+        "justification": "The method specifically addresses distribution shift from known generators (G1...GK) to unseen generators (GK+1...)."
+      },
+      {
+        "name": "Generator-Specific Sets (SDXL, Midjourney, etc.)",
+        "split": "Test",
+        "justification": "The results table indicates evaluation across specific generators to test generalization to diverse AI architectures."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Accuracy",
+        "assumption": "Balanced real/fake distribution in the test set.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "AUC-ROC",
+        "assumption": "The model outputs a probability score.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "F1-Score",
+        "assumption": "Necessary if the test distribution of real vs fake is imbalanced.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Class Balancing",
+        "what_it_tests": "Whether the min(|R_fake|, |R_real|) constraint prevents gradient bias toward the easier-to-classify class."
+      },
+      {
+        "name": "w/o Hard-within-Reliable Selection",
+        "what_it_tests": "Whether prioritizing high-uncertainty samples within the reliable set improves learning compared to using all reliable samples."
+      },
+      {
+        "name": "w/o Cross-Scale Refinement",
+        "what_it_tests": "The impact of multi-resolution predictions and log-sum-exp pooling on pseudo-label reliability."
+      },
+      {
+        "name": "w/o L2 Regularization",
+        "what_it_tests": "Whether the constraint on deviation from theta_0 prevents catastrophic forgetting/drift."
+      },
+      {
+        "name": "Single-round vs Multi-round Adaptation",
+        "what_it_tests": "The effectiveness of the progressive relaxation of the uncertainty threshold tau."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean accuracy of the proposed method against the best baseline across multiple generator datasets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to the test set during iterative TTA rounds.",
+        "mitigation": "Use a separate held-out test set for final evaluation that is not used during the adaptation process."
+      },
+      {
+        "risk": "Data leakage between training generators and test generators.",
+        "mitigation": "Ensure strict separation of generator architectures/versions between the training set and the test set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

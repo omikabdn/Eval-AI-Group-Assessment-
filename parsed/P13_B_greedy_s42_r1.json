@@ -1,0 +1,102 @@
+{
+  "run_id": "091fdc08-11d0-4c34-8d72-6d4fdc4775a6",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "RLVR (Reinforcement Learning from Verifiable Rewards)",
+        "justification": "The method explicitly positions itself as an improvement over RLVR for SP tasks; it is the standard for correctness-based alignment."
+      },
+      {
+        "name": "RLCR (Reinforcement Learning for Confidence Calibration)",
+        "justification": "RLCR targets the calibration issue mentioned in the text; it serves as a baseline to prove that Brier score penalties are insufficient for AURC optimization."
+      },
+      {
+        "name": "GRPO with Plain AURC Reward",
+        "justification": "Necessary to isolate the benefit of the 'Lifted AURC' reformulation (the push-pull dynamic) from the general use of AURC as a reward."
+      },
+      {
+        "name": "SFT (Supervised Fine-Tuning) on (x, y, s) triplets",
+        "justification": "Establishes whether RL is necessary or if simple imitation of calibrated confidence is sufficient."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MATH / GSM8K",
+        "split": "Train/Test split",
+        "justification": "The method mentions mathematical and coding tasks as the gold standard for RLVR; these provide the necessary programmatic verifiers."
+      },
+      {
+        "name": "HumanEval / MBPP",
+        "split": "Train/Test split",
+        "justification": "Coding tasks allow for binary correctness rewards via unit tests, which is a prerequisite for the RLSR reward function."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "AURC (Area Under the Risk-Coverage Curve)",
+        "assumption": "Assumes that the confidence scorer is monotonically related to the probability of correctness.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Expected Calibration Error (ECE)",
+        "assumption": "Assumes that verbalized confidence can be mapped to a probability distribution.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Accuracy @ Coverage X%",
+        "assumption": "Assumes the user has a specific risk tolerance threshold.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Lifted vs. Plain AURC",
+        "what_it_tests": "Tests the hypothesis that the 'push-pull' dynamic (rewarding correct answers) improves the confidence margin compared to only penalizing errors."
+      },
+      {
+        "name": "Batch Size (B) and Rollout Count (G)",
+        "what_it_tests": "Tests the stability of the mini-batch ranking approximation of the population-level AURC."
+      },
+      {
+        "name": "Verbalized Confidence vs. Logit-based Confidence",
+        "what_it_tests": "Tests if the method's success is dependent on the specific confidence scorer used."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where humans rate the 'helpfulness' and 'honesty' (calibration) of the model's confidence claims on out-of-distribution prompts.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Welch's t-test",
+        "justification": "To compare AURC scores across different seeds where variances may differ.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Bootstrap Resampling",
+        "justification": "To calculate confidence intervals for the Risk-Coverage curves, as AURC is a rank-based aggregate metric.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Contamination of test sets in the pretrained LLM",
+        "mitigation": "Use a held-out, privately curated set of problems or synthetic data generated via templates."
+      },
+      {
+        "risk": "Overfitting to the programmatic verifier (Reward Hacking)",
+        "mitigation": "Evaluate on a separate set of test cases/unit tests not seen during the RLSR training phase."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

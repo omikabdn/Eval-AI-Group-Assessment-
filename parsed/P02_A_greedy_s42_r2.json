@@ -1,0 +1,97 @@
+{
+  "run_id": "33f92bdd-9a8d-4769-868d-e676097a7e5f",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "3D-LLM",
+        "justification": "A standard baseline for 3D grounding that uses LLMs to reason over 3D scenes."
+      },
+      {
+        "name": "PointCLIP",
+        "justification": "A foundational method for language-conditioned 3D point cloud segmentation/grounding."
+      },
+      {
+        "name": "SAM-3D / Segment Anything 3D",
+        "justification": "To compare the effectiveness of the proposed Candidate Generator and Loopback Verification against general-purpose 3D segmentation models."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "ScanNet",
+        "split": "Train/Val/Test",
+        "justification": "Standard large-scale indoor 3D dataset with semantic annotations suitable for object-level grounding."
+      },
+      {
+        "name": "ScanRefer",
+        "split": "Train/Val/Test",
+        "justification": "The primary benchmark for 3D referring expression comprehension (REC) containing textual instructions and target masks."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "mIoU (mean Intersection over Union)",
+        "assumption": "Measures the overlap between the predicted mask and ground truth.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Acc@K (Accuracy at K)",
+        "assumption": "Measures if the ground truth object is within the Top-K candidates selected by the Semantic-Spatial Selector.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Precision/Recall",
+        "assumption": "Evaluates the quality of the candidate bank and the final mask refinement.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Loopback Verification",
+        "what_it_tests": "Tests the contribution of the mask refinement and reranking stage compared to using the Top-1 candidate directly."
+      },
+      {
+        "name": "w/o Spatial Correction Branch",
+        "what_it_tests": "Tests whether the [LOC] token and spatial geometry actually improve disambiguation over purely semantic [SEG] matching."
+      },
+      {
+        "name": "w/o Candidate Fusion Module",
+        "what_it_tests": "Tests the importance of fusing point-wise features with geometric descriptors (center, bbox) for candidate representation."
+      },
+      {
+        "name": "Varying K in Top-KK",
+        "what_it_tests": "Analyzes the trade-off between computational cost and recall in the candidate selection process."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Annotators review the LLM-generated response sequence and the final predicted mask to assess if the spatial/semantic reasoning aligns with the textual instruction.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in mIoU over baselines is statistically significant across different scenes.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Pre-trained LLM may have seen ScanNet/ScanRefer descriptions during general pre-training.",
+        "mitigation": "Use a held-out test set and evaluate on a diverse set of synthetic or newly collected 3D instructions."
+      },
+      {
+        "risk": "Candidate Generator (pretrained) might be trained on the same dataset as the final evaluation.",
+        "mitigation": "Ensure the Candidate Generator is trained on a disjoint dataset or use a generic 3D segmentation model."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

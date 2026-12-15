@@ -1,0 +1,97 @@
+{
+  "run_id": "2388b63a-c490-43ed-bbdd-148ab41fdda6",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Audio-only Whisper",
+        "justification": "Establishes the performance floor and tests if the visual modality actually adds value or if the model is just relying on the strong pretrained audio encoder."
+      },
+      {
+        "name": "AV-HuBERT + Whisper (Uniform Fusion)",
+        "justification": "A fair comparison to test the 'Modality-Aware Module'. It uses the same backbones but lacks the quality/synchrony gating, isolating the benefit of the adaptive fusion."
+      },
+      {
+        "name": "Standard AVSR (e.g., LipReading-based)",
+        "justification": "Tests the 'MVL Encoder' against standard visual encoders that are not trained for viewpoint invariance."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "AISHELL8-RealScene",
+        "split": "Speaker-independent split (Train/Val/Test)",
+        "justification": "The method claims robustness to real-world scenes; testing on a speaker-independent split is mandatory to ensure the model isn't just memorizing speaker-specific lip patterns."
+      },
+      {
+        "name": "LRS3-TED",
+        "split": "Standard split",
+        "justification": "Necessary to check if the MVL encoder's viewpoint invariance generalizes to other large-scale AVSR datasets beyond the proposed AISHELL8."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "Assumes a 1:1 mapping between predicted tokens and ground truth transcripts.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Character Error Rate (CER)",
+        "assumption": "Assumes character-level accuracy is a proxy for intelligibility.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Real-Time Factor (RTF)",
+        "assumption": "Assumes inference latency is critical for 'intelligent device' interaction mentioned in the text.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o MVC Loss",
+        "what_it_tests": "The impact of the Multi-View Consistency loss on viewpoint invariance."
+      },
+      {
+        "name": "w/o RDA Loss",
+        "what_it_tests": "Whether the contrastive domain alignment is necessary to bridge the gap between simulated and real data."
+      },
+      {
+        "name": "w/o Quality-Aware Gate (gq)",
+        "what_it_tests": "The effectiveness of the reliability estimation in the presence of occlusion/blur."
+      },
+      {
+        "name": "w/o Synchrony-Aware Gate (gs)",
+        "what_it_tests": "The impact of the cross-modal consistency check on reducing modality bias."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing of transcripts from the proposed model vs. baselines, specifically in high-noise/occluded segments of AISHELL8.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon Signed-Rank Test",
+        "justification": "To determine if the WER reduction is statistically significant across different permutation configurations (P1-P5).",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to simulated data: The MVL encoder is trained on simulated views of real data; if the test set contains the same utterances as the simulation training set, the model may memorize the utterance rather than learn invariance.",
+        "mitigation": "Ensure a strict utterance-level split where no utterance used for simulation in training appears in the test set."
+      },
+      {
+        "risk": "Pretraining Leakage: Whisper and AV-HuBERT may have seen similar data during their original large-scale pretraining.",
+        "mitigation": "Report performance on a completely novel, private hold-out set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

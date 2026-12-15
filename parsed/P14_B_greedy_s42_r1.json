@@ -1,0 +1,107 @@
+{
+  "run_id": "82493b57-b219-4800-838c-2a7e8854a3bc",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "SFT (Supervised Fine-Tuning)",
+        "justification": "Establishes a lower bound by training on the same reference-guided data without preference optimization to see if the 'Internalize' phase alone is sufficient."
+      },
+      {
+        "name": "Standard DPO (Direct Preference Optimization)",
+        "justification": "A fair comparison to determine if the 'stage-wise' rubric approach is superior to standard binary preference optimization using the same data."
+      },
+      {
+        "name": "Rejection Sampling / Online DPO",
+        "justification": "Tests whether the RGSI method actually solves the 'ability scarcity' problem better than standard on-policy sampling of correct answers."
+      },
+      {
+        "name": "Stronger Teacher Model (Zero-shot/Few-shot)",
+        "justification": "Determines if the method allows a smaller model to bridge the gap to larger models, as claimed in the text."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "GSM8K / MATH",
+        "split": "Test set",
+        "justification": "Standard benchmarks for mathematical reasoning to evaluate general correctness."
+      },
+      {
+        "name": "ConceptMath / CounterMath",
+        "split": "Test set",
+        "justification": "Specifically mentioned in the text as benchmarks for concept-level reasoning and counterexample construction."
+      },
+      {
+        "name": "Out-of-Distribution (OOD) Math Set",
+        "split": "Hold-out",
+        "justification": "Necessary to verify the claim that there is 'no degradation in general mathematical reasoning ability' (catastrophic forgetting)."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Exact Match (EM) Accuracy",
+        "assumption": "Assumes the final answer is the only indicator of success.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Rubric-based Score (Method-oriented)",
+        "assumption": "Assumes that the presence of example-based reasoning correlates with conceptual understanding.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Pass@k",
+        "assumption": "Assumes that the model's ability to find a correct answer in k attempts reflects its true capability.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "RGSI vs. Direct Reference Copying",
+        "what_it_tests": "Whether regenerating responses in the model's own style (internalization) reduces distribution shift compared to using teacher data directly."
+      },
+      {
+        "name": "Single-stage vs. Stage-wise Training",
+        "what_it_tests": "Whether decomposing learning into 'method-oriented' then 'correctness-oriented' is better than joint optimization."
+      },
+      {
+        "name": "Rubric-based vs. Binary Reward",
+        "what_it_tests": "Whether multi-dimensional signals provide a better gradient than simple correct/incorrect labels."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where experts rate whether the model's use of examples is logically sound and helpful, rather than just 'present'.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Bootstrap Resampling",
+        "justification": "Standard for LLM benchmarks to calculate confidence intervals for accuracy on finite test sets.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean performance of the proposed method against baselines across multiple model scales.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Reference-guided data may contain problems from the test sets of ConceptMath or CounterMath.",
+        "mitigation": "Strict decontamination by filtering training references against test set n-grams."
+      },
+      {
+        "risk": "The 'Internalize' phase might leak the final answer if the reference includes it, turning the task into simple retrieval.",
+        "mitigation": "Ensure the internalization process focuses on the reasoning chain and not just the final token."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

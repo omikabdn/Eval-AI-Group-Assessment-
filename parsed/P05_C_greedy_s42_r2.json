@@ -1,0 +1,125 @@
+{
+  "run_id": "61bddb81-68a2-4202-bed0-7fcc8e1b323f",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard Blind Inpainting (Single-stage)",
+        "justification": "To demonstrate the necessity of the dual-task (mask estimation + inpainting) framework by comparing against models that attempt to inpaint without explicit mask estimation."
+      },
+      {
+        "name": "Sequential Mask-then-Inpaint",
+        "justification": "To prove that the 'Mutual Learning' (CAML) is superior to a simple pipeline where a mask is estimated first and then passed to a frozen inpainter."
+      },
+      {
+        "name": "MUSICAL",
+        "justification": "The method explicitly cites MUSICAL for its discriminator architecture and general approach; it serves as the primary state-of-the-art competitor in blind image inpainting."
+      },
+      {
+        "name": "DeepFill v2 / Partial Convolution",
+        "justification": "Standard benchmarks for image inpainting to establish a performance floor for the reconstruction quality."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Places2",
+        "split": "Train/Val/Test",
+        "justification": "Standard large-scale dataset for scene understanding and inpainting to test the model's ability to handle diverse textures and edges."
+      },
+      {
+        "name": "ImageNet",
+        "split": "Train/Val/Test",
+        "justification": "Essential for evaluating the 'context-aware' capabilities on object-centric images with complex semantic boundaries."
+      },
+      {
+        "name": "Custom Contamination Dataset",
+        "split": "Test",
+        "justification": "Since the method uses specific noise signals (N) and Gaussian smoothing for contamination, a dedicated test set with varying contamination types is needed to test robustness."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "PSNR (Peak Signal-to-Noise Ratio)",
+        "assumption": "Higher values indicate better pixel-level reconstruction accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SSIM (Structural Similarity Index)",
+        "assumption": "Higher values indicate better preservation of structural integrity and luminance.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "FID (Fréchet Inception Distance)",
+        "assumption": "Lower values indicate that the generated distribution of inpainted images is closer to real images.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "mIoU (mean Intersection over Union)",
+        "assumption": "Measures the accuracy of the mask estimation sub-task against the ground truth binary mask M.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "LPIPS (Learned Perceptual Image Patch Similarity)",
+        "assumption": "Lower values indicate better perceptual similarity to the ground truth.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o IGCM Learner",
+        "what_it_tests": "Tests if transferring textures/edges from the inpainting encoder to the mask encoder actually improves mask estimation accuracy."
+      },
+      {
+        "name": "w/o EGCM Learner",
+        "what_it_tests": "Tests if transferring semantic guidance from the mask encoder to the inpainting encoder improves the visual quality of the repair."
+      },
+      {
+        "name": "w/o CMAT Soft Gating",
+        "what_it_tests": "Tests the claim that soft gating eliminates 'unbeneficial features' from the guiding task."
+      },
+      {
+        "name": "w/o CMAF Block",
+        "what_it_tests": "Tests if the adaptive fusion of contaminated vs non-contaminated features reduces the impact of mask estimation errors."
+      },
+      {
+        "name": "Non-Iterative Training",
+        "what_it_tests": "Tests if the alternating update strategy is superior to simultaneous end-to-end training."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Double-blind side-by-side comparison. Annotators are shown the original contaminated image and two results (CAML vs Baseline) and asked to choose which looks more realistic and consistent.",
+      "num_annotators": 10,
+      "agreement_metric": "Cohen's Kappa or Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in PSNR/SSIM over the baseline is statistically significant across the test set.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used for human evaluation scores or FID, as these may not follow a normal distribution.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to specific noise patterns (N) used during training.",
+        "mitigation": "Evaluate on a test set with unseen contamination types (e.g., different noise distributions or real-world artifacts)."
+      },
+      {
+        "risk": "Data leakage between training and validation sets if the same images are used with different masks.",
+        "mitigation": "Ensure a strict image-level split where no image from the training set appears in the test set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

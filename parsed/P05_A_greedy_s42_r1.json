@@ -1,0 +1,102 @@
+{
+  "run_id": "bf900fdc-27bc-4441-a623-c66b7df58bfe",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard Blind Inpainting (Single-stage)",
+        "justification": "To evaluate the gain of the mutual learning framework over a standard encoder-decoder inpainting model without mask estimation guidance."
+      },
+      {
+        "name": "Sequential Mask-then-Inpaint",
+        "justification": "To determine if the iterative mutual learning (CAML) outperforms a simple pipeline where a mask is estimated first and then passed to a fixed inpainter."
+      },
+      {
+        "name": "MUSICAL",
+        "justification": "The method explicitly references MUSICAL for discriminator architecture and implementation details, making it a direct state-of-the-art competitor."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Places2 / ImageNet",
+        "split": "Train/Val/Test",
+        "justification": "Standard large-scale datasets for image inpainting to test generalization across diverse scenes."
+      },
+      {
+        "name": "Custom Contaminated Dataset",
+        "split": "Train/Test",
+        "justification": "Necessary to test the 'blind' aspect using the described Gaussian smoothing and alpha blending contamination process."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "PSNR",
+        "assumption": "Higher is better; measures pixel-level reconstruction accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SSIM",
+        "assumption": "Higher is better; measures structural similarity to ground truth.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "LPIPS",
+        "assumption": "Lower is better; measures perceptual similarity using deep features.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "mIoU (Mask)",
+        "assumption": "Higher is better; measures the accuracy of the mask estimation sub-task.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o IGCM Learner",
+        "what_it_tests": "The contribution of inpainting-guided features to the mask estimation accuracy."
+      },
+      {
+        "name": "w/o EGCM Learner",
+        "what_it_tests": "The contribution of mask-guided features to the final inpainting quality."
+      },
+      {
+        "name": "w/o CMAT Soft Gating",
+        "what_it_tests": "Whether the soft gating mechanism effectively filters unbeneficial guiding features."
+      },
+      {
+        "name": "w/o CMAF Block",
+        "what_it_tests": "The effectiveness of adaptive fusion of contaminated vs non-contaminated features in reducing mask error impact."
+      },
+      {
+        "name": "Non-Iterative Training",
+        "what_it_tests": "The benefit of the alternate update strategy versus simultaneous end-to-end training."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Double-blind side-by-side comparison where users choose the more realistic image between CAML and baselines.",
+      "num_annotators": 10,
+      "agreement_metric": "Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean PSNR/SSIM of CAML against the best baseline across the test set.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to specific contamination patterns (Gaussian/Alpha blending) used in training.",
+        "mitigation": "Test on real-world contaminated images or different noise types not seen during training."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

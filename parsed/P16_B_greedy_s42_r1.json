@@ -1,0 +1,97 @@
+{
+  "run_id": "b10420cb-2efa-4328-9d31-6a9016407299",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Vanilla LLM (Zero-shot/Few-shot)",
+        "justification": "Establishes the performance of the model without any CTTA intervention to quantify the 'bias' or 'dependence' the method aims to remove."
+      },
+      {
+        "name": "Uniform CTTA (Fixed-Weight)",
+        "justification": "Directly tests the claim in Section 3.3 that fixed weights preserve AUROC and serves as the fallback for Select-CTTA."
+      },
+      {
+        "name": "Neutral CTTA (Fixed-Weight)",
+        "justification": "Tests the effectiveness of removing the sensitive attribute entirely versus averaging over it."
+      },
+      {
+        "name": "Model-Weighted CTTA",
+        "justification": "Tests the theoretical optimality claim under assumptions (A1) and (A2) and serves as the primary alternative in Select-CTTA."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Bias-heavy Classification Benchmarks (e.g., BOLD, ToxiGen)",
+        "split": "Train/Test (with held-out test set)",
+        "justification": "The method specifically targets 'proposed method-invariant' predictors, requiring datasets where a sensitive attribute (S) is correlated with the label (Y)."
+      },
+      {
+        "name": "Synthetic Controlled Dataset",
+        "split": "Custom split",
+        "justification": "Necessary to verify Propositions 1-3 by controlling the exact relationship between S, X_Y, and Y to see if Model-Weighted CTTA actually recovers the optimal predictor."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "AUROC",
+        "assumption": "Assumes the ranking of predictions is more important than the absolute probability calibration.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Expected Calibration Error (ECE)",
+        "assumption": "Assumes that the predicted probability reflects the true likelihood of the class.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Fairness Metric (e.g., Demographic Parity or Equalized Odds)",
+        "assumption": "Assumes that 'invariance' to the sensitive attribute S is the primary goal of the method.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Test 1 (Strength) Removal",
+        "what_it_tests": "Whether the strength threshold $\\delta_{str}$ actually prevents unnecessary weight estimation in low-bias regimes."
+      },
+      {
+        "name": "Test 2 (Collapse) Removal",
+        "what_it_tests": "Whether detecting weight collapse is necessary to prevent performance degradation when (A1) or (A2) are violated."
+      },
+      {
+        "name": "Test 3 (Alignment) Removal",
+        "what_it_tests": "Whether the Spearman correlation check is the primary driver for switching to Uniform CTTA in misaligned models."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Expert review of the 'Editor' output to verify Assumption (A2) (Idealized Editor), ensuring edits are fluent and only differ by the sensitive attribute.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon Signed-Rank Test",
+        "justification": "To compare the performance of Select-CTTA against Model-Weighted and Fixed-Weight baselines across multiple datasets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "The 'Editor' might use the labels of the test set to create edits, or the LLM might have seen the test set during pre-training.",
+        "mitigation": "Use a strictly held-out test set and a rule-based or frozen editor that does not have access to test labels."
+      },
+      {
+        "risk": "Select-CTTA uses a 'batch of unlabeled test data' to choose the method; if this batch is used for both selection and evaluation, it is a form of transductive leakage.",
+        "mitigation": "Use a separate validation batch for the diagnostic tests and a disjoint test batch for final evaluation."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "run_id": "c95b9764-5ea5-4038-90a3-361cb1239d6d",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Traditional Masking-based SE (e.g., Conv-TasNet or Wave-U-Net)",
+        "justification": "To compare the proposed ERB-domain gain prediction and harmonic compensation against standard time-domain or STFT-masking architectures."
+      },
+      {
+        "name": "Standard Conformer-based Speech Enhancement",
+        "justification": "Since the method uses a temporal Conformer, a baseline Conformer without the ERB compression and harmonic compensation is needed to isolate the gain of the proposed framework."
+      },
+      {
+        "name": "Phase-aware SE models (e.g., Deep Complex UNet)",
+        "justification": "The method proposes a specific synthesis phase estimation using a minimum-phase cue; comparing against complex-valued networks validates this approach."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "VoiceBank+Demand",
+        "split": "Train/Validation/Test",
+        "justification": "Standard benchmark for speech enhancement involving various noise types and SNR levels."
+      },
+      {
+        "name": "DNS-Challenge Dataset",
+        "split": "Train/Test",
+        "justification": "Large-scale dataset to evaluate the generalization of the ERB-inspired gain network across diverse speakers and environments."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "PESQ (Perceptual Evaluation of Speech Quality)",
+        "assumption": "Higher values indicate better perceptual quality.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "STOI (Short-Time Objective Intelligibility)",
+        "assumption": "Higher values indicate better intelligibility.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SDR (Signal-to-Distortion Ratio)",
+        "assumption": "Higher values indicate lower distortion in the reconstructed waveform.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "RTF (Real-Time Factor)",
+        "assumption": "Lower values indicate better computational efficiency for streaming.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "ERB vs. Linear Frequency",
+        "what_it_tests": "The effect of the auditory-inspired subband representation (K_ERB=32 vs. 64 vs. full linear bins)."
+      },
+      {
+        "name": "Harmonic Compensation Removal",
+        "what_it_tests": "The contribution of the harmonic-location map (Hloc) and harmonic gains (Gh) to the final magnitude."
+      },
+      {
+        "name": "Phase Cue Removal",
+        "what_it_tests": "The impact of the deterministic minimum-phase cue (phi_min) on the synthesis phase reconstruction."
+      },
+      {
+        "name": "MetricGAN Discriminator Removal",
+        "what_it_tests": "Whether the adversarial training objective improves objective scores compared to pure L1/L2 losses."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "MUSHRA or Mean Opinion Score (MOS) test where listeners rate the naturalness and noise suppression of the enhanced audio against clean and noisy references.",
+      "num_annotators": 15,
+      "agreement_metric": "Inter-rater reliability (Cronbach's alpha or ICC)"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in PESQ/STOI over baselines is statistically significant across different test utterances.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to specific noise types in the training set leading to inflated test scores.",
+        "mitigation": "Use a strictly disjoint test set with noise types not seen during training (cross-dataset validation)."
+      },
+      {
+        "risk": "Data leakage if the same speaker appears in both training and testing sets.",
+        "mitigation": "Ensure speaker-independent splitting of the dataset."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard deviation"
+    }
+  }
+}

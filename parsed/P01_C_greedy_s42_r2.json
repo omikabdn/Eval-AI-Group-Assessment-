@@ -1,0 +1,102 @@
+{
+  "run_id": "c44f0f93-7ce1-4cae-9ff7-fd73db5e6edb",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Vanilla MLLM (Zero-shot)",
+        "justification": "Establishes a performance floor to determine if the proposed ReAL and CGRO modules actually improve anomaly localization and reasoning over a base model."
+      },
+      {
+        "name": "Grad-CAM / Attention-Rollout",
+        "justification": "Standard post-hoc visualization methods for MLLMs to compare if the proposed token-filtering and aggregation (ReAL) provide more precise localization than generic attention maps."
+      },
+      {
+        "name": "Supervised Fine-Tuning (SFT) with Pixel-level Masks",
+        "justification": "The method claims to avoid costly dense annotations; comparing against a fully supervised model demonstrates the performance gap and the efficiency of the RL-based consistency reward."
+      },
+      {
+        "name": "RL with Accuracy Reward only (without CGRO)",
+        "justification": "Isolates the effect of the Consistency-Guided Reasoning Optimization (CGRO) by removing the consistency reward while keeping the accuracy and format rewards."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MVTec AD",
+        "split": "Train/Test",
+        "justification": "The gold standard for industrial anomaly detection; provides a wide variety of textures and objects to test the generalization of the reasoning-driven localization."
+      },
+      {
+        "name": "VisA",
+        "split": "Train/Test",
+        "justification": "Contains more complex scenes and multiple anomalies per image, which tests the ability of the ReAL module to handle multiple concentrated attention regions."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "mAP (mean Average Precision)",
+        "assumption": "The output is a pixel-level anomaly map compared against ground truth masks.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "AUROC (Area Under the ROC Curve)",
+        "assumption": "The model produces a probability map for anomaly presence per pixel.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Reasoning Accuracy",
+        "assumption": "The model's final answer (Normal/Anomalous) is compared to the ground truth label.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Jaccard Index (Consistency)",
+        "assumption": "Measures the overlap of attention maps across top-t reasoning tokens as defined in the method.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Semantic Relevance (S_T)",
+        "what_it_tests": "Tests if filtering tokens based on textual relevance to 'defect/abnormal' is necessary for accurate localization."
+      },
+      {
+        "name": "w/o Spatial Entropy (S_I)",
+        "what_it_tests": "Tests if the concentration of attention is a valid proxy for anomaly localization versus dispersed attention."
+      },
+      {
+        "name": "w/o Format Reward (R_fmt)",
+        "what_it_tests": "Tests if the structural constraint (reasoning then answer) is necessary for the RL process to converge."
+      },
+      {
+        "name": "Varying t (Top-t tokens)",
+        "what_it_tests": "Determines the sensitivity of the consistency reward to the number of reasoning tokens selected for the Jaccard Index calculation."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where annotators compare the generated reasoning chains and the resulting heatmaps of the proposed method vs. baselines for 'Interpretability' and 'Faithfulness' (does the text actually describe the highlighted region?).",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in mAP and Accuracy over the RL-baseline is statistically significant across different dataset categories.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Data leakage if the MLLM was pre-trained on industrial datasets like MVTec AD.",
+        "mitigation": "Evaluate on a completely novel domain or a held-out set of products not present in common MLLM training corpora."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

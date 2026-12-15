@@ -1,0 +1,88 @@
+{
+  "run_id": "096b806b-de1e-4917-88f1-4fa9cb8d01b2",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Real-data only training",
+        "justification": "Establishes the lower bound performance without any synthetic augmentation to quantify the actual gain from the proposed pipeline."
+      },
+      {
+        "name": "Random text-to-speech (TTS) augmentation",
+        "justification": "Comparing against synthetic audio generated from random text (not LLM-generated conversational dialogues) tests if the 'conversational' nature of the text is what provides the benefit."
+      },
+      {
+        "name": "Standard LLM-generated text (without metadata conditioning)",
+        "justification": "Tests whether the specific metadata-conditioned prompting (age, gender, occupation) actually improves the diversity and quality of the synthetic set compared to generic dialogue generation."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Hungarian Conversational Speech Corpus",
+        "split": "Train/Val/Test (Standard split)",
+        "justification": "The method is instantiated for Hungarian; a held-out real-world test set is mandatory to ensure the synthetic data generalizes to real human speech."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "Assumes that the primary goal is transcription accuracy and that the synthetic data helps the model handle conversational disfluencies.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Speaker-Attributed WER",
+        "assumption": "Assumes the model must correctly identify who is speaking; misleading if the synthetic data creates a speaker bias that doesn't exist in real data.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Fréchet Audio Distance (FAD)",
+        "assumption": "Assumes that the distribution of synthetic audio should match real audio; misleading if the TTS quality is high but the conversational dynamics are unnatural.",
+        "valid_for_task": "unclear"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Removal of Metadata Conditioning",
+        "what_it_tests": "Whether the specific speaker metadata (age, gender, occupation) contributes to the robustness of the final model."
+      },
+      {
+        "name": "Removal of Exemplar Dialogue",
+        "what_it_tests": "Whether the few-shot prompting (exemplar) is necessary for the structural integrity of the generated conversations."
+      },
+      {
+        "name": "Synthetic-only training",
+        "what_it_tests": "The degree to which the model relies on real data versus the synthetic augmentation (upper bound of synthetic utility)."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where native Hungarian speakers rate the 'naturalness' and 'conversational flow' of LLM-generated dialogues vs. real dialogues.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon signed-rank test",
+        "justification": "To determine if the improvement in WER using synthetic augmentation is statistically significant across multiple folds or seeds.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "LLM Training Data Overlap",
+        "mitigation": "Check if the LLM used for dialogue generation was trained on the same real-world dataset used for testing (data contamination)."
+      },
+      {
+        "risk": "TTS Overfitting",
+        "mitigation": "Ensure the TTS system is not conditioned on specific real-speaker embeddings from the test set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

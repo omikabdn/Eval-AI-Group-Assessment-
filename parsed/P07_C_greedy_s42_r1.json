@@ -1,0 +1,110 @@
+{
+  "run_id": "56111851-f25e-4d14-921e-545a97ed9f6b",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Audio-only Whisper",
+        "justification": "Establishes the performance floor using only the acoustic modality to quantify the actual gain provided by the visual stream."
+      },
+      {
+        "name": "AV-HuBERT + Whisper (Naive Fusion)",
+        "justification": "A baseline using the same front-ends but without the MVL encoder or Modality-Aware Module, testing the necessity of the proposed architectural improvements."
+      },
+      {
+        "name": "Standard AVSR (e.g., AV-HuBERT end-to-end)",
+        "justification": "Compares the proposed Whisper-based hybrid approach against state-of-the-art end-to-end audio-visual speech recognition models."
+      },
+      {
+        "name": "Fixed-Weight Fusion",
+        "justification": "Replaces the modality-aware gates with a learnable static scalar to prove that dynamic, frame-level gating is superior to global weighting."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "AISHELL8-RealScene",
+        "split": "Train/Val/Test (by speaker)",
+        "justification": "The primary dataset introduced in the text, specifically designed for real-world noise, multi-view variability, and diverse permutations (P1-P5)."
+      },
+      {
+        "name": "LRS3-TED",
+        "split": "Train/Test",
+        "justification": "A standard benchmark for AVSR to evaluate the generalizability of the MVL encoder and Modality-Aware Module on large-scale, in-the-wild data."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "Standard metric for ASR; assumes a reference transcript is available.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Character Error Rate (CER)",
+        "assumption": "Useful for languages like Chinese (implied by AISHELL) where word segmentation is ambiguous.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Real-Time Factor (RTF)",
+        "assumption": "Measures inference efficiency, critical for the 'intelligent device' use case mentioned.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o MVC Loss",
+        "what_it_tests": "The impact of the Multi-View Consistency loss on viewpoint invariance."
+      },
+      {
+        "name": "w/o RDA Loss",
+        "what_it_tests": "The effectiveness of the Representation Domain Alignment loss in bridging the gap between simulated and real data."
+      },
+      {
+        "name": "w/o Quality-Aware Gate (gq)",
+        "what_it_tests": "Whether the model can still handle occlusions and blur without the reliability gate."
+      },
+      {
+        "name": "w/o Synchrony-Aware Gate (gs)",
+        "what_it_tests": "The importance of cross-modal consistency in preventing modality bias during noisy conditions."
+      },
+      {
+        "name": "w/o Gated Cross-Attention",
+        "what_it_tests": "Whether the gated injection into the Whisper decoder is more stable than standard concatenation or addition."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Experts review the transcripts of the most 'difficult' samples (P4, P5 permutations) to determine if errors are due to acoustic noise or visual ambiguity, validating the gating logic.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the WER of the proposed method against the strongest baseline across different dataset subsets (P1-P5).",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used if the error rate distributions are non-normal, ensuring the improvement is statistically significant.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to simulated data in MVL encoder",
+        "mitigation": "Strict separation of real-world test sets from the simulated data used during the MVC and RDA training phases."
+      },
+      {
+        "risk": "Speaker overlap between train and test",
+        "mitigation": "Ensure speaker-independent splitting for the AISHELL8-RealScene dataset."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

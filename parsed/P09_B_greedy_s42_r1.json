@@ -1,0 +1,97 @@
+{
+  "run_id": "d2dac492-75d9-4bca-b795-6e79f86624e2",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard SELD (No KD)",
+        "justification": "Establishes the performance floor of a model trained only on reverberant data without physics-guided regularization."
+      },
+      {
+        "name": "Free-Field Only Model",
+        "justification": "Tests the upper bound of performance in ideal conditions and verifies if the student actually learns to generalize to reverberation."
+      },
+      {
+        "name": "Standard Knowledge Distillation (Non-Physics)",
+        "justification": "Determines if the gain comes from the specific physics-guided pairing (rev/ff) or simply from having a teacher model."
+      },
+      {
+        "name": "Multi-ACCDOA Baseline",
+        "justification": "Ensures the proposed architecture is compared against the state-of-the-art for the specific coordinate system used."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Synthetic RIR Dataset (D_RIR)",
+        "split": "Train/Val/Test (by room geometry/materials)",
+        "justification": "Necessary to evaluate if the model generalizes to unseen room acoustics, not just unseen sources."
+      },
+      {
+        "name": "Real-world SELD Dataset",
+        "split": "Train/Test",
+        "justification": "Crucial to verify if the physics-guided approach (based on synthetic free-field models) translates to real-world acoustic environments."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Error in DOA (Degrees)",
+        "assumption": "Assumes a linear relationship between angular error and performance; may be misleading if errors are clustered around 0/360 degrees.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "F1-Score (Event Detection)",
+        "assumption": "Assumes balanced classes or that precision/recall trade-off is equally weighted; misleading if event activity is extremely sparse.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Cosine Similarity (Feature Alignment)",
+        "assumption": "Assumes that alignment in latent space correlates with task performance; misleading if the projection matrix W overfits the alignment without improving SELD accuracy.",
+        "valid_for_task": "unclear"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Removal of Projection Matrix W",
+        "what_it_tests": "Tests whether the latent coordinate misalignment is a significant bottleneck."
+      },
+      {
+        "name": "Curriculum Learning vs. Random Sampling",
+        "what_it_tests": "Tests if the gradual shift from free-field to reverberant inputs is necessary for convergence."
+      },
+      {
+        "name": "Teacher Architecture Variation",
+        "what_it_tests": "Tests if the student's performance depends on the teacher having the exact same architecture."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Non-parametric test to compare DOA errors across different room configurations where normality cannot be assumed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overlapping RIRs between train and test sets",
+        "mitigation": "Ensure that the test set contains entirely different room geometries and absorption coefficients than the training set."
+      },
+      {
+        "risk": "Teacher model training on sources present in the student's test set",
+        "mitigation": "The teacher is trained on a general free-field dataset D_G; ensure D_G contains no specific source recordings used in the final evaluation of the student."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

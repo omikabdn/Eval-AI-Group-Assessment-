@@ -1,0 +1,93 @@
+{
+  "run_id": "8ac21d9a-915c-4eb5-973d-a35a78e9a6a7",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard SELD Baseline",
+        "justification": "A model trained only on reverberant data (DRIR) using L_SELD without PGKD or curriculum learning to establish a performance floor."
+      },
+      {
+        "name": "Free-Field Only Model",
+        "justification": "A model trained only on free-field data to evaluate the upper bound of performance in ideal conditions and the gap created by reverberation."
+      },
+      {
+        "name": "Standard Knowledge Distillation (KD)",
+        "justification": "A model using KD from a teacher trained on free-field data but without the physics-guided pairing of (x_rev, x_ff) to isolate the benefit of the physics-guided approach."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "D_RIR (Reverberant Dataset)",
+        "split": "Train/Validation/Test",
+        "justification": "The primary dataset containing room impulse responses to test the model's robustness to reverberation."
+      },
+      {
+        "name": "D_G (Free-Field Dataset)",
+        "split": "Teacher Pretraining",
+        "justification": "Used to pretrain the teacher model to provide the room-independent target representations."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Error in DOA (Degrees)",
+        "assumption": "Lower values indicate better spatial localization accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "F1-Score for Activity Detection",
+        "assumption": "Measures the accuracy of temporal activity and class labels.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Mean Squared Error (MSE) of ACCDOA",
+        "assumption": "Directly measures the distance between predicted and ground truth Cartesian coordinates.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without PGKD",
+        "what_it_tests": "The contribution of the feature-level distillation loss (L_PGKD) to room robustness."
+      },
+      {
+        "name": "Without Curriculum Learning",
+        "what_it_tests": "The impact of the probabilistic shift from x_ff to x_rev during training."
+      },
+      {
+        "name": "Without Projection Matrix W",
+        "what_it_tests": "Whether the alignment of latent coordinate systems is necessary for effective distillation."
+      },
+      {
+        "name": "Varying Lambda",
+        "what_it_tests": "The sensitivity of the model to the weight of the distillation loss relative to the SELD loss."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in DOA error and F1-score over the baseline is statistically significant across different room configurations.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Teacher and student seeing the same source signals in different conditions during training.",
+        "mitigation": "Ensure that the test set contains entirely unseen source signals and room geometries not present in D_RIR or D_G."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

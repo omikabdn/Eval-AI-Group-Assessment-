@@ -1,0 +1,98 @@
+{
+  "run_id": "5bdaed99-2750-498c-831d-4e8373b2e1eb",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "SFT (Supervised Fine-Tuning)",
+        "justification": "Establishes a baseline for performance using standard supervised learning on mathematical datasets without preference optimization."
+      },
+      {
+        "name": "Standard DPO (Direct Preference Optimization)",
+        "justification": "Tests whether the proposed stage-wise rubric approach outperforms standard preference optimization based on final-answer correctness."
+      },
+      {
+        "name": "Rejection Sampling / Online DPO",
+        "justification": "Evaluates if RGSI provides better preference pairs than standard on-policy sampling when the model has limited initial capability."
+      },
+      {
+        "name": "Stronger Open-Source Models (e.g., Llama-3, DeepSeek-Math)",
+        "justification": "The text claims the method can surpass larger open-source models; these serve as competitive benchmarks."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "ConceptMath",
+        "split": "test",
+        "justification": "Specifically mentioned in the text as a benchmark for concept-level mathematical reasoning."
+      },
+      {
+        "name": "CounterMath",
+        "split": "test",
+        "justification": "Specifically mentioned as a benchmark for testing the ability to construct counterexamples."
+      },
+      {
+        "name": "GSM8K / MATH",
+        "split": "test",
+        "justification": "Standard benchmarks to ensure that enhancing example-based reasoning does not degrade general mathematical performance (OOD check)."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Final Answer Accuracy",
+        "assumption": "Correctness of the final numerical or symbolic result.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Example-Based Reasoning Rate",
+        "assumption": "Percentage of responses that correctly employ example/counterexample strategies as defined by the rubric.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Pass@k",
+        "assumption": "Probability that at least one of k generated samples is correct.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o RGSI",
+        "what_it_tests": "Tests the impact of Reference-Guided Student Internalization versus using raw external references or pure self-sampling."
+      },
+      {
+        "name": "Single-Stage Training",
+        "what_it_tests": "Tests the necessity of the stage-wise approach (method-oriented then correctness-oriented) versus training on both simultaneously."
+      },
+      {
+        "name": "Correctness-Only Rubric",
+        "what_it_tests": "Tests if the multi-dimensional rubric (method-oriented) provides more value than a binary correctness signal."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where expert mathematicians rate responses based on the 'internalization' of concepts and the quality of example-based reasoning, regardless of final answer correctness.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa or Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon signed-rank test",
+        "justification": "To determine if the improvement in accuracy and reasoning rate is statistically significant across different model scales.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Contamination of test sets in the reference data used for RGSI.",
+        "mitigation": "Ensure reference examples are drawn from a distinct training corpus and not from the test splits of ConceptMath or CounterMath."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 3,
+      "error_bars": "Standard deviation or 95% confidence intervals"
+    }
+  }
+}

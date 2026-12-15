@@ -1,0 +1,98 @@
+{
+  "run_id": "897ef5c4-4753-4f0c-bfe6-45dfffa308e3",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Real-data only",
+        "justification": "Establishes the performance floor using only the original dataset D_real to quantify the actual gain provided by the synthetic augmentation."
+      },
+      {
+        "name": "Random Text TTS",
+        "justification": "Uses a standard TTS system on random text pairs rather than LLM-generated conversational dialogues to test if the 'conversational' nature of the synthetic data is what drives improvement."
+      },
+      {
+        "name": "Single-speaker Synthetic Augmentation",
+        "justification": "Tests whether the multi-speaker/conversational aspect is necessary or if simply increasing the volume of synthetic audio (regardless of speaker interaction) is sufficient."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Hungarian Conversational Corpus",
+        "split": "Train/Val/Test",
+        "justification": "The method is explicitly instantiated for Hungarian; a native dataset is required to evaluate the ASR/Speech performance on the target language."
+      },
+      {
+        "name": "Common Voice (Hungarian)",
+        "split": "Train/Val/Test",
+        "justification": "Provides a diverse set of real-world speakers to test the generalizability of the model trained on the union of real and synthetic data."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "Lower WER indicates better transcription accuracy of the resulting ASR model.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Character Error Rate (CER)",
+        "assumption": "Provides a more granular look at errors, especially useful for morphologically rich languages like Hungarian.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Speaker Diarization Error Rate (DER)",
+        "assumption": "Since the method focuses on multi-speaker conversations, DER measures if the model can correctly distinguish between speakers in the synthetic-augmented set.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without Metadata Conditioning",
+        "what_it_tests": "Tests if the specific metadata (age, gender, occupation, role) actually improves the diversity and quality of the synthetic audio compared to generic TTS."
+      },
+      {
+        "name": "Without Scenario-based Prompting",
+        "what_it_tests": "Tests if the two-step prompting (scenario then dialogue) is superior to direct dialogue generation in terms of coherence and diversity."
+      },
+      {
+        "name": "Varying Synthetic/Real Ratio",
+        "what_it_tests": "Determines the optimal balance between D_real and D_syn to avoid catastrophic forgetting or overfitting to synthetic artifacts."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Mean Opinion Score (MOS) test where native Hungarian speakers rate the 'naturalness' and 'conversational flow' of the synthetic audio vs. real audio on a scale of 1-5.",
+      "num_annotators": 10,
+      "agreement_metric": "Krippendorff's Alpha"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in WER/CER between the real-only baseline and the augmented model is statistically significant.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used for human evaluation MOS scores as they are ordinal and may not be normally distributed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "LLM training data overlap",
+        "mitigation": "Ensure the test set of the real dataset is not used in the LLM prompts as exemplars or context."
+      },
+      {
+        "risk": "TTS voice overlap",
+        "mitigation": "Verify that the TTS voices used for D_syn are distinct from the speakers present in the D_real test set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

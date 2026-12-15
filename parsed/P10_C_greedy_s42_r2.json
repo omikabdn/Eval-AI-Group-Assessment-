@@ -1,0 +1,110 @@
+{
+  "run_id": "c8faa99d-efb1-4bab-9c42-ef2aa2835956",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Traditional Wiener Filter / Spectral Subtraction",
+        "justification": "Provides a non-neural baseline to establish the minimum performance gain provided by the deep learning approach."
+      },
+      {
+        "name": "CRN (Convolutional Recurrent Network)",
+        "justification": "A standard architecture for speech enhancement that uses CNNs and LSTMs, serving as a benchmark for the proposed TFP (Temporal-Frequency Perception) module."
+      },
+      {
+        "name": "DCCRN (Deep Complex Convolutional Recurrent Network)",
+        "justification": "The method predicts complex spectra; DCCRN is a state-of-the-art baseline that operates directly on complex values, allowing a comparison between the proposed phase reconstruction and complex-domain processing."
+      },
+      {
+        "name": "Conformer-based Speech Enhancement",
+        "justification": "Since the proposed method uses a temporal Conformer, comparing it against a pure Conformer architecture isolates the benefit of the ERB-domain compression and harmonic compensation."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "VoiceBank+Demand",
+        "split": "Train/Validation/Test",
+        "justification": "The industry standard for speech enhancement, providing a wide variety of noise types and SNR levels to test the robustness of the gain predictor."
+      },
+      {
+        "name": "DNS-Challenge Dataset",
+        "split": "Train/Test",
+        "justification": "Large-scale dataset that allows for testing the generalizability of the auditory-inspired ERB filterbank across diverse speakers and environments."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "PESQ (Perceptual Evaluation of Speech Quality)",
+        "assumption": "Higher values indicate better perceptual quality.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "STOI (Short-Time Objective Intelligibility)",
+        "assumption": "Higher values indicate better speech intelligibility.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SDR (Source-to-Distortion Ratio)",
+        "assumption": "Higher values indicate better signal reconstruction with less artifacting.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "RTF (Real-Time Factor)",
+        "assumption": "Lower values indicate better computational efficiency, critical for the 'compact network' claim.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Harmonic Compensation",
+        "what_it_tests": "Tests the contribution of the harmonic-location map (Hloc) and harmonic gains (Gh) versus using only global gains (Gg)."
+      },
+      {
+        "name": "ERB vs. Linear Frequency",
+        "what_it_tests": "Replaces the ERB filterbank with a linear filterbank to justify the auditory-inspired dimension reduction."
+      },
+      {
+        "name": "w/o Phase Cue (phi_min)",
+        "what_it_tests": "Evaluates if the deterministic minimum-phase cue actually improves the synthesis phase estimation compared to using only noisy phase."
+      },
+      {
+        "name": "TFP Module Variants",
+        "what_it_tests": "Removes the PFG (Parallel Frequency Gating) modules to see if frequency-axis modeling is necessary beyond the Conformer."
+      },
+      {
+        "name": "MetricGAN Discriminator Removal",
+        "what_it_tests": "Determines if the adversarial loss improves perceptual quality or if the magnitude/phase losses are sufficient."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "MUSHRA (MUltiple Stimuli with Hidden Reference and Anchor) test where listeners rate the naturalness and noise suppression of the enhanced audio against the clean reference and baselines.",
+      "num_annotators": 15,
+      "agreement_metric": "Inter-rater reliability via Cronbach's Alpha or Pearson correlation."
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Non-parametric test used to compare the PESQ/STOI scores of the proposed method against baselines across different noise samples.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to specific noise types in VoiceBank+Demand due to the MetricGAN discriminator.",
+        "mitigation": "Use a strictly held-out test set with noise types not seen during training."
+      },
+      {
+        "risk": "Data leakage if the same speaker appears in both training and testing sets.",
+        "mitigation": "Ensure speaker-independent splitting of the dataset."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard deviation across multiple random seeds for all objective metrics."
+    }
+  }
+}

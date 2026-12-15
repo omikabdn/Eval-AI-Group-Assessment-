@@ -1,0 +1,106 @@
+{
+  "run_id": "696fe478-d2b5-4125-85f4-537e5809e8d7",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard SELD Baseline",
+        "justification": "A model trained only on reverberant data (DRIR) using the same architecture and SELD loss, without PGKD or the free-field curriculum, to establish a performance floor."
+      },
+      {
+        "name": "Free-Field Only Model",
+        "justification": "A model trained only on free-field data to determine the upper bound of performance in ideal conditions and the gap that PGKD aims to bridge."
+      },
+      {
+        "name": "Standard Knowledge Distillation (KD)",
+        "justification": "A model using a teacher trained on a general dataset but without the physics-guided pairing (x_rev, x_ff), to prove that the physics-based alignment is superior to generic KD."
+      },
+      {
+        "name": "Curriculum-only Baseline",
+        "justification": "A model using the probabilistic shift from x_ff to x_rev but without the PGKD loss, to isolate the benefit of the training strategy from the distillation objective."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "DCASE SELD Datasets",
+        "split": "Train/Validation/Test",
+        "justification": "Standard benchmarks for Sound Event Localization and Detection (SELD) provide diverse room geometries and reverberation levels to test room-robustness."
+      },
+      {
+        "name": "Synthetic DRIR (Custom)",
+        "split": "Train/Test",
+        "justification": "Necessary to create the exact pairs (x_rev, x_ff) required by the PGKD method using the free-field model described in the text."
+      },
+      {
+        "name": "Cross-Dataset Evaluation",
+        "split": "Test",
+        "justification": "Testing on a dataset with room characteristics not seen during training to evaluate the 'room-robust' claim of the method."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Error in DOA (Degrees)",
+        "assumption": "Lower is better; measures spatial accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "F1-Score (Event Detection)",
+        "assumption": "Higher is better; measures classification and activity detection accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SELD Score",
+        "assumption": "Composite metric combining DOA error and F1-score; standard for SELD tasks.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Removal of Projection Matrix W",
+        "what_it_tests": "Tests whether the feature misalignment correction is necessary for effective distillation."
+      },
+      {
+        "name": "Fixed vs. Probabilistic Input Selection",
+        "what_it_tests": "Tests the effectiveness of the curriculum learning strategy compared to training on x_rev only or a random mix."
+      },
+      {
+        "name": "Distillation Layer Variation",
+        "what_it_tests": "Tests if aligning representations at the backbone output is superior to aligning at earlier or later layers."
+      },
+      {
+        "name": "Varying Lambda (λ)",
+        "what_it_tests": "Determines the sensitivity of the model to the weight of the PGKD loss relative to the SELD loss."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Non-parametric test to compare the SELD scores of the proposed method against baselines across multiple test sets/rooms.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Teacher model training on data that overlaps with the student's test set.",
+        "mitigation": "Ensure the free-field dataset DG is synthesized from sources and configurations strictly disjoint from the test set of DRIR."
+      },
+      {
+        "risk": "Information leakage via the projection matrix W if used at inference.",
+        "mitigation": "Strictly discard W during the inference phase as specified in the method."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "run_id": "2ee26dfc-ba80-42d5-ab56-edfcd7b56b71",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Audio-only LLM (Whisper + LLaMA)",
+        "justification": "Isolates the contribution of the visual modality and the OT alignment process by removing the visual encoder and visual OT loss."
+      },
+      {
+        "name": "Visual-only LLM (AV-HuBERT + LLaMA)",
+        "justification": "Isolates the contribution of the acoustic modality to determine if the model relies too heavily on one sense (e.g., lip-reading vs. listening)."
+      },
+      {
+        "name": "Direct Concatenation (No OT Alignment)",
+        "justification": "A fair comparison to test if the Optimal Transport (OT) alignment and the associated contrastive loss actually improve feature fusion over simple linear projections."
+      },
+      {
+        "name": "Standard AV-ASR (Non-LLM)",
+        "justification": "Compares the proposed LLM-based decoder against state-of-the-art specialized AV-ASR architectures to justify the use of a large language model."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "LRS3-TED",
+        "split": "Train/Val/Test",
+        "justification": "Standard benchmark for Audio-Visual Speech Recognition (AVSR) providing aligned audio, video, and transcripts."
+      },
+      {
+        "name": "VoxCeleb2",
+        "split": "Train/Val/Test",
+        "justification": "Tests robustness across different speakers and acoustic environments, ensuring the OT alignment generalizes beyond a single dataset."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "Assumes that the target text is a gold-standard transcription and that deletions/insertions are equally costly.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Character Error Rate (CER)",
+        "assumption": "Assumes character-level accuracy is a proxy for phonetic correctness.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Perplexity",
+        "assumption": "Assumes that the LLM's confidence in the sequence generation correlates with transcription accuracy.",
+        "valid_for_task": "unclear"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Virtual Buckets Removal",
+        "what_it_tests": "Tests if the 'virtual buckets' actually filter noise/outliers or if the OT alignment is robust enough without them."
+      },
+      {
+        "name": "OT Loss Weight (alpha) Sweep",
+        "what_it_tests": "Determines the sensitivity of the model to the balance between the AR loss and the alignment loss."
+      },
+      {
+        "name": "Fusion Strategy Comparison",
+        "what_it_tests": "Validates the empirical choice of channel-wise concatenation against Add, Cross-Attention, and Q-Former."
+      },
+      {
+        "name": "Frozen vs. Unfrozen Encoders",
+        "what_it_tests": "Tests if fine-tuning the Whisper/AV-HuBERT encoders provides significant gains over the proposed frozen-encoder + LoRA approach."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where annotators compare the proposed model's transcriptions against baselines for semantic correctness and fluency.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Non-parametric test suitable for comparing WER across different models on the same set of test utterances where normality cannot be assumed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "LLM Pre-training Leakage",
+        "mitigation": "Evaluate on a 'held-out' dataset of recently recorded speech that was not present in the LLaMA pre-training corpus."
+      },
+      {
+        "risk": "Target Text Leakage in OT",
+        "mitigation": "Ensure that the target text used for OT alignment during training is strictly removed during the inference stage, as the method claims only audio/visual signals are used."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

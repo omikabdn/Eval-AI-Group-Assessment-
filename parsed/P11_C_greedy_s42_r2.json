@@ -1,0 +1,108 @@
+{
+  "run_id": "09bd8b9b-256e-41f9-a879-513a53467985",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "GPT-4 / Claude 3.5 (Zero-shot/Few-shot)",
+        "justification": "The method explicitly positions itself as an alternative to transformer-based LLMs. Testing against state-of-the-art neural models is essential to compare performance on knowledge retrieval and reasoning."
+      },
+      {
+        "name": "RAG (Retrieval-Augmented Generation) with Vector DB",
+        "justification": "The proposed method uses 'Knowledge Stores' and real-time retrieval. A standard RAG pipeline (embedding-based retrieval + LLM) is the direct industry equivalent for decoupling knowledge from model weights."
+      },
+      {
+        "name": "Traditional Knowledge Graph QA (KGQA)",
+        "justification": "Since the method relies on GMRs (Meaning Representation Graphs) and ontologies, comparing it to symbolic AI/KG systems validates if the 'linguistic pipeline' adds value over standard graph queries."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "PubMed / Medical QA",
+        "split": "Train/Test/Validation",
+        "justification": "The text specifically mentions PubMed as a source for expert studies. Medical domains require high precision and traceability, which the method claims to provide via GMRs."
+      },
+      {
+        "name": "HotpotQA / MultiHop RAG benchmarks",
+        "split": "Dev/Test",
+        "justification": "The method claims to handle complex compositional structures and 'expanded world models.' Multi-hop datasets test the ability to link concepts across different documents/nodes."
+      },
+      {
+        "name": "TruthfulQA",
+        "split": "Test",
+        "justification": "The author claims the model 'will not hallucinate' due to its deterministic nature. TruthfulQA is designed to trigger hallucinations in neural LLMs."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Exact Match (EM) / F1 Score",
+        "assumption": "The task is framed as Question Answering over the Knowledge Stores.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Hallucination Rate",
+        "assumption": "Measured as the percentage of claims in the output that cannot be traced back to a source node in the GMR.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Inference Latency & Compute (FLOPs/Memory)",
+        "assumption": "The method claims to use a 'fraction of the compute resources' of neural LLMs.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Traceability Score",
+        "assumption": "The percentage of output tokens that can be mapped back to a specific GMR edge/node.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Knowledge Store Layer Removal",
+        "what_it_tests": "Tests the contribution of each of the four layers (Factual, Expert Studies, Expert Opinions, Speculative) to the final answer accuracy."
+      },
+      {
+        "name": "GMR Expansion vs. Static GMR",
+        "what_it_tests": "Tests whether the 'World Model' expansion (adding blue nodes/external concepts) actually improves reasoning over just the document's internal structure."
+      },
+      {
+        "name": "Rhetorical Relation Mapping",
+        "what_it_tests": "Tests if mapping surface phrases (e.g., 'results in') to abstract relations (e.g., 'causal') improves the ability to answer causal reasoning questions."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where experts compare the 'explainability' and 'traceability' of the GMR-based output versus a neural LLM's natural language explanation.",
+      "num_annotators": 5,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the difference in accuracy/latency between the proposed method and RAG baselines is statistically significant across multiple datasets.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used for human evaluation scores which are likely ordinal rather than interval data.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Knowledge Store Overlap",
+        "mitigation": "Ensure that the documents used to build the Knowledge Stores for the test set are strictly separated from any dictionaries or ontologies used during the pipeline's development."
+      },
+      {
+        "risk": "Real-time Internet Retrieval",
+        "mitigation": "For benchmark testing, use a frozen snapshot of the internet/web-crawl to ensure reproducibility and prevent the model from 'seeing' the test answers online."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": false,
+      "num_runs": 10,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

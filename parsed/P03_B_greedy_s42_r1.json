@@ -1,0 +1,96 @@
+{
+  "run_id": "06b0c932-c5dc-4e9b-ab96-8aafe1071b12",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Pre-trained Base Model (No Adaptation)",
+        "justification": "Establishes the zero-shot generalization performance of the detector on unseen generators; essential to quantify the actual gain from TTA."
+      },
+      {
+        "name": "Standard Self-Training (Pseudo-labeling)",
+        "justification": "A fair comparison to isolate the effect of the 'Curriculum' (TTC) and 'Cross-Scale Refinement' by using all pseudo-labels without entropy-based filtering or balancing."
+      },
+      {
+        "name": "Entropy-based Filtering (without Balancing/Curriculum)",
+        "justification": "Tests whether the specific curriculum (progressive thresholds) and class balancing are necessary, or if simple confidence thresholding is sufficient."
+      },
+      {
+        "name": "Existing TTA Methods (e.g., Tent, TTA-specific baselines)",
+        "justification": "Determines if the proposed method outperforms general test-time adaptation frameworks applied to the same vision task."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Multi-Generator AI Image Dataset",
+        "split": "Train: Known Generators {G1...GK}, Test: Unseen Generators {GK+1...}",
+        "justification": "The method specifically targets distribution shift from unseen generators; the split must strictly separate generator identities to avoid identity leakage."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Accuracy / AUC-ROC",
+        "assumption": "Assumes a balanced test set or that the cost of False Positives and False Negatives is equal.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Equal Error Rate (EER)",
+        "assumption": "Assumes the decision threshold can be tuned post-hoc to balance FAR and FRR.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "F1-Score",
+        "assumption": "Assumes the class distribution in the test set is representative of the deployment scenario.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without Class Balancing",
+        "what_it_tests": "Whether the min(|R_fake|, |R_real|) constraint prevents gradient bias toward the easier-to-classify class."
+      },
+      {
+        "name": "Without Progressive Thresholds (Fixed Tau)",
+        "what_it_tests": "Whether the curriculum approach (gradual relaxation of tau) is superior to a single optimal threshold."
+      },
+      {
+        "name": "Without Cross-Scale Refinement",
+        "what_it_tests": "The contribution of multi-resolution aggregation to pseudo-label reliability compared to single-scale predictions."
+      },
+      {
+        "name": "Without L2 Regularization (lambda=0)",
+        "what_it_tests": "The risk of catastrophic forgetting/drift from the source model during adaptation."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon Signed-Rank Test",
+        "justification": "To determine if the improvement over the Base model and standard self-training is statistically significant across multiple unseen generator test sets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Generator Overlap",
+        "mitigation": "Strictly audit the training and test sets to ensure no image from a test-set generator was used during the pre-training of the base detector."
+      },
+      {
+        "risk": "TTA Hyperparameter Overfitting",
+        "mitigation": "Ensure hyperparameters (tau, lambda, T_l) are tuned on a separate validation set or a small subset of the test set that is not used for final reporting."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

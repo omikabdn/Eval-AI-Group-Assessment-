@@ -1,0 +1,116 @@
+{
+  "run_id": "49b3ac6a-2a53-4c1d-b217-d0d21755a6dd",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Full-Model Serving (FF)",
+        "justification": "The original large model serves as the upper-bound for quality and the baseline for latency/cost to measure the net efficiency gains described in Section 4.2."
+      },
+      {
+        "name": "Naive Surrogate (GG)",
+        "justification": "The lightweight surrogate without any adaptation or soft-prompt mining to establish the baseline performance gap (Gap_Theta) that SOMA aims to close."
+      },
+      {
+        "name": "Random-FT (Randomly Selected Local Turns)",
+        "justification": "Explicitly mentioned in Section 3.3; tests whether the soft-prompt mining for 'hard' cases is superior to training on random turns from the same session."
+      },
+      {
+        "name": "Standard LoRA (Full Session)",
+        "justification": "Comparing SOMA's localized adaptation to a standard LoRA approach trained on the entire available history to see if local manifold approximation is more efficient."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MultiWOZ 2.1 / 2.2",
+        "split": "test",
+        "justification": "Standard multi-domain dialogue dataset that provides the long-turn, context-dependent sessions necessary to test the 'warm-start' and 'drift detection' mechanisms."
+      },
+      {
+        "name": "PersonaChat",
+        "split": "test",
+        "justification": "Tests the model's ability to maintain a local 'persona' state, which is critical for the local manifold approximation described in the method."
+      },
+      {
+        "name": "Custom Long-Form Dialogue Corpus",
+        "split": "test",
+        "justification": "Necessary to evaluate the amortized cost (Section 4.2) across sessions of varying lengths (short vs. medium vs. long)."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Perplexity / Cross-Entropy",
+        "assumption": "Lower perplexity relative to FF indicates better alignment.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Semantic Similarity (BERTScore/Cosine)",
+        "assumption": "High similarity between GG and FF outputs indicates successful local adaptation.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Total Session Latency / FLOPs",
+        "assumption": "Includes warm-start, mining, and adaptation costs to verify the net efficiency gain formula in Section 4.2.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Rollback Rate",
+        "assumption": "The frequency of switching back to FF indicates the stability of the local manifold and the sensitivity of the drift detector.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Semantic Neighborhood (k=0)",
+        "what_it_tests": "Tests the necessity of the neighborhood penalty in Eq. 1 to prevent the surrogate from using close paraphrases to 'cheat' the divergence loss."
+      },
+      {
+        "name": "w/o Expectation Weighting (lambda_exp=0)",
+        "what_it_tests": "Tests if distribution-level alignment (Eq. 2) is necessary beyond token-level divergence."
+      },
+      {
+        "name": "w/o Anti-Degeneration Regularizer",
+        "what_it_tests": "Tests if the entropy term in Eq. 3 prevents the collapse into repetitive/bland tokens."
+      },
+      {
+        "name": "w/o Drift Detector",
+        "what_it_tests": "Tests the impact of the rollback mechanism on maintaining quality when the dialogue topic shifts."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Side-by-side blind comparison of responses from FF and SOMA-adapted GG. Annotators rate based on 'Fidelity to Original Model' and 'Dialogue Coherence'.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean session latency and semantic similarity between SOMA and Random-FT across multiple dialogue sessions.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used for human evaluation scores which are ordinal and may not be normally distributed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to the warm-start window",
+        "mitigation": "Ensure the acceptance batch B is disjoint from the warm-start window W used for mining and adaptation."
+      },
+      {
+        "risk": "Data leakage via soft-prompt verbalization",
+        "mitigation": "Strictly separate the nearest-neighbor verbalization process from the test set evaluation."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

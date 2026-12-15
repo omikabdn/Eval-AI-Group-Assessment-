@@ -1,0 +1,115 @@
+{
+  "run_id": "f69740b4-483d-4e2e-af69-737239c840a7",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Single-task Mask Estimator",
+        "justification": "Tests if the mutual learning framework (CAML) actually improves mask estimation compared to a standalone mask encoder-estimator."
+      },
+      {
+        "name": "Single-task Inpainter",
+        "justification": "Tests if the inpainting quality improves when guided by the mask estimation task versus a standard inpainting network."
+      },
+      {
+        "name": "MUSICAL",
+        "justification": "The method explicitly cites MUSICAL for discriminator architecture and training logic; it serves as the primary state-of-the-art architectural baseline."
+      },
+      {
+        "name": "Random Mask Inpainting",
+        "justification": "A control to determine if the 'blind' aspect (estimating the mask) is harder or easier than when the mask is provided as ground truth."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Places2 / ImageNet",
+        "split": "Train/Val/Test",
+        "justification": "Standard large-scale datasets for image inpainting to ensure generalization across diverse textures and semantics."
+      },
+      {
+        "name": "Custom Contamination Dataset",
+        "split": "Train/Test",
+        "justification": "Necessary to test the 'blind' aspect using the specific noise signals (N) and Gaussian smoothing mentioned in the method."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "PSNR",
+        "assumption": "Assumes pixel-wise intensity similarity is the primary goal.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SSIM",
+        "assumption": "Assumes structural similarity (luminance, contrast, structure) correlates with human perception.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "FID",
+        "assumption": "Assumes the distribution of generated images matches the distribution of real images in feature space.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "mIoU (for Mask Estimation)",
+        "assumption": "Assumes the overlap between estimated and ground truth masks is the best measure of localization accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "LPIPS",
+        "assumption": "Assumes deep features capture perceptual similarity better than L1/L2.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o IGCM Learner",
+        "what_it_tests": "The contribution of inpainting-guided features to the mask estimation accuracy."
+      },
+      {
+        "name": "w/o EGCM Learner",
+        "what_it_tests": "The contribution of mask-guided features to the final inpainting quality."
+      },
+      {
+        "name": "w/o CMAT Soft Gating",
+        "what_it_tests": "Whether the soft gating mechanism effectively filters unbeneficial features from the guiding task."
+      },
+      {
+        "name": "w/o CMAF Block",
+        "what_it_tests": "Whether the adaptive fusion of contaminated vs non-contaminated features mitigates mask estimation errors."
+      },
+      {
+        "name": "Non-Iterative Training",
+        "what_it_tests": "The necessity of the alternate update strategy versus simultaneous end-to-end training."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Double-blind side-by-side comparison where users choose the more realistic image between CAML and baselines.",
+      "num_annotators": 10,
+      "agreement_metric": "Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean PSNR/SSIM of CAML against a baseline across multiple test images.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to specific noise patterns (N) used during training, leading to high performance on synthetic noise but failure on real-world contamination.",
+        "mitigation": "Evaluate on a separate test set with noise types not seen during training (e.g., different Gaussian kernels or real-world artifacts)."
+      },
+      {
+        "risk": "Data leakage if the same images are used for both the mask estimation and inpainting validation sets without strict splitting.",
+        "mitigation": "Ensure a strict hold-out test set that is never seen by either sub-task during the iterative training process."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

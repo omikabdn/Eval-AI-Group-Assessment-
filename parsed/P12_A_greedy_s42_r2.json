@@ -1,0 +1,102 @@
+{
+  "run_id": "627f83c4-09ee-41a6-87e6-daa1e7a5022c",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Full-Model Serving (FF)",
+        "justification": "The original large model serves all turns; provides the upper bound for quality and the baseline for cost/latency."
+      },
+      {
+        "name": "Direct Surrogate Serving (GG)",
+        "justification": "The lightweight surrogate model without any adaptation or mining; provides the lower bound for quality."
+      },
+      {
+        "name": "Random-FT (Random Fine-Tuning)",
+        "justification": "Explicitly mentioned in the text; trains the LoRA adapter on randomly selected local turns instead of mined 'hard' cases."
+      },
+      {
+        "name": "Standard LoRA Distillation",
+        "justification": "Standard knowledge distillation from FF to GG using all available warm-start turns without the soft-prompt mining objective."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Multi-turn Dialogue Corpora (e.g., MultiWOZ or ShareGPT)",
+        "split": "Test/Evaluation",
+        "justification": "The method is designed for dialogue state maintenance and local manifold approximation in multi-turn conversations."
+      },
+      {
+        "name": "Domain-Specific Conversation Logs",
+        "split": "Warm-start / Evaluation",
+        "justification": "Necessary to test the 'local state' hypothesis and the effectiveness of the drift detector across different topics."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Response Similarity (BERTScore/ROUGE)",
+        "assumption": "High semantic similarity to the teacher model FF indicates successful local approximation.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Total Session Latency/Cost",
+        "assumption": "The net gain is calculated as the sum of warm-start overhead vs. post-switch savings.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Rollback Rate",
+        "assumption": "Frequency of drift detector triggering indicates the stability of the local manifold approximation.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Perplexity (PPL)",
+        "assumption": "Measures the distribution alignment between GG and FF.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Semantic Neighborhood (k=0)",
+        "what_it_tests": "The impact of the token-level semantic divergence loss vs. exact token matching."
+      },
+      {
+        "name": "w/o Expectation-Weighting (lambda_exp=0)",
+        "what_it_tests": "Whether distribution-level alignment (expected embedding) improves mining over token-level penalties."
+      },
+      {
+        "name": "w/o Anti-degeneration Regularizer",
+        "what_it_tests": "Whether the entropy term prevents the soft prompts from collapsing into repetitive/bland outputs."
+      },
+      {
+        "name": "w/o Drift Detector",
+        "what_it_tests": "The necessity of rolling back to FF when the dialogue state shifts."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where annotators compare responses from SOMA vs. FF to check for 'semantic shadowing' or degradation in dialogue quality.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean session cost and response similarity between SOMA and Random-FT across multiple dialogue sessions.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to the warm-start window",
+        "mitigation": "Ensure the evaluation turns (post-switch) are distinct from the turns used for soft-prompt mining and LoRA adaptation."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

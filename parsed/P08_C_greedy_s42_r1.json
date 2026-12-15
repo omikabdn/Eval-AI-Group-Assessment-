@@ -1,0 +1,96 @@
+{
+  "run_id": "209e15ad-5f7f-4804-8b2b-fa68fbd1bd55",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Audio-only LLM (Whisper + LLaMA)",
+        "justification": "Establishes the performance floor by removing the visual modality and the OT alignment, testing if the visual signal actually adds value to the ASR task."
+      },
+      {
+        "name": "Visual-only LLM (AV-HuBERT + LLaMA)",
+        "justification": "Tests the upper bound of lip-reading (visual speech recognition) capabilities without acoustic cues."
+      },
+      {
+        "name": "Naive Multimodal Fusion (Concat without OT)",
+        "justification": "Evaluates the specific contribution of the Optimal Transport (OT) alignment and contrastive loss by using the same architecture but skipping the OT-based feature alignment."
+      },
+      {
+        "name": "Standard AV-ASR (Non-LLM)",
+        "justification": "Compares the proposed LLM-based decoder against traditional AV-ASR architectures to justify the use of a large language model for transcription."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "LRS3-TED",
+        "split": "Train/Val/Test",
+        "justification": "A standard large-scale dataset for audio-visual speech recognition containing diverse speakers and naturalistic speech."
+      },
+      {
+        "name": "VoxCeleb2",
+        "split": "Train/Val/Test",
+        "justification": "Provides challenging real-world audio-visual data with varying noise levels and head poses to test the robustness of the OT alignment."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "Lower WER indicates higher transcription accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Character Error Rate (CER)",
+        "assumption": "Provides a more granular look at phonetic accuracy, especially useful for the visual encoder's viseme-like information.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Removal of Virtual Buckets",
+        "what_it_tests": "Tests the hypothesis that filtering non-informative frames (noise/outliers) via virtual buckets improves alignment quality."
+      },
+      {
+        "name": "OT Loss Weight (alpha) Variation",
+        "what_it_tests": "Determines the optimal balance between the auto-regressive language loss and the multimodal contrastive alignment loss."
+      },
+      {
+        "name": "Fusion Strategy Comparison",
+        "what_it_tests": "Compares C_Concat, Add, Cross_att, and Q-former to validate the empirical choice of channel-wise concatenation."
+      },
+      {
+        "name": "Frozen vs. Unfrozen Encoders",
+        "what_it_tests": "Tests whether fine-tuning the Whisper or AV-HuBERT encoders provides significant gains over the proposed frozen-encoder + LoRA-LLM setup."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where human annotators compare transcriptions from the proposed model vs. the best baseline for semantic correctness and fluency.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the reduction in WER compared to the naive fusion baseline is statistically significant across different test samples.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "LLM Pre-training Leakage",
+        "mitigation": "Use a held-out test set from a dataset released after the LLaMA training cutoff or use a strictly controlled private dataset."
+      },
+      {
+        "risk": "Overfitting to specific speakers",
+        "mitigation": "Ensure speaker-independent splits where no speaker in the training set appears in the test set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

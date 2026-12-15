@@ -1,0 +1,101 @@
+{
+  "run_id": "7ea403c2-22e9-4b65-b6ca-d0a785d0b78a",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Base (Pre-trained)",
+        "justification": "Establishes the zero-shot performance of the detector on unseen generators before any test-time adaptation."
+      },
+      {
+        "name": "Standard Self-Training (NPR)",
+        "justification": "A baseline using simple pseudo-labeling without curriculum selection or class balancing to demonstrate the necessity of the TTC framework."
+      },
+      {
+        "name": "DDA / AIDE / UnivFD",
+        "justification": "State-of-the-art AI-generated image detection methods mentioned in the provided results table to benchmark relative performance."
+      },
+      {
+        "name": "TTA without Class Balancing",
+        "justification": "Tests whether the min(|R_fake|, |R_real|) constraint is necessary to prevent gradient bias toward the easier-to-classify class."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Multi-Generator Benchmark",
+        "split": "Test (Unseen Generators)",
+        "justification": "The method specifically targets distribution shifts from unseen generators (e.g., DALLE2, Midjourney, SDXL). The test set must contain generators not present in the training set."
+      },
+      {
+        "name": "Evolving Distribution Stream",
+        "split": "Sequential Test Batches",
+        "justification": "To evaluate the 'evolving test distributions' claim, data should be presented in batches where the generator distribution changes over time."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Accuracy",
+        "assumption": "Balanced real/fake distribution in the test set.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "AUC-ROC",
+        "assumption": "The model outputs a probability score; performance is measured across all thresholds.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "F1-Score",
+        "assumption": "Necessary if the test set has a class imbalance between real and fake images.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Curriculum Thresholding (τr)",
+        "what_it_tests": "Whether the progressive relaxation of the uncertainty threshold improves stability compared to a fixed threshold."
+      },
+      {
+        "name": "Hard-within-Reliable Selection",
+        "what_it_tests": "Whether prioritizing samples closest to the decision boundary (higher uncertainty within the reliable set) provides more informative gradients than random selection."
+      },
+      {
+        "name": "Cross-Scale Refinement",
+        "what_it_tests": "The impact of using multi-resolution predictions (mean probability) versus single-scale predictions for pseudo-labeling."
+      },
+      {
+        "name": "L2 Regularization (λ)",
+        "what_it_tests": "The effect of the weight constraint on preventing catastrophic forgetting/drift from the initial pretrained parameters."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement of TTC over the Base and NPR baselines is statistically significant across multiple generator datasets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Data leakage if the pretrained detector was exposed to the 'unseen' generators during its original training phase.",
+        "mitigation": "Strictly verify the training set of the base detector and ensure no overlap with the test generators."
+      },
+      {
+        "risk": "Overfitting to the test set during iterative TTA rounds.",
+        "mitigation": "Report performance on a held-out test set that is not used for the TTA adaptation process."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

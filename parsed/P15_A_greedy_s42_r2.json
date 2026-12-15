@@ -1,0 +1,89 @@
+{
+  "run_id": "f61bcf08-8c7e-49b7-9a21-69de80195ec6",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Zero-shot Prompting",
+        "justification": "Standard LLM generation without steering, using a simple prompt like 'Explain [topic] to [target group]'."
+      },
+      {
+        "name": "Few-shot Prompting",
+        "justification": "Providing examples of texts written by the target group in the prompt to induce style and knowledge levels."
+      },
+      {
+        "name": "Standard Activation Steering",
+        "justification": "Using steering vectors derived from full texts of the target group rather than the proposed fine-grained attribute-based vectors."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Target Group Text Corpus",
+        "split": "Training/Extraction",
+        "justification": "A collection of texts written by members of specific groups (e.g., game developers, philosophers) to extract style and knowledge attributes."
+      },
+      {
+        "name": "General Explanation Benchmark",
+        "split": "Test",
+        "justification": "A set of diverse prompts (e.g., 'How does DNA work?') used to evaluate the steering effectiveness across different target groups."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Attribute Adherence Score",
+        "assumption": "An LLM can be used to classify if the generated text possesses the target attributes (F_mg).",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Perplexity",
+        "assumption": "Steering vectors might degrade the linguistic fluency of the LLM.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Group-Specific Similarity",
+        "assumption": "Generated text should be semantically and stylistically closer to the target group's original texts than to other groups.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Knowledge vs. Style Vectors",
+        "what_it_tests": "Whether steering with only style attributes or only knowledge attributes is sufficient for target group adaptation."
+      },
+      {
+        "name": "Weighting Scheme (Softmax vs. Uniform)",
+        "what_it_tests": "The impact of using the attribute profile v_bar_g for weighting versus a simple sum of vectors."
+      },
+      {
+        "name": "Negation Vector Removal",
+        "what_it_tests": "Whether the difference vector (a+ minus a-) is superior to using only the positive attribute vector (a+)."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Expert members of the target groups (e.g., actual philosophers) rate the generated explanations on a Likert scale for 'Naturalness', 'Appropriate Knowledge Level', and 'Stylistic Authenticity'.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa or Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon Signed-Rank Test",
+        "justification": "To compare the performance of the proposed method against baselines across multiple prompts.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "The LLM used for attribute extraction might be the same as the steered LLM, potentially leaking training data patterns.",
+        "mitigation": "Use a different, larger model for attribute extraction and a smaller model for steering, or ensure strict separation of datasets."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

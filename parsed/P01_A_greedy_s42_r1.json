@@ -1,0 +1,106 @@
+{
+  "run_id": "186b9e6a-ab24-49b1-9b98-e0c7e9e8c696",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Vanilla MLLM (Zero-shot)",
+        "justification": "Establishes a performance floor for the base model's inherent ability to reason and localize anomalies without the ReAL framework."
+      },
+      {
+        "name": "Grad-CAM / Attention-based Localization",
+        "justification": "Compares the proposed ReAL token-filtering and aggregation method against standard visual attention visualization techniques."
+      },
+      {
+        "name": "Supervised Fine-Tuning (SFT) with Pixel-level Masks",
+        "justification": "The method claims to avoid costly dense annotations; comparing against a fully supervised model demonstrates the efficiency and effectiveness of the RL-based CGRO approach."
+      },
+      {
+        "name": "MLLM with Instruction Tuning (Anomaly-specific)",
+        "justification": "Tests whether the proposed RL consistency reward outperforms standard instruction tuning on anomaly detection tasks."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MVTec AD",
+        "split": "Train/Test",
+        "justification": "Industry standard for industrial anomaly localization, providing the necessary image-mask pairs for evaluation."
+      },
+      {
+        "name": "VisA",
+        "split": "Train/Test",
+        "justification": "Provides more complex industrial scenes to test the generalization of the CGRO module across different product types."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "mAP (mean Average Precision)",
+        "assumption": "Pixel-level ground truth masks are available for the test set.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "AUROC (Area Under the ROC Curve)",
+        "assumption": "The aggregated map can be thresholded to produce binary anomaly masks.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Reasoning Accuracy",
+        "assumption": "The model's final answer (normal/abnormal) is compared against the ground truth label.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Jaccard Index (Consistency)",
+        "assumption": "Measures the overlap of attention maps among top-t tokens as a proxy for reasoning coherence.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Semantic Relevance (S_T)",
+        "what_it_tests": "Tests the importance of filtering tokens based on their relationship to anomaly-related keywords."
+      },
+      {
+        "name": "w/o Spatial Entropy (S_I)",
+        "what_it_tests": "Tests whether filtering for concentrated attention is necessary to remove dispersed/background tokens."
+      },
+      {
+        "name": "w/o CGRO (RL Optimization)",
+        "what_it_tests": "Evaluates the gain provided by the reinforcement learning consistency reward over the base ReAL framework."
+      },
+      {
+        "name": "w/o R_cons (Consistency Reward only)",
+        "what_it_tests": "Isolates the effect of the consistency reward versus the accuracy and format rewards in the RL objective."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Experts review the generated reasoning chains and the corresponding aggregated attention maps to score 'Alignment' (does the text describe the highlighted region?) and 'Correctness' (is the highlighted region actually the defect?).",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in mAP/AUROC from CGRO is statistically significant compared to the base ReAL method.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to specific anomaly keywords in the training set.",
+        "mitigation": "Evaluate on 'novel' product categories not seen during the RL optimization phase."
+      },
+      {
+        "risk": "Data leakage between training and testing splits of industrial datasets.",
+        "mitigation": "Strict separation of product categories between train and test sets."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

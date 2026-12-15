@@ -1,0 +1,97 @@
+{
+  "run_id": "1966d853-1ce0-47e2-87cf-9c299d8a5695",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "3D-LLM / LLaVA-3D",
+        "justification": "The method uses an LLM to process 3D tokens via queries; comparing against existing 3D-aware LLMs is essential to prove the effectiveness of the candidate-bank approach over direct point-cloud-to-token mapping."
+      },
+      {
+        "name": "SAM-3D / Segment Anything 3D",
+        "justification": "The method relies on a Candidate Generator for object-level masks. Comparing against state-of-the-art 3D segmentation models establishes whether the reasoning module adds value beyond pure geometric segmentation."
+      },
+      {
+        "name": "CLIP-based 3D Grounding",
+        "justification": "A baseline using a frozen CLIP model to match text embeddings with point cloud features (without the LLM reasoning and loopback verification) tests the necessity of the complex SEGA3D pipeline."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "ScanNet / ScanNet++",
+        "split": "Train/Val/Test",
+        "justification": "Standard large-scale indoor 3D dataset with semantic annotations, necessary for evaluating object-level grounding and mask refinement in complex indoor scenes."
+      },
+      {
+        "name": "S3DIS",
+        "split": "Train/Val/Test",
+        "justification": "Provides diverse indoor environments to test the robustness of the Semantic-Spatial Selector across different room types."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "mIoU (mean Intersection over Union)",
+        "assumption": "The ground truth provides binary masks for target objects.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Accuracy@K",
+        "assumption": "The target object is contained within the Top-K candidates selected by the Semantic-Spatial Selector.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Precision/Recall",
+        "assumption": "The model predicts a binary mask for the target object.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Loopback Verification",
+        "what_it_tests": "Tests if the mask refinement and reranking stage actually improves the final mask quality compared to just taking the top candidate from the selector."
+      },
+      {
+        "name": "w/o Spatial Correction Branch",
+        "what_it_tests": "Tests the importance of the [LOC] token and geometric descriptors in disambiguating objects of the same category."
+      },
+      {
+        "name": "w/o Candidate Bank (Direct Point-to-LLM)",
+        "what_it_tests": "Tests if the object-level abstraction (Candidate Generator) is more efficient/accurate than feeding raw point-wise features to the LLM."
+      },
+      {
+        "name": "Varying K in Top-KK",
+        "what_it_tests": "Analyzes the trade-off between computational cost of Loopback Verification and the recall of the target object."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where annotators are shown the input instruction, the 3D scene, and two predicted masks (SEGA3D vs. best baseline) and asked to choose which better matches the natural language description.",
+      "num_annotators": 3,
+      "agreement_metric": "Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in mIoU over the baselines is statistically significant across different scenes/categories.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Pre-trained LLM may have seen descriptions of common 3D datasets during its general training phase.",
+        "mitigation": "Use a held-out test set with synthetic or newly written instructions that avoid dataset-specific terminology."
+      },
+      {
+        "risk": "Candidate Generator might be trained on the same data as the final task.",
+        "mitigation": "Ensure the Candidate Generator is trained on a separate dataset or a non-overlapping split."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

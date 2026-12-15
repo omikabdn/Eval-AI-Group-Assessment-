@@ -1,0 +1,96 @@
+{
+  "run_id": "6dd563d0-312a-4b7a-8fb0-a9fa72679e8c",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Audio-only Whisper",
+        "justification": "Establishes the performance floor using only the acoustic front-end without any visual assistance."
+      },
+      {
+        "name": "AV-HuBERT + Whisper (Naive Fusion)",
+        "justification": "Tests the impact of the proposed MVL encoder and Modality-Aware Module against a standard fusion of pretrained audio and visual encoders."
+      },
+      {
+        "name": "Whisper + AV-HuBERT (Uniform Fusion)",
+        "justification": "Evaluates the necessity of the gated modality-aware mechanism by using a standard cross-attention fusion without quality or synchrony gates."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "AISHELL8-RealScene",
+        "split": "Train/Val/Test",
+        "justification": "The primary dataset introduced in the text, specifically designed for real-world multi-view and noisy audio-visual speech recognition."
+      },
+      {
+        "name": "LRS3-TED",
+        "split": "Train/Test",
+        "justification": "A standard benchmark for AVSR to evaluate the generalizability of the MVL encoder beyond the specific AISHELL8-RealScene scenarios."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "Standard metric for speech recognition accuracy.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Character Error Rate (CER)",
+        "assumption": "Useful for languages like Chinese (implied by AISHELL) where word segmentation is complex.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o MVC Loss",
+        "what_it_tests": "The contribution of the Multi-View Consistency loss to viewpoint invariance."
+      },
+      {
+        "name": "w/o RDA Loss",
+        "what_it_tests": "The effectiveness of the Representation Domain Alignment loss in bridging the gap between real and simulated data."
+      },
+      {
+        "name": "w/o Quality-Aware Gate (gq)",
+        "what_it_tests": "The impact of the frame-level reliability estimation on robustness to occlusion and blur."
+      },
+      {
+        "name": "w/o Synchrony-Aware Gate (gs)",
+        "what_it_tests": "The importance of cross-modal consistency in preventing modality bias under noisy conditions."
+      },
+      {
+        "name": "w/o Gated Cross-Attention",
+        "what_it_tests": "Whether the gated injection into the Whisper decoder is superior to standard additive or concatenative fusion."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "N/A",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the reduction in WER/CER compared to baselines is statistically significant across different speakers/scenarios.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to simulated multi-view data",
+        "mitigation": "Ensure the test set contains only real-world multi-view data and evaluate the RDA loss's ability to generalize."
+      },
+      {
+        "risk": "Data leakage between train/test splits of AISHELL8-RealScene",
+        "mitigation": "Perform speaker-independent splitting to ensure no speaker in the test set appears in the training set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

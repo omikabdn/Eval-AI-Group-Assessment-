@@ -1,0 +1,106 @@
+{
+  "run_id": "5697125d-bcc2-4ec6-9f4f-436611a7fce6",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Zero-Shot Prompting",
+        "justification": "Establishes a baseline for how the LLM performs when simply told to 'explain this to a game developer' without activation steering."
+      },
+      {
+        "name": "Few-Shot Prompting (In-Context Learning)",
+        "justification": "Tests if providing a few examples of the target group's writing style is sufficient to achieve the same steering effect as activation vectors."
+      },
+      {
+        "name": "Standard Activation Steering (Text-based)",
+        "justification": "The method explicitly contrasts itself with prior work that uses entire texts for vectors; this baseline tests if fine-grained attribute vectors are superior to coarse text-based vectors."
+      },
+      {
+        "name": "Persona-based Prompting",
+        "justification": "Tests if explicitly assigning a persona (e.g., 'You are a philosopher') achieves similar results to the proposed steering method."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Custom Group-Specific Corpus",
+        "split": "Training (for attribute extraction), Test (for generation evaluation)",
+        "justification": "Necessary to extract the style and knowledge attributes (F) and profiles (v_g) for specific target groups like game developers and philosophers."
+      },
+      {
+        "name": "Explainable AI (XAI) Benchmarks",
+        "split": "Test",
+        "justification": "Provides a set of complex concepts (e.g., DNA, Quantum Physics) that require adaptation for different expertise levels."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Attribute Adherence Score",
+        "assumption": "An LLM-based classifier can detect if the generated text contains the specific style/knowledge attributes used for steering.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Perplexity",
+        "assumption": "Steering vectors should not degrade the linguistic fluency of the model.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Semantic Similarity (BERTScore)",
+        "assumption": "The core factual content of the explanation should remain consistent regardless of the target group steering.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Knowledge vs. Style Vectors",
+        "what_it_tests": "Tests the individual contribution of style attributes (F_S) versus knowledge attributes (F_K) to the final output."
+      },
+      {
+        "name": "Weighting Mechanism (Softmax vs. Uniform)",
+        "what_it_tests": "Tests if the weighted sum based on the group profile (v_g) is more effective than a simple average of attribute vectors."
+      },
+      {
+        "name": "Negation Vector Removal",
+        "what_it_tests": "Tests if the difference vector (a+ minus a-) is more precise than using only the positive activation vector (a+)."
+      },
+      {
+        "name": "Layer Selection",
+        "what_it_tests": "Tests which layers (i) are most sensitive to steering for style vs. knowledge."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Expert members of the target groups (e.g., actual game developers) rate the explanations on a Likert scale for 'Naturalness', 'Appropriateness of Technical Level', and 'Helpfulness'.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa or Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the mean performance of the proposed method against baselines across multiple prompts/concepts.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Used for human evaluation scores which are ordinal and may not be normally distributed.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "The LLM used for attribute extraction might be the same as the steered LLM, leading to a form of self-confirmation bias.",
+        "mitigation": "Use a different, more powerful model (e.g., GPT-4) for attribute extraction and a smaller open-source model (e.g., Llama-3) for steering."
+      },
+      {
+        "risk": "Target group texts used for attribute extraction might be present in the LLM's pre-training data.",
+        "mitigation": "Use very recent or private domain-specific texts for the group profiles."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

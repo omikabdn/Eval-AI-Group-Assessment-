@@ -1,0 +1,101 @@
+{
+  "run_id": "368e65e9-87ac-4195-bcd4-9998d7a1b6fb",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Full-Model Serving (FF)",
+        "justification": "The gold standard for performance and the upper bound for quality; establishes the baseline cost and accuracy that SOMA aims to approximate."
+      },
+      {
+        "name": "Direct Surrogate Serving (GG)",
+        "justification": "Evaluates the inherent gap between the teacher and surrogate without any adaptation; proves that the LoRA adaptation is actually necessary."
+      },
+      {
+        "name": "Random-FT (Randomly selected local turns)",
+        "justification": "Directly tests the hypothesis that 'soft-prompt mining' identifies more informative/harder samples for distillation than random sampling."
+      },
+      {
+        "name": "Standard LoRA Distillation (on all warm-start turns)",
+        "justification": "Determines if the selective mining process provides a benefit over simply training on the entire available local history."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Multi-turn Dialogue Corpora (e.g., MultiWOZ, ShareGPT)",
+        "split": "Test set split by session",
+        "justification": "The method relies on session-level coherence and 'warm-start' windows; evaluation must be performed on full sessions to measure the amortized cost and rollback frequency."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Perplexity / Cross-Entropy (vs FF)",
+        "assumption": "Assumes that minimizing divergence from the teacher's distribution correlates with task success.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Semantic Similarity (BERTScore/Cosine)",
+        "assumption": "Assumes embedding-based similarity captures the 'correctness' of the surrogate's response.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Amortized Latency/Cost per Session",
+        "assumption": "Assumes the cost of prompt mining and LoRA training is a one-time overhead that can be recovered over T turns.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Rollback Rate",
+        "assumption": "Assumes that a high rollback rate indicates a failure of the local manifold approximation.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Removal of Semantic Neighborhood Loss",
+        "what_it_tests": "Whether penalizing nearby semantic tokens (Eq 1) is superior to simple token-level unlikelihood."
+      },
+      {
+        "name": "Removal of Expectation-Weighting",
+        "what_it_tests": "Whether the distribution-level alignment (Eq 2) prevents the surrogate from 'shadowing' the teacher via mass spreading."
+      },
+      {
+        "name": "Removal of Anti-Degeneration Regularizer",
+        "what_it_tests": "Whether the entropy term (Eq 3) prevents the collapse into repetitive/bland outputs during mining."
+      },
+      {
+        "name": "Varying M (Candidate Count)",
+        "what_it_tests": "Validates the theoretical claim in Section 4.3 regarding the number of prompt candidates needed for coverage."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Side-by-side blind comparison of FF responses vs SOMA responses for the same dialogue state, rated on helpfulness and coherence.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon Signed-Rank Test",
+        "justification": "To compare the performance of SOMA vs Random-FT across different dialogue sessions.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to the warm-start window",
+        "mitigation": "Ensure the 'acceptance batch' used for the gate is disjoint from the turns used for LoRA adaptation."
+      },
+      {
+        "risk": "Data contamination in the surrogate GG",
+        "mitigation": "Verify that the surrogate GG was not pre-trained on the specific test sessions used for evaluation."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "run_id": "2799868c-b0a2-4c27-aa55-9528540a08ad",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Vanilla LLM (Zero-shot/Few-shot)",
+        "justification": "Establishes the performance of the model without any CTTA intervention to quantify the impact of the proposed method."
+      },
+      {
+        "name": "Uniform CTTA (Unithe proposed methodm)",
+        "justification": "A key fixed-weight baseline mentioned in the text; tests if simple averaging of edits is sufficient without complex weighting."
+      },
+      {
+        "name": "Neutral CTTA",
+        "justification": "Tests the hypothesis that removing the sensitive attribute (neutral value) is a viable strategy for invariance."
+      },
+      {
+        "name": "Model-Weighted CTTA (MW-CTTA)",
+        "justification": "The primary proposed weighting mechanism; serves as the 'optimal' target under assumptions A1 and A2."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Bias-Benchmark (e.g., BOLD or BBQ)",
+        "split": "Test",
+        "justification": "The method focuses on 'proposed method-invariance' (likely fairness/bias mitigation). Datasets with known sensitive attributes (gender, race) are necessary to test the editor and the invariance claims."
+      },
+      {
+        "name": "Custom Synthetic Dataset",
+        "split": "Train/Test",
+        "justification": "Necessary to verify Proposition 1 and 2 by controlling the training distribution P_train and the relationship between the sensitive attribute S and label Y."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "AUROC",
+        "assumption": "The task is binary classification.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Calibration Error (ECE)",
+        "assumption": "The model outputs probabilities that should reflect true likelihoods.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Invariance Score (Δ Prediction)",
+        "assumption": "The difference in prediction between different edits of the same example should be minimal.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Test 1 (Strength) Removal",
+        "what_it_tests": "Whether the strength threshold δ_str correctly identifies when fixed weights are sufficient."
+      },
+      {
+        "name": "Test 2 (Collapse) Removal",
+        "what_it_tests": "Whether detecting weight collapse is necessary to prevent MW-CTTA from failing."
+      },
+      {
+        "name": "Test 3 (Alignment) Removal",
+        "what_it_tests": "Whether the Spearman correlation check for likelihood-classifier alignment is critical for selecting the correct method."
+      },
+      {
+        "name": "Editor Quality Variation",
+        "what_it_tests": "How violations of Assumption A2 (Idealized Editor) affect the performance of MW-CTTA vs. Fixed-Weight CTTA."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Human annotators review the 'edits' produced by the editor to ensure they preserve label-relevant content while correctly changing the sensitive attribute value.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon Signed-Rank Test",
+        "justification": "To determine if Select-CTTA provides a statistically significant improvement in AUROC or Invariance over MW-CTTA and Uniform CTTA across multiple datasets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "The LLM may have seen the test set during pre-training, biasing the likelihoods used in MW-CTTA.",
+        "mitigation": "Use a held-out dataset or a model with a known cutoff date prior to the dataset creation."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

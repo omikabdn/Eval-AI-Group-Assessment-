@@ -1,0 +1,101 @@
+{
+  "run_id": "a845a1a8-8f88-48ca-bd71-c51cd23a2fc0",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Vanilla LLM (Zero-shot/Few-shot)",
+        "justification": "Establishes the performance of the model without any CTTA-based editing or weighting to measure the gain from the proposed method."
+      },
+      {
+        "name": "Uniform CTTA (Unithe proposed methodm CTTA)",
+        "justification": "A fixed-weight baseline that assigns equal weight to all edits, serving as a lower bound for the CTTA family."
+      },
+      {
+        "name": "Neutral CTTA",
+        "justification": "A fixed-weight baseline that relies on a neutral value, testing if removing the sensitive attribute is superior to averaging."
+      },
+      {
+        "name": "Model-Weighted CTTA (MW-CTTA)",
+        "justification": "The primary proposed weighting mechanism; serves as a baseline for the adaptive Select-CTTA procedure."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Bias-Benchmark (e.g., BOLD or BBQ)",
+        "split": "Test",
+        "justification": "The method focuses on 'the proposed method-invariance' (likely fairness/bias), requiring datasets with controlled sensitive attributes (S) and labels (Y)."
+      },
+      {
+        "name": "Custom Synthetic Dataset",
+        "split": "Train/Test",
+        "justification": "Necessary to verify Proposition 1 and 2 by controlling the training distribution P_train and the relationship between S and Y."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "AUROC",
+        "assumption": "The task is binary classification.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Calibration Error (ECE)",
+        "assumption": "The model outputs probabilities that should reflect true likelihoods.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Invariance Metric (e.g., Demographic Parity or Equalized Odds)",
+        "assumption": "The goal is to remove dependence on the sensitive attribute S.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Test 1 Removal (Strength)",
+        "what_it_tests": "Whether the strength threshold delta_str is necessary to prevent noise in weight estimation."
+      },
+      {
+        "name": "Test 2 Removal (Weight Collapse)",
+        "what_it_tests": "Whether detecting weight collapse is critical for switching to Uniform CTTA."
+      },
+      {
+        "name": "Test 3 Removal (Alignment)",
+        "what_it_tests": "Whether the Spearman correlation check for likelihood-classifier alignment prevents performance degradation."
+      },
+      {
+        "name": "Editor Variation",
+        "what_it_tests": "How violations of Assumption A2 (Idealized Editor) affect the performance of MW-CTTA vs Fixed-Weight CTTA."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Human annotators review the 'edits' produced by the editor to verify if they preserve label-relevant content (XY) while correctly altering the sensitive attribute (S).",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon signed-rank test",
+        "justification": "To compare the AUROC of Select-CTTA against MW-CTTA and Uniform CTTA across multiple datasets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "The LLM used for prediction may have seen the test set during pre-training.",
+        "mitigation": "Use a held-out dataset or a model with a known training cutoff date."
+      },
+      {
+        "risk": "The editor may introduce label-leaking cues into the edited text.",
+        "mitigation": "Perform a 'blind' test where the model predicts on edits of a neutral label."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

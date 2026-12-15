@@ -1,0 +1,106 @@
+{
+  "run_id": "85d6035b-f4f8-454d-929f-7abd2f4f24bb",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard Conformer-based Speech Enhancement",
+        "justification": "The proposed method uses a temporal Conformer; a baseline without the ERB compression and harmonic compensation isolates the gain of the auditory-inspired components."
+      },
+      {
+        "name": "Linear-Frequency Gain Network",
+        "justification": "Comparing the ERB-domain predictor against a model operating on the full linear frequency grid tests if the dimension reduction (KERB=32) preserves necessary information."
+      },
+      {
+        "name": "Magnitude-only Masking (No Phase Reconstruction)",
+        "justification": "The method proposes a complex synthesis phase network; using the noisy phase as a baseline determines the actual contribution of the phase reconstruction stage."
+      },
+      {
+        "name": "Traditional pYIN-based Harmonic Enhancement",
+        "justification": "The method claims to avoid a separate pYIN estimator; comparing against a pYIN-guided system validates the effectiveness of the harmonic-integral template approach."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "VoiceBank+DEMAND",
+        "split": "Train/Val/Test (Standard)",
+        "justification": "Industry standard for speech enhancement to ensure comparability of PESQ/STOI scores."
+      },
+      {
+        "name": "DNS Challenge Dataset",
+        "split": "Train/Test",
+        "justification": "Provides diverse noise types and reverberation to test the robustness of the ERB filterbank and harmonic templates across different acoustic environments."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "PESQ",
+        "assumption": "Assumes a correlation between the objective score and human perception of speech quality.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "STOI",
+        "assumption": "Assumes that the preservation of the temporal envelope of the speech spectrum is the primary driver of intelligibility.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "SDR (Source-to-Distortion Ratio)",
+        "assumption": "Assumes the clean signal is the ground truth and any deviation is distortion; can be misleading if the phase is shifted but the signal is perceptually identical.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "RTF (Real-Time Factor)",
+        "assumption": "Assumes a specific hardware target; misleading if the implementation is not optimized for the target architecture.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Removal of Harmonic Compensation (Hloc)",
+        "what_it_tests": "Tests whether the harmonic-location map and harmonic gain actually improve the spectral selectivity over the global gain alone."
+      },
+      {
+        "name": "ERB Resolution (32 vs 64 bands)",
+        "what_it_tests": "Tests the trade-off between computational efficiency (compression) and reconstruction quality."
+      },
+      {
+        "name": "Phase Cue Removal (phi_min)",
+        "what_it_tests": "Tests if the deterministic minimum-phase cue provides a meaningful starting point for the reconstruction network."
+      },
+      {
+        "name": "MetricGAN Discriminator Removal",
+        "what_it_tests": "Tests if the adversarial loss is necessary for perceptual quality or if the L1/L2 losses suffice."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "MUSHRA or MOS test where listeners compare the proposed method, baselines, and clean speech across different SNR levels.",
+      "num_annotators": 15,
+      "agreement_metric": "Inter-rater reliability (Cronbach's alpha or ICC)"
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Non-parametric test suitable for comparing PESQ/STOI scores which are not necessarily normally distributed across test samples.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Temporal leakage in Conformer",
+        "mitigation": "Strictly enforce the temporal mask during training and validation to ensure no future frames are accessed."
+      },
+      {
+        "risk": "Overfitting to specific noise types in MetricGAN",
+        "mitigation": "Use a diverse set of noise profiles in the discriminator's training set and validate on unseen noise types."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard deviation across different random seeds"
+    }
+  }
+}

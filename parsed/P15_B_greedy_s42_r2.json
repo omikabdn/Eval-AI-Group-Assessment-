@@ -1,0 +1,97 @@
+{
+  "run_id": "45418725-1ff6-4d7e-a1fa-dd7ba60175ad",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Zero-shot Prompting (Persona)",
+        "justification": "A fair comparison to see if explicit steering vectors outperform simple natural language instructions like 'Act as a game developer'."
+      },
+      {
+        "name": "Few-shot Prompting (In-context Learning)",
+        "justification": "Tests if providing examples of the target group's writing style is more effective than the proposed activation steering."
+      },
+      {
+        "name": "Standard Activation Steering (Text-based)",
+        "justification": "The method explicitly contrasts itself with extracting vectors from entire texts; this baseline isolates the benefit of attribute-based decomposition."
+      },
+      {
+        "name": "Random Vector Addition",
+        "justification": "Controls for the possibility that adding any noise/vector to the hidden layers improves output variance or 'naturalness' regardless of content."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Group-Specific Corpus",
+        "split": "Training (for attribute extraction) / Test (for steering evaluation)",
+        "justification": "Necessary to extract the group profiles (v_g) and validate that the steered LLM mimics the target group's style/knowledge."
+      },
+      {
+        "name": "General Knowledge QA (e.g., MMLU or SQuAD)",
+        "split": "Test",
+        "justification": "Used to ensure that steering for style/knowledge does not degrade the underlying factual accuracy of the LLM."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Perplexity (PPL)",
+        "assumption": "Assumes that lower perplexity on a held-out group-specific corpus indicates better style mimicry.",
+        "valid_for_task": "unclear"
+      },
+      {
+        "name": "Attribute Recovery Rate",
+        "assumption": "Assumes an external LLM classifier can accurately detect the presence of the target attributes in the generated text.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Knowledge Accuracy",
+        "assumption": "Assumes that 'knowledge attributes' should lead to correct domain-specific answers without introducing hallucinations.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Style vs. Knowledge Vectors",
+        "what_it_tests": "Whether the steering effect is driven primarily by style attributes or knowledge attributes."
+      },
+      {
+        "name": "Weighting Scheme (Softmax vs. Uniform)",
+        "what_it_tests": "Whether the group profile weighting (v_g) provides a significant gain over simple summation of vectors."
+      },
+      {
+        "name": "Negation Vector Removal",
+        "what_it_tests": "Whether the difference vector (a+ - a-) is superior to using only the positive activation vector (a+)."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where domain experts (e.g., actual philosophers/developers) rate which output feels more authentic to their group.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon Signed-Rank Test",
+        "justification": "To compare the performance of the proposed method against baselines across multiple target groups.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "The LLM used for attribute extraction is the same as the LLM being steered.",
+        "mitigation": "Use a different model family for extraction (e.g., GPT-4 for extraction, Llama-3 for steering) to avoid self-reinforcing biases."
+      },
+      {
+        "risk": "Overlapping data between the group-specific corpus used for v_g and the test prompts.",
+        "mitigation": "Strict temporal or document-level split to ensure the LLM hasn't seen the specific test queries in the attribute extraction phase."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

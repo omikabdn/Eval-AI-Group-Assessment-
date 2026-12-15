@@ -1,0 +1,107 @@
+{
+  "run_id": "70af6faf-f46d-4f42-b992-7fb06cf70ff8",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "SFT (Supervised Fine-Tuning)",
+        "justification": "Establishes a performance floor using standard supervised learning on mathematical datasets to see if preference optimization provides a significant lift over simple imitation."
+      },
+      {
+        "name": "Standard DPO (Direct Preference Optimization)",
+        "justification": "The method is a preference optimization approach; comparing against vanilla DPO using correctness-only labels tests the value of the 'Internalize-Then-Improve' strategy and the rubric-based approach."
+      },
+      {
+        "name": "Rejection Sampling / Best-of-N",
+        "justification": "Tests whether the improvements come from the training process or simply from the ability to sample better responses, addressing the 'data construction under ability scarcity' challenge."
+      },
+      {
+        "name": "Stronger Open-Source Models (e.g., Llama-3-70B, DeepSeek-Math)",
+        "justification": "The text claims the method allows smaller models to surpass larger open-source models; these serve as the competitive benchmarks for that claim."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "GSM8K",
+        "split": "test",
+        "justification": "Standard benchmark for grade-school math to evaluate general mathematical reasoning and ensure no degradation in basic capabilities."
+      },
+      {
+        "name": "MATH",
+        "split": "test",
+        "justification": "Harder mathematical problems that require deeper reasoning, essential for testing if the model has internalized complex concepts."
+      },
+      {
+        "name": "ConceptMath / CounterMath",
+        "split": "test",
+        "justification": "Specifically mentioned in the text as benchmarks that reveal gaps in concept-level reasoning and counterexample construction."
+      },
+      {
+        "name": "Out-of-Distribution (OOD) Math Benchmarks",
+        "split": "test",
+        "justification": "The text explicitly mentions evaluations on OOD benchmarks to confirm that the method doesn't cause catastrophic forgetting or overfit to specific patterns."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Pass@k (Accuracy)",
+        "assumption": "Correctness of the final answer is the primary indicator of successful reasoning.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Example-Adoption Rate",
+        "assumption": "The frequency with which the model actually uses example-based reasoning/counterexamples in its chain-of-thought.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Rubric-based Score",
+        "assumption": "A multi-dimensional score (method-oriented vs correctness-oriented) better captures 'internalization' than binary accuracy.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without RGSI (Direct Reference Use)",
+        "what_it_tests": "Tests the 'distribution shift' hypothesis; determines if using external references directly as preferred samples is inferior to the internalization step."
+      },
+      {
+        "name": "Single-Stage vs. Stage-wise Training",
+        "what_it_tests": "Tests the 'progressive nature of capability acquisition' hypothesis; determines if training for method and correctness simultaneously is less effective than the proposed sequence."
+      },
+      {
+        "name": "Correctness-only Preference",
+        "what_it_tests": "Tests whether the rubric-based (method-oriented) signal is necessary or if standard correctness signals suffice."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where expert mathematicians rate responses based on the rubric: (1) Did the model use an example/counterexample? (2) Was the example logically sound? (3) Did the example lead to the correct conclusion?",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa or Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test or Wilcoxon Signed-Rank Test",
+        "justification": "To determine if the improvement in accuracy and example-adoption rate over baselines is statistically significant across different problem sets.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Contamination of test sets in the reference data used for RGSI.",
+        "mitigation": "Strictly filter reference data to ensure no overlap with the test sets of GSM8K, MATH, and ConceptMath."
+      },
+      {
+        "risk": "Overfitting to the specific style of the reference guides.",
+        "mitigation": "Use a diverse set of reference styles and evaluate on OOD benchmarks to ensure generalizability."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "run_id": "a62caeb9-dda9-4122-a804-0c3d700e194f",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Standard 3D Grounding (e.g., 3D-LLM)",
+        "justification": "Tests if the complex candidate-bank and loopback mechanism actually improve upon direct point-to-LLM mapping."
+      },
+      {
+        "name": "Two-Stage Proposal-based Grounding",
+        "justification": "Fair comparison to see if the 'Semantic-Spatial' joint modeling is superior to simple semantic matching of proposals."
+      },
+      {
+        "name": "Random Candidate Selection",
+        "justification": "Establishes a lower bound to ensure the LLM is actually utilizing the 3D features rather than relying on language priors."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "ScanNet / ScanRefer",
+        "split": "Train/Val/Test",
+        "justification": "Standard benchmarks for 3D language grounding to ensure comparability with existing SOTA."
+      },
+      {
+        "name": "NR3D",
+        "split": "Train/Val/Test",
+        "justification": "Necessary to evaluate the model's robustness to diverse spatial instructions and complex indoor scenes."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "mIoU (mean Intersection over Union)",
+        "assumption": "Assumes that the overlap between predicted and ground truth masks is the primary measure of success.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Acc@K (Accuracy at K)",
+        "assumption": "Assumes that the target object is among the top K candidates; misleading if the candidate generator fails to propose the object entirely.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Loopback Verification",
+        "what_it_tests": "Determines if the mask refinement and reranking stage actually improves precision over the initial selection."
+      },
+      {
+        "name": "w/o Spatial Correction Branch",
+        "what_it_tests": "Tests if the [LOC] token and spatial geometry actually help disambiguate semantically similar objects."
+      },
+      {
+        "name": "w/o Candidate Generator (Direct Point Cloud)",
+        "what_it_tests": "Evaluates the efficiency and effectiveness of the structured hypothesis space vs. raw point features."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Blind A/B testing where annotators compare the predicted mask of SEGA3D vs. a baseline against the text instruction.",
+      "num_annotators": 3,
+      "agreement_metric": "Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Wilcoxon Signed-Rank Test",
+        "justification": "Non-parametric test suitable for comparing performance across different scenes where the distribution of IoU may not be normal.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Pre-trained Candidate Generator leakage",
+        "mitigation": "Ensure the candidate generator was trained on a dataset disjoint from the grounding test set or is a general-purpose model."
+      },
+      {
+        "risk": "LLM Training Data Leakage",
+        "mitigation": "Use a frozen LLM or evaluate on a completely novel, private dataset to ensure the LLM isn't memorizing scene descriptions."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

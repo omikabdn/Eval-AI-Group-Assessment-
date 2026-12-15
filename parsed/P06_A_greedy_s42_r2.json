@@ -1,0 +1,93 @@
+{
+  "run_id": "1d252c0c-6f30-4fdd-9410-b6f2df1bf625",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "Real-data only",
+        "justification": "Establishes a performance floor using only the original dataset D_real without any synthetic augmentation."
+      },
+      {
+        "name": "Random text TTS",
+        "justification": "Tests if the LLM-based scenario and dialogue generation (Stage I) provides a benefit over using random text pairs for TTS synthesis."
+      },
+      {
+        "name": "Single-speaker TTS augmentation",
+        "justification": "Evaluates the necessity of the multi-speaker conversational simulation and metadata-conditioning."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Hungarian Conversational Corpus",
+        "split": "Train/Val/Test",
+        "justification": "The method is instantiated for Hungarian; a standard ASR or speaker-diarization dataset in Hungarian is required to evaluate the impact of D_syn."
+      },
+      {
+        "name": "Cross-lingual Transfer Set (e.g., English)",
+        "split": "Train/Val/Test",
+        "justification": "The authors claim the stages can be transferred to other settings; testing on a second language validates this generalizability."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Word Error Rate (WER)",
+        "assumption": "The downstream task is ASR or speech-to-text.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Diarization Error Rate (DER)",
+        "assumption": "The conversational nature of the data is intended to improve speaker separation/identification.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Speaker Similarity (Cosine Similarity)",
+        "assumption": "The metadata-conditioned TTS maintains speaker identity consistency.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Without Metadata Conditioning",
+        "what_it_tests": "Whether the specific metadata (age, gender, occupation, role) improves the realism or utility of the synthetic data."
+      },
+      {
+        "name": "Without Scenario Generation",
+        "what_it_tests": "Whether the two-step prompting (scenario then dialogue) is superior to direct dialogue generation."
+      },
+      {
+        "name": "Varying Synthetic-to-Real Ratio",
+        "what_it_tests": "The optimal balance between D_real and D_syn to avoid catastrophic forgetting or overfitting to synthetic artifacts."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Mean Opinion Score (MOS) for naturalness and a side-by-side preference test comparing LLM-generated dialogues vs. real conversational transcripts for realism.",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa or Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To compare the performance of the model trained on D_real vs. the model trained on D_real U D_syn across multiple folds.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "LLM training data overlap",
+        "mitigation": "Ensure the LLM used for dialogue generation was not trained on the specific test set of the target ASR/Diarization task."
+      },
+      {
+        "risk": "TTS voice leakage",
+        "mitigation": "Verify that the TTS voices used for D_syn are distinct from the speakers present in the real test set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

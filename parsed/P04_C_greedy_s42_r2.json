@@ -1,0 +1,111 @@
+{
+  "run_id": "4097b76f-93a0-4995-9969-628bc69a06e4",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "EdgeFace-Base (Pretrained)",
+        "justification": "Establishes the zero-shot performance of the RGB-pretrained model on thermal data to quantify the modality gap."
+      },
+      {
+        "name": "Real-Paired Training (Standard Contrastive)",
+        "justification": "Provides an upper-bound performance baseline using real paired visible-thermal data (MCXFace) without the synthetic generation pipeline."
+      },
+      {
+        "name": "xEdgeFace",
+        "justification": "Directly mentioned as a prior lightweight adaptation method; necessary to prove that PACT's symmetric multi-positive loss outperforms existing adaptation strategies."
+      },
+      {
+        "name": "CycleGAN / Unit-based Translation",
+        "justification": "Compares the diffusion-based translation (Qwen-Image-Edit) against traditional GAN-based image-to-image translation for synthetic data quality."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MCXFace",
+        "split": "Train/Test",
+        "justification": "The primary benchmark for cross-spectral face recognition (CFR) and the source for the small paired dataset used to train the diffusion model."
+      },
+      {
+        "name": "CASIA-WebFace",
+        "split": "Synthetic Generation Set",
+        "justification": "Used as the large-scale visible source to generate the 'CASIA-Synthetic-Thermal' dataset for PACT training."
+      },
+      {
+        "name": "Digi2Real",
+        "split": "Synthetic Generation Set",
+        "justification": "Used to test the pipeline's ability to handle fully synthetic RGB inputs to generate thermal counterparts."
+      },
+      {
+        "name": "Unseen Thermal Database",
+        "split": "Test",
+        "justification": "Explicitly mentioned in the method to assess the generalization of the resulting model to data not seen during translation or tuning."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "Rank-1 Accuracy",
+        "assumption": "The task is formulated as a retrieval problem where the correct identity is the top match.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Cosine Similarity / Distance",
+        "assumption": "Identity embeddings are L2-normalized and the distance reflects identity similarity.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "FID (Fréchet Inception Distance)",
+        "assumption": "The quality of synthetic thermal images can be measured by comparing their distribution to real thermal images.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "w/o Identity-Preservation Loss (λid = 0)",
+        "what_it_tests": "Evaluates whether the EdgeFace-based proxy loss in the diffusion stage actually improves the identity-consistency of generated thermal images."
+      },
+      {
+        "name": "w/o Preservation Loss (λpreserve = 0)",
+        "what_it_tests": "Tests the 'catastrophic forgetting' hypothesis; determines if keeping the frozen teacher is necessary to maintain RGB discriminative power."
+      },
+      {
+        "name": "Single-Positive vs. Multi-Positive InfoNCE",
+        "what_it_tests": "Validates the claim that assigning probability mass to all same-identity samples in a batch improves alignment over simple pair-wise matching."
+      },
+      {
+        "name": "LoRA vs. Full Fine-tuning (Diffusion)",
+        "what_it_tests": "Confirms if LoRA prevents overfitting on the small paired dataset compared to full parameter updates."
+      }
+    ],
+    "human_evaluation": {
+      "needed": true,
+      "protocol": "Side-by-side visual Turing test: Annotators are shown a real thermal image and a synthetic thermal image (generated from the same RGB source) and asked to rate (1) Visual Realism and (2) Identity Consistency (whether the person looks the same).",
+      "num_annotators": 3,
+      "agreement_metric": "Cohen's Kappa or Fleiss' Kappa"
+    },
+    "significance_tests": [
+      {
+        "test": "Paired t-test",
+        "justification": "To determine if the improvement in Rank-1 accuracy of PACT over xEdgeFace is statistically significant across multiple runs.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Overfitting to the small MCXFace training set during diffusion training, leading to 'memorization' of thermal images.",
+        "mitigation": "Strict separation of MCXFace training and testing identities; use of LoRA to constrain model capacity."
+      },
+      {
+        "risk": "Identity overlap between CASIA-WebFace (used for synthetic generation) and the test set of the benchmark.",
+        "mitigation": "Cross-referencing identity lists to ensure no identity used in the synthetic training set appears in the final evaluation set."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard Deviation"
+    }
+  }
+}

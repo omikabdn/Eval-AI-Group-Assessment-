@@ -1,0 +1,112 @@
+{
+  "run_id": "a1b9555f-1ca3-4dca-8aff-d3eabd3a3a05",
+  "invalid": false,
+  "problems": [],
+  "repaired": false,
+  "parsed": {
+    "baselines": [
+      {
+        "name": "RLVR",
+        "justification": "The gold-standard framework for mathematical and coding tasks mentioned in the text, providing a baseline for accuracy without specific selection reward optimization."
+      },
+      {
+        "name": "RLCR",
+        "justification": "A method that adds a Brier score penalty to RLVR to improve calibration, serving as a baseline for confidence-aware alignment."
+      },
+      {
+        "name": "GRPO with Plain AURC",
+        "justification": "The text explicitly compares the 'Lifted AURC' to 'plain AURC' to demonstrate the benefit of two-sided rewards and margin enforcement."
+      },
+      {
+        "name": "SFT (Supervised Fine-Tuning)",
+        "justification": "Standard baseline to ensure that RL-based alignment provides a significant gain over simple supervised learning on the same tasks."
+      }
+    ],
+    "datasets": [
+      {
+        "name": "MATH / GSM8K",
+        "split": "Train/Test",
+        "justification": "The method is designed for mathematical and coding tasks where programmatic verifiers (binary rewards) are available."
+      },
+      {
+        "name": "HumanEval / MBPP",
+        "split": "Train/Test",
+        "justification": "Coding tasks are explicitly mentioned as a primary domain for RLVR and the proposed RLSR."
+      }
+    ],
+    "metrics": [
+      {
+        "name": "AURC (Area Under the Risk-Coverage Curve)",
+        "assumption": "The primary objective of the method is to minimize the risk over the most confident samples.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Coverage",
+        "assumption": "Measures the proportion of samples the selector keeps; necessary to analyze the risk-coverage tradeoff.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Selection Risk",
+        "assumption": "Measures the error rate within the covered subpopulation.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Accuracy",
+        "assumption": "Ensures that optimizing for selection does not degrade the overall predictive performance of the LLM.",
+        "valid_for_task": "yes"
+      },
+      {
+        "name": "Expected Calibration Error (ECE)",
+        "assumption": "Evaluates if the verbalized confidence aligns with actual accuracy, as mentioned in the RLCR context.",
+        "valid_for_task": "yes"
+      }
+    ],
+    "ablations": [
+      {
+        "name": "Lifted vs. Plain AURC",
+        "what_it_tests": "Tests the 'push-pull' dynamic and margin enforcement provided by the signed variable reformulation."
+      },
+      {
+        "name": "Batch Size (B) and Rollouts (G)",
+        "what_it_tests": "Tests the impact of the pooled batch size on the approximation of the population-level ranking."
+      },
+      {
+        "name": "Verbalized Confidence vs. Logit-based Confidence",
+        "what_it_tests": "Tests if the method's success is dependent on the specific confidence scorer used."
+      }
+    ],
+    "human_evaluation": {
+      "needed": false,
+      "protocol": "Not required as the method relies on programmatic verifiers for correctness and quantitative risk-coverage curves.",
+      "num_annotators": 0,
+      "agreement_metric": "N/A"
+    },
+    "significance_tests": [
+      {
+        "test": "Welch's t-test",
+        "justification": "To compare the mean AURC of RLSR against RLCR and RLVR across multiple seeds.",
+        "alpha": 0.05
+      },
+      {
+        "test": "Bootstrap Resampling",
+        "justification": "To calculate confidence intervals for the Risk-Coverage curves.",
+        "alpha": 0.05
+      }
+    ],
+    "leakage_risks": [
+      {
+        "risk": "Data contamination between training and test sets in math/code benchmarks.",
+        "mitigation": "Use strictly held-out test sets and verify that the programmatic verifier is not used during training on test data."
+      },
+      {
+        "risk": "Overfitting to the specific ranking of the training batch.",
+        "mitigation": "Vary batch sizes and use a large number of rollouts (G) to better approximate the population distribution."
+      }
+    ],
+    "variance_reporting": {
+      "seeds_reported": true,
+      "num_runs": 5,
+      "error_bars": "Standard deviation or 95% confidence intervals"
+    }
+  }
+}
